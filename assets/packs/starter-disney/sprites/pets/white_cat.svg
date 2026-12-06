@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420">
+  <defs>
+    <!-- Snowbell (pet_white_cat) unique gradients -->
+    <radialGradient id="pet_snowbell_shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8b7aa8" stop-opacity="0.28"/>
+      <stop offset="70%" stop-color="#8b7aa8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#8b7aa8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pet_snowbell_fur_body" cx="44%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="68%" stop-color="#fcfafe"/>
+      <stop offset="100%" stop-color="#eae3f4"/>
+    </radialGradient>
+    <radialGradient id="pet_snowbell_fur_head" cx="46%" cy="36%" r="64%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="72%" stop-color="#fdfcff"/>
+      <stop offset="100%" stop-color="#ece5f5"/>
+    </radialGradient>
+    <linearGradient id="pet_snowbell_tail" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#f7f3fc"/>
+      <stop offset="100%" stop-color="#e3daef"/>
+    </linearGradient>
+    <linearGradient id="pet_snowbell_ear_inner" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ffb8ce"/>
+      <stop offset="100%" stop-color="#ffdce7"/>
+    </linearGradient>
+    <linearGradient id="pet_snowbell_iris" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#1745a3"/>
+      <stop offset="45%" stop-color="#2e89f0"/>
+      <stop offset="82%" stop-color="#68d2ff"/>
+      <stop offset="100%" stop-color="#a8eeff"/>
+    </linearGradient>
+    <linearGradient id="pet_snowbell_collar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff5e6c"/>
+      <stop offset="45%" stop-color="#e3293f"/>
+      <stop offset="100%" stop-color="#a81429"/>
+    </linearGradient>
+    <radialGradient id="pet_snowbell_bell" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fffbe0"/>
+      <stop offset="28%" stop-color="#ffe169"/>
+      <stop offset="70%" stop-color="#f0a824"/>
+      <stop offset="100%" stop-color="#b86b0c"/>
+    </radialGradient>
+    <radialGradient id="pet_snowbell_blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff9ab8" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#ff9ab8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pet_snowbell_nose" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ff9eb8"/>
+      <stop offset="100%" stop-color="#eb6d91"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft floor shadow at y=385 -->
+  <ellipse cx="212" cy="386" rx="96" ry="16" fill="url(#pet_snowbell_shadow)"/>
+
+  <!-- Fluffy curled tail -->
+  <path d="M262 344 C306 348, 356 322, 358 272 C360 236, 336 218, 314 232 C302 240, 304 256, 316 260 C324 263, 326 276, 316 290 C304 307, 282 316, 258 314 Z"
+        fill="url(#pet_snowbell_tail)" stroke="#9a8ca8" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Tail fluff tip highlight -->
+  <path d="M316 238 C328 228, 344 236, 348 254 C350 268, 344 282, 338 289"
+        fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+  <!-- Tail inner shadow crease -->
+  <path d="M276 326 C300 326, 322 313, 334 294"
+        fill="none" stroke="#d5c8e6" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Back haunches (subtle plush silhouette) -->
+  <ellipse cx="152" cy="340" rx="34" ry="42" fill="url(#pet_snowbell_fur_body)" stroke="#9a8ca8" stroke-width="3"/>
+  <ellipse cx="268" cy="340" rx="34" ry="42" fill="url(#pet_snowbell_fur_body)" stroke="#9a8ca8" stroke-width="3"/>
+
+  <!-- Back dainty paws peeking out on floor line y=385 -->
+  <ellipse cx="136" cy="376" rx="22" ry="12" fill="#fcfafe" stroke="#9a8ca8" stroke-width="3"/>
+  <path d="M126 378 Q128 372 130 379 M136 379 Q138 372 140 379" fill="none" stroke="#b9abc9" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="284" cy="376" rx="22" ry="12" fill="#fcfafe" stroke="#9a8ca8" stroke-width="3"/>
+  <path d="M280 379 Q282 372 284 379 M290 378 Q292 372 294 379" fill="none" stroke="#b9abc9" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Main sitting torso -->
+  <path d="M150 246 C134 274, 134 338, 152 368 C166 383, 254 383, 268 368 C286 338, 286 274, 270 246 C252 228, 168 228, 150 246 Z"
+        fill="url(#pet_snowbell_fur_body)" stroke="#9a8ca8" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- Soft lavender-cream belly shading -->
+  <ellipse cx="210" cy="346" rx="52" ry="26" fill="#ebe3f5" opacity="0.55"/>
+
+  <!-- Fluffy chest ruff -->
+  <path d="M172 256 C168 276, 178 294, 192 298 C196 306, 206 312, 210 314 C214 312, 224 306, 228 298 C242 294, 252 276, 248 256"
+        fill="#ffffff" stroke="#d9cee8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Front legs & dainty front paws resting on y=385 -->
+  <path d="M166 296 C163 326, 164 354, 168 372 C172 384, 200 385, 204 374 C207 360, 205 326, 202 302"
+        fill="url(#pet_snowbell_fur_body)" stroke="#9a8ca8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M254 296 C257 326, 256 354, 252 372 C248 384, 220 385, 216 374 C213 360, 215 326, 218 302"
+        fill="url(#pet_snowbell_fur_body)" stroke="#9a8ca8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute paw toe lines -->
+  <path d="M178 382 Q180 374 182 382 M191 382 Q193 374 195 382" fill="none" stroke="#b3a4c4" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M225 382 Q227 374 229 382 M238 382 Q240 374 242 382" fill="none" stroke="#b3a4c4" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Soft shadow beneath chin/collar -->
+  <path d="M156 238 Q210 264 264 238 Q258 258 210 268 Q162 258 156 238 Z" fill="#cfc3e0" opacity="0.48"/>
+
+  <!-- Signature rich crimson-red collar (neck zone y=236) -->
+  <path d="M148 224 C178 244, 242 244, 272 224 C276 234, 272 246, 264 250 C236 264, 184 264, 156 250 C148 246, 144 234, 148 224 Z"
+        fill="url(#pet_snowbell_collar)" stroke="#7a1123" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Satin highlight along top edge of collar -->
+  <path d="M158 232 C186 247, 234 247, 262 232"
+        fill="none" stroke="#ff9aa6" stroke-width="2.6" stroke-linecap="round" opacity="0.72"/>
+
+  <!-- Golden bell clasp & gleaming golden bell (y=244..272) -->
+  <ellipse cx="210" cy="246" rx="5.5" ry="4.5" fill="#f7c948" stroke="#9c5a0a" stroke-width="2"/>
+  <circle cx="210" cy="259" r="14.5" fill="url(#pet_snowbell_bell)" stroke="#9c5a0a" stroke-width="2.6"/>
+  <!-- Bell decorative equatorial ridge -->
+  <path d="M196 258 Q210 265 224 258" fill="none" stroke="#b86b0c" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Bell keyhole sound slit -->
+  <circle cx="210" cy="266" r="2.6" fill="#7a4206"/>
+  <path d="M210 266 L210 272" stroke="#7a4206" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Bell specular gleam -->
+  <ellipse cx="204" cy="253" rx="4.5" ry="3" transform="rotate(-24 204 253)" fill="#ffffff" opacity="0.92"/>
+  <circle cx="216" cy="252" r="1.6" fill="#fffbe0" opacity="0.85"/>
+
+  <!-- Cat Ears (left ~(148,88), right ~(272,88)) -->
+  <!-- Left ear outer -->
+  <path d="M138 150 C128 118, 134 86, 148 80 C162 76, 186 96, 198 114 Z"
+        fill="url(#pet_snowbell_fur_head)" stroke="#9a8ca8" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Left ear pink inner -->
+  <path d="M144 138 C139 116, 143 96, 151 92 C161 89, 176 104, 184 118 C168 124, 154 132, 144 138 Z"
+        fill="url(#pet_snowbell_ear_inner)"/>
+  <!-- Left ear inner fluff tuft -->
+  <path d="M148 134 Q157 124 166 126 Q158 134 156 140" fill="#ffffff" opacity="0.9"/>
+
+  <!-- Right ear outer -->
+  <path d="M282 150 C292 118, 286 86, 272 80 C258 76, 234 96, 222 114 Z"
+        fill="url(#pet_snowbell_fur_head)" stroke="#9a8ca8" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Right ear pink inner -->
+  <path d="M276 138 C281 116, 277 96, 269 92 C259 89, 244 104, 236 118 C252 124, 266 132, 276 138 Z"
+        fill="url(#pet_snowbell_ear_inner)"/>
+  <!-- Right ear inner fluff tuft -->
+  <path d="M272 134 Q263 124 254 126 Q262 134 264 140" fill="#ffffff" opacity="0.9"/>
+
+  <!-- Fluffy Cat Head (center 210,165, top y=100, fluffy cheek tufts) -->
+  <path d="M210 100 C248 100, 282 124, 286 164 C293 173, 294 186, 284 192 C289 200, 280 212, 268 214 C252 228, 232 234, 210 234 C188 234, 168 228, 152 214 C140 212, 131 200, 136 192 C126 186, 127 173, 134 164 C138 124, 172 100, 210 100 Z"
+        fill="url(#pet_snowbell_fur_head)" stroke="#9a8ca8" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- Delicate forehead fur tuft -->
+  <path d="M201 102 Q208 92 213 101 Q219 94 221 103" fill="#ffffff" stroke="#9a8ca8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Soft subtle cheek shade -->
+  <path d="M150 206 C174 226, 246 226, 270 206 C256 226, 234 232, 210 232 C186 232, 164 226, 150 206 Z"
+        fill="#e5dcf2" opacity="0.55"/>
+
+  <!-- Rosy storybook cheek blushes -->
+  <ellipse cx="149" cy="192" rx="18" ry="11" fill="url(#pet_snowbell_blush)"/>
+  <ellipse cx="271" cy="192" rx="18" ry="11" fill="url(#pet_snowbell_blush)"/>
+
+  <!-- Bright Sapphire-Blue Disney Eyes (left 178,165; right 242,165) -->
+  <!-- Left Eye -->
+  <g>
+    <ellipse cx="178" cy="166" rx="19.5" ry="22.5" fill="#ffffff" stroke="#534266" stroke-width="2.4"/>
+    <ellipse cx="179" cy="167" rx="15.5" ry="18.5" fill="url(#pet_snowbell_iris)"/>
+    <!-- Lower iris luminous crescent -->
+    <path d="M167 174 Q179 184 191 174 Q179 180 167 174 Z" fill="#c7f6ff" opacity="0.82"/>
+    <!-- Deep pupil -->
+    <ellipse cx="179.5" cy="166.5" rx="7.6" ry="9.8" fill="#132559"/>
+    <!-- Double specular white catchlights -->
+    <ellipse cx="172.5" cy="158" rx="5.6" ry="6.2" transform="rotate(-18 172.5 158)" fill="#ffffff"/>
+    <circle cx="186" cy="174.5" r="2.7" fill="#ffffff" opacity="0.95"/>
+    <circle cx="178" cy="154" r="1.6" fill="#ffffff" opacity="0.8"/>
+    <!-- Expressive curved upper lash line -->
+    <path d="M155 157 C163 141, 187 139, 198 153" fill="none" stroke="#3d2e52" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M156 155 L149 148 M161 149 L155 142" stroke="#3d2e52" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Cute tiny arched eyebrow -->
+    <path d="M164 134 Q177 128 190 133" fill="none" stroke="#b9abc9" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Right Eye -->
+  <g>
+    <ellipse cx="242" cy="166" rx="19.5" ry="22.5" fill="#ffffff" stroke="#534266" stroke-width="2.4"/>
+    <ellipse cx="241" cy="167" rx="15.5" ry="18.5" fill="url(#pet_snowbell_iris)"/>
+    <!-- Lower iris luminous crescent -->
+    <path d="M229 174 Q241 184 253 174 Q241 180 229 174 Z" fill="#c7f6ff" opacity="0.82"/>
+    <!-- Deep pupil -->
+    <ellipse cx="240.5" cy="166.5" rx="7.6" ry="9.8" fill="#132559"/>
+    <!-- Double specular white catchlights -->
+    <ellipse cx="234.5" cy="158" rx="5.6" ry="6.2" transform="rotate(-18 234.5 158)" fill="#ffffff"/>
+    <circle cx="248" cy="174.5" r="2.7" fill="#ffffff" opacity="0.95"/>
+    <circle cx="240" cy="154" r="1.6" fill="#ffffff" opacity="0.8"/>
+    <!-- Expressive curved upper lash line -->
+    <path d="M222 153 C233 139, 257 141, 265 157" fill="none" stroke="#3d2e52" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M264 155 L271 148 M259 149 L265 142" stroke="#3d2e52" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Cute tiny arched eyebrow -->
+    <path d="M230 133 Q243 128 256 134" fill="none" stroke="#b9abc9" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Sweet pink nose & smiling kitty mouth -->
+  <path d="M203 186 C203 182, 217 182, 217 186 C217 190, 212 194, 210 194 C208 194, 203 190, 203 186 Z"
+        fill="url(#pet_snowbell_nose)" stroke="#b85777" stroke-width="1.6"/>
+  <ellipse cx="208" cy="185.5" rx="2.4" ry="1.2" fill="#ffffff" opacity="0.8"/>
+  <!-- Sweet ':3' smile -->
+  <path d="M210 194 L210 199" stroke="#6c5270" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M196 200 C199 207, 208 207, 210 199 C212 207, 221 207, 224 200"
+        fill="none" stroke="#6c5270" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Delicate rosy little open-smile accent -->
+  <path d="M206 205 Q210 211 214 205" fill="#ff9eb8" opacity="0.75"/>
+
+  <!-- Delicate graceful cat whiskers -->
+  <g stroke="#b2a4c2" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.9">
+    <path d="M148 186 Q128 182 114 185"/>
+    <path d="M148 195 Q128 196 113 203"/>
+    <path d="M272 186 Q292 182 306 185"/>
+    <path d="M272 195 Q292 196 307 203"/>
+  </g>
+</svg>

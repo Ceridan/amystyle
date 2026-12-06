@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <!-- Castle Balcony (bg_castle_balcony) unique gradients -->
+    <linearGradient id="bg_castle_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8fa9eb"/>
+      <stop offset="28%" stop-color="#c3b8f2"/>
+      <stop offset="56%" stop-color="#f7c8de"/>
+      <stop offset="78%" stop-color="#ffe1cc"/>
+      <stop offset="100%" stop-color="#fff2d9"/>
+    </linearGradient>
+    <radialGradient id="bg_castle_sun_glow" cx="50%" cy="54%" r="44%">
+      <stop offset="0%" stop-color="#fff8e3" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#ffe0c8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#f7c8de" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg_castle_cloud" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.94"/>
+      <stop offset="70%" stop-color="#ffe9f3" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#e3c8eb" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="bg_castle_hill_far" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#cbb8e8"/>
+      <stop offset="100%" stop-color="#e6c8e4"/>
+    </linearGradient>
+    <linearGradient id="bg_castle_hill_mid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b4a3db"/>
+      <stop offset="100%" stop-color="#d8bee0"/>
+    </linearGradient>
+    <linearGradient id="bg_castle_spire" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff5fa"/>
+      <stop offset="60%" stop-color="#e6d6f2"/>
+      <stop offset="100%" stop-color="#c3b0de"/>
+    </linearGradient>
+    <linearGradient id="bg_castle_roof" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c98e8"/>
+      <stop offset="100%" stop-color="#5869b8"/>
+    </linearGradient>
+    <linearGradient id="bg_castle_marble" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fff8f5"/>
+      <stop offset="50%" stop-color="#f5e6ed"/>
+      <stop offset="100%" stop-color="#ddc9dc"/>
+    </linearGradient>
+    <linearGradient id="bg_castle_marble_v" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff9f7"/>
+      <stop offset="55%" stop-color="#f2e2eb"/>
+      <stop offset="100%" stop-color="#d6c0d6"/>
+    </linearGradient>
+    <linearGradient id="bg_castle_floor" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f7e7ef"/>
+      <stop offset="48%" stop-color="#f0d9e8"/>
+      <stop offset="100%" stop-color="#dec3db"/>
+    </linearGradient>
+    <radialGradient id="bg_castle_floor_light" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#fff9eb" stop-opacity="0.72"/>
+      <stop offset="65%" stop-color="#ffebd8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#dec3db" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg_castle_leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#87c998"/>
+      <stop offset="100%" stop-color="#52946d"/>
+    </linearGradient>
+    <radialGradient id="bg_castle_rose" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffc9de"/>
+      <stop offset="55%" stop-color="#f078a8"/>
+      <stop offset="100%" stop-color="#c9497b"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Dreamy Pastel Sunset-to-Twilight Sky -->
+  <rect x="0" y="0" width="1024" height="1536" fill="url(#bg_castle_sky)"/>
+  <ellipse cx="512" cy="760" rx="460" ry="380" fill="url(#bg_castle_sun_glow)"/>
+
+  <!-- Crescent Moon & Twinkling Fairy Stars -->
+  <g>
+    <path d="M812 124 C784 126, 766 154, 774 184 C782 212, 814 226, 842 216 C818 214, 800 198, 796 176 C792 154, 800 134, 812 124 Z"
+          fill="#fff8d6" opacity="0.95"/>
+    <!-- Twinkling 4-point storybook stars -->
+    <g fill="#fffbe6">
+      <path d="M210 118 L214 130 L226 134 L214 138 L210 150 L206 138 L194 134 L206 130 Z" opacity="0.92"/>
+      <path d="M368 84 L371 92 L379 95 L371 98 L368 106 L365 98 L357 95 L365 92 Z" opacity="0.82"/>
+      <path d="M640 108 L643 118 L653 121 L643 124 L640 134 L637 124 L627 121 L637 118 Z" opacity="0.88"/>
+      <path d="M742 238 L744 244 L750 246 L744 248 L742 254 L740 248 L734 246 L740 244 Z" opacity="0.8"/>
+      <path d="M294 252 L296 258 L302 260 L296 262 L294 268 L292 262 L286 260 L292 258 Z" opacity="0.75"/>
+      <circle cx="485" cy="128" r="3" opacity="0.75"/>
+      <circle cx="562" cy="82" r="2.5" opacity="0.7"/>
+      <circle cx="702" cy="166" r="2.8" opacity="0.8"/>
+      <circle cx="248" cy="196" r="2.5" opacity="0.72"/>
+    </g>
+  </g>
+
+  <!-- Fluffy Sunlit Pastel Clouds -->
+  <g fill="url(#bg_castle_cloud)">
+    <!-- Left cloud bank -->
+    <path d="M40 430 C40 398, 72 378, 108 386 C126 356, 174 352, 198 378 C222 368, 254 380, 260 404 C284 406, 298 424, 290 442 C240 448, 95 450, 40 430 Z" opacity="0.88"/>
+    <!-- Right cloud bank -->
+    <path d="M706 492 C712 464, 742 450, 772 460 C792 430, 842 426, 868 452 C896 442, 932 456, 940 482 C966 486, 982 504, 974 522 C910 528, 766 528, 706 492 Z" opacity="0.86"/>
+    <!-- Soft wispy upper-center clouds (low contrast so girl pops!) -->
+    <path d="M372 322 C382 302, 412 296, 434 306 C452 288, 488 290, 502 308 C522 304, 544 316, 542 332 C500 338, 412 338, 372 322 Z" opacity="0.52"/>
+    <path d="M560 668 C578 646, 616 644, 640 658 C662 642, 700 648, 712 670 C732 670, 746 686, 738 700 C688 704, 600 704, 560 668 Z" opacity="0.55"/>
+  </g>
+
+  <!-- Distant Fairytale Castle on Left Horizon (x=95..345, y=540..980) -->
+  <g opacity="0.92">
+    <!-- Far misty valley hills -->
+    <path d="M0 910 Q180 820 380 886 Q570 944 760 874 Q900 826 1024 880 L1024 1140 L0 1140 Z" fill="url(#bg_castle_hill_far)"/>
+    <!-- Castle main wall & towers -->
+    <rect x="148" y="758" width="144" height="142" fill="url(#bg_castle_spire)" stroke="#b8a1d4" stroke-width="2"/>
+    <!-- Left turret -->
+    <rect x="128" y="690" width="44" height="198" fill="url(#bg_castle_spire)" stroke="#b8a1d4" stroke-width="2"/>
+    <path d="M120 692 L150 612 L180 692 Z" fill="url(#bg_castle_roof)"/>
+    <path d="M150 612 L150 594 L168 601 L150 607 Z" fill="#f79ec4"/>
+    <!-- Grand central fairytale spire -->
+    <rect x="192" y="624" width="56" height="252" fill="url(#bg_castle_spire)" stroke="#b8a1d4" stroke-width="2"/>
+    <path d="M182 626 L220 518 L258 626 Z" fill="url(#bg_castle_roof)"/>
+    <path d="M220 518 L220 496 L244 504 L220 512 Z" fill="#ffd46b"/>
+    <!-- Right slender turret -->
+    <rect x="268" y="676" width="40" height="210" fill="url(#bg_castle_spire)" stroke="#b8a1d4" stroke-width="2"/>
+    <path d="M261 678 L288 604 L315 678 Z" fill="url(#bg_castle_roof)"/>
+    <path d="M288 604 L288 588 L305 594 L288 600 Z" fill="#f79ec4"/>
+    <!-- Warm glowing arched castle windows -->
+    <g fill="#ffe694">
+      <path d="M212 690 C212 678, 228 678, 228 690 L228 712 L212 712 Z"/>
+      <path d="M144 734 C144 726, 156 726, 156 734 L156 750 L144 750 Z"/>
+      <path d="M282 722 C282 714, 294 714, 294 722 L294 738 L282 738 Z"/>
+      <path d="M178 806 C178 796, 192 796, 192 806 L192 824 L178 824 Z"/>
+      <path d="M244 806 C244 796, 258 796, 258 806 L258 824 L244 824 Z"/>
+    </g>
+
+    <!-- Distant dainty pavilion spire on right hill -->
+    <rect x="814" y="768" width="38" height="120" fill="url(#bg_castle_spire)" stroke="#b8a1d4" stroke-width="2"/>
+    <path d="M806 770 L833 704 L860 770 Z" fill="url(#bg_castle_roof)"/>
+    <path d="M827 804 C827 796, 839 796, 839 804 L839 820 L827 820 Z" fill="#ffe694"/>
+
+    <!-- Midground misty rolling hills -->
+    <path d="M0 956 Q220 886 470 958 Q720 1020 1024 934 L1024 1140 L0 1140 Z" fill="url(#bg_castle_hill_mid)"/>
+  </g>
+
+  <!-- Elegant Carved Marble Balustrade (y=1025..1210) -->
+  <g>
+    <!-- Lower marble plinth -->
+    <rect x="0" y="1174" width="1024" height="38" fill="url(#bg_castle_marble_v)" stroke="#baa1c2" stroke-width="2.5"/>
+    <!-- Turned classical balusters spaced symmetrically -->
+    <g fill="url(#bg_castle_marble)" stroke="#bfa6c7" stroke-width="2">
+      <path d="M168 1060 L204 1060 C198 1084, 210 1126, 206 1154 L208 1174 L164 1174 L166 1154 C162 1126, 174 1084, 168 1060 Z"/>
+      <path d="M258 1060 L294 1060 C288 1084, 300 1126, 296 1154 L298 1174 L254 1174 L256 1154 C252 1126, 264 1084, 258 1060 Z"/>
+      <path d="M348 1060 L384 1060 C378 1084, 390 1126, 386 1154 L388 1174 L344 1174 L346 1154 C342 1126, 354 1084, 348 1060 Z"/>
+      <path d="M438 1060 L474 1060 C468 1084, 480 1126, 476 1154 L478 1174 L434 1174 L436 1154 C432 1126, 444 1084, 438 1060 Z"/>
+      <path d="M550 1060 L586 1060 C580 1084, 592 1126, 588 1154 L590 1174 L546 1174 L548 1154 C544 1126, 556 1084, 550 1060 Z"/>
+      <path d="M640 1060 L676 1060 C670 1084, 682 1126, 678 1154 L680 1174 L636 1174 L638 1154 C634 1126, 646 1084, 640 1060 Z"/>
+      <path d="M730 1060 L766 1060 C760 1084, 772 1126, 768 1154 L770 1174 L726 1174 L728 1154 C724 1126, 736 1084, 730 1060 Z"/>
+      <path d="M820 1060 L856 1060 C850 1084, 862 1126, 858 1154 L860 1174 L816 1174 L818 1154 C814 1126, 826 1084, 820 1060 Z"/>
+    </g>
+    <!-- Top sculpted marble balustrade rail -->
+    <rect x="0" y="1028" width="1024" height="34" rx="6" fill="url(#bg_castle_marble_v)" stroke="#baa1c2" stroke-width="2.5"/>
+    <line x1="0" y1="1035" x2="1024" y2="1035" stroke="#ffffff" stroke-width="3" opacity="0.8"/>
+  </g>
+
+  <!-- Sunlit Marble Balcony Terrace Floor (grounded clearly at y=1210..1536, hero floor zone y=1320..1460) -->
+  <g>
+    <rect x="0" y="1210" width="1024" height="326" fill="url(#bg_castle_floor)"/>
+    <ellipse cx="512" cy="1385" rx="440" ry="118" fill="url(#bg_castle_floor_light)"/>
+    <!-- Perspective marble tile lines -->
+    <g stroke="#d4b8d6" stroke-width="2" opacity="0.58">
+      <line x1="0" y1="1264" x2="1024" y2="1264"/>
+      <line x1="0" y1="1334" x2="1024" y2="1334"/>
+      <line x1="0" y1="1420" x2="1024" y2="1420"/>
+      <line x1="0" y1="1518" x2="1024" y2="1518"/>
+      <line x1="512" y1="1210" x2="512" y2="1536"/>
+      <line x1="392" y1="1210" x2="292" y2="1536"/>
+      <line x1="272" y1="1210" x2="72" y2="1536"/>
+      <line x1="152" y1="1210" x2="-120" y2="1536"/>
+      <line x1="632" y1="1210" x2="732" y2="1536"/>
+      <line x1="752" y1="1210" x2="952" y2="1536"/>
+      <line x1="872" y1="1210" x2="1144" y2="1536"/>
+    </g>
+    <!-- Soft shadow along base of balustrade -->
+    <rect x="0" y="1210" width="1024" height="18" fill="#baa0c4" opacity="0.28"/>
+  </g>
+
+  <!-- Framing Palace Marble Columns & Upper Arch (left x=0..124, right x=900..1024) -->
+  <g>
+    <!-- Left marble column -->
+    <rect x="0" y="120" width="110" height="1140" fill="url(#bg_castle_marble)" stroke="#b89ec2" stroke-width="2.5"/>
+    <line x1="34" y1="140" x2="34" y2="1240" stroke="#e4d2e6" stroke-width="5"/>
+    <line x1="68" y1="140" x2="68" y2="1240" stroke="#e4d2e6" stroke-width="5"/>
+    <rect x="0" y="1240" width="132" height="44" rx="6" fill="url(#bg_castle_marble_v)" stroke="#b89ec2" stroke-width="2.5"/>
+    <rect x="0" y="1278" width="144" height="32" rx="4" fill="url(#bg_castle_marble_v)" stroke="#b89ec2" stroke-width="2.5"/>
+
+    <!-- Right marble column -->
+    <rect x="914" y="120" width="110" height="1140" fill="url(#bg_castle_marble)" stroke="#b89ec2" stroke-width="2.5"/>
+    <line x1="956" y1="140" x2="956" y2="1240" stroke="#e4d2e6" stroke-width="5"/>
+    <line x1="990" y1="140" x2="990" y2="1240" stroke="#e4d2e6" stroke-width="5"/>
+    <rect x="892" y="1240" width="132" height="44" rx="6" fill="url(#bg_castle_marble_v)" stroke="#b89ec2" stroke-width="2.5"/>
+    <rect x="880" y="1278" width="144" height="32" rx="4" fill="url(#bg_castle_marble_v)" stroke="#b89ec2" stroke-width="2.5"/>
+
+    <!-- Upper sweeping fairytale palace arch frame -->
+    <path d="M0 0 L1024 0 L1024 236 C950 112, 766 44, 512 44 C258 44, 74 112, 0 236 Z"
+          fill="url(#bg_castle_marble_v)" stroke="#b89ec2" stroke-width="3"/>
+    <path d="M0 206 C84 86, 268 24, 512 24 C756 24, 940 86, 1024 206"
+          fill="none" stroke="#f7d58b" stroke-width="4" opacity="0.72"/>
+  </g>
+
+  <!-- Climbing Rose Vines & Blooms Framing Upper Corners -->
+  <g>
+    <!-- Left vine & roses -->
+    <path d="M18 190 C92 204, 152 152, 204 82 M46 270 C106 254, 140 218, 174 156"
+          fill="none" stroke="#5a946e" stroke-width="6" stroke-linecap="round"/>
+    <g fill="url(#bg_castle_leaf)">
+      <ellipse cx="96" cy="186" rx="22" ry="11" transform="rotate(-24 96 186)"/>
+      <ellipse cx="146" cy="146" rx="20" ry="10" transform="rotate(-40 146 146)"/>
+      <ellipse cx="78" cy="248" rx="22" ry="11" transform="rotate(18 78 248)"/>
+      <ellipse cx="132" cy="212" rx="18" ry="9" transform="rotate(-15 132 212)"/>
+      <ellipse cx="192" cy="96" rx="18" ry="9" transform="rotate(-30 192 96)"/>
+    </g>
+    <g>
+      <circle cx="88" cy="202" r="22" fill="url(#bg_castle_rose)"/>
+      <path d="M78 198 Q88 188 98 198 Q88 212 78 198 Z" fill="#ffd9e8" opacity="0.65"/>
+      <circle cx="152" cy="128" r="18" fill="url(#bg_castle_rose)"/>
+      <path d="M144 125 Q152 117 160 125 Q152 135 144 125 Z" fill="#ffd9e8" opacity="0.65"/>
+      <circle cx="52" cy="264" r="16" fill="url(#bg_castle_rose)"/>
+    </g>
+
+    <!-- Right vine & roses -->
+    <path d="M1006 190 C932 204, 872 152, 820 82 M978 270 C918 254, 884 218, 850 156"
+          fill="none" stroke="#5a946e" stroke-width="6" stroke-linecap="round"/>
+    <g fill="url(#bg_castle_leaf)">
+      <ellipse cx="928" cy="186" rx="22" ry="11" transform="rotate(24 928 186)"/>
+      <ellipse cx="878" cy="146" rx="20" ry="10" transform="rotate(40 878 146)"/>
+      <ellipse cx="946" cy="248" rx="22" ry="11" transform="rotate(-18 946 248)"/>
+      <ellipse cx="892" cy="212" rx="18" ry="9" transform="rotate(15 892 212)"/>
+      <ellipse cx="832" cy="96" rx="18" ry="9" transform="rotate(30 832 96)"/>
+    </g>
+    <g>
+      <circle cx="936" cy="202" r="22" fill="url(#bg_castle_rose)"/>
+      <path d="M926 198 Q936 188 946 198 Q936 212 926 198 Z" fill="#ffd9e8" opacity="0.65"/>
+      <circle cx="872" cy="128" r="18" fill="url(#bg_castle_rose)"/>
+      <path d="M864 125 Q872 117 880 125 Q872 135 864 125 Z" fill="#ffd9e8" opacity="0.65"/>
+      <circle cx="972" cy="264" r="16" fill="url(#bg_castle_rose)"/>
+    </g>
+  </g>
+
+  <!-- Drifting Pink Rose Petals & Warm Magic Sparkles -->
+  <g>
+    <path d="M236 392 C246 382, 260 390, 250 404 C240 412, 228 400, 236 392 Z" fill="#f794ba" opacity="0.82"/>
+    <path d="M778 362 C788 352, 802 360, 792 374 C782 382, 770 370, 778 362 Z" fill="#f794ba" opacity="0.82"/>
+    <path d="M188 738 C196 728, 210 736, 200 748 C192 756, 180 746, 188 738 Z" fill="#ffa8c9" opacity="0.78"/>
+    <path d="M842 680 C852 670, 864 680, 854 692 C844 700, 834 688, 842 680 Z" fill="#ffa8c9" opacity="0.78"/>
+    <path d="M268 1390 C278 1384, 290 1390, 282 1400 C274 1406, 262 1396, 268 1390 Z" fill="#f58eb6" opacity="0.75"/>
+    <path d="M746 1442 C756 1436, 768 1442, 760 1452 C752 1458, 740 1448, 746 1442 Z" fill="#f58eb6" opacity="0.75"/>
+    <!-- Floating warm firefly sparkles -->
+    <circle cx="176" cy="540" r="4" fill="#fff6c4" opacity="0.8"/>
+    <circle cx="854" cy="566" r="4.5" fill="#fff6c4" opacity="0.82"/>
+    <circle cx="294" cy="962" r="3.5" fill="#fff6c4" opacity="0.72"/>
+    <circle cx="760" cy="942" r="4" fill="#fff6c4" opacity="0.76"/>
+  </g>
+</svg>

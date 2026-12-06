@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420">
+  <defs>
+    <!-- Biscuit (pet_corgi_puppy) unique gradients -->
+    <radialGradient id="pet_biscuit_shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#855a3b" stop-opacity="0.28"/>
+      <stop offset="70%" stop-color="#855a3b" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#855a3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pet_biscuit_ginger_body" cx="44%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#ffb870"/>
+      <stop offset="52%" stop-color="#eb8c3d"/>
+      <stop offset="100%" stop-color="#c96522"/>
+    </radialGradient>
+    <radialGradient id="pet_biscuit_ginger_head" cx="46%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ffbe7a"/>
+      <stop offset="56%" stop-color="#ed8f40"/>
+      <stop offset="100%" stop-color="#cc6925"/>
+    </radialGradient>
+    <radialGradient id="pet_biscuit_white" cx="48%" cy="35%" r="66%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="74%" stop-color="#fffcf7"/>
+      <stop offset="100%" stop-color="#f0e4d8"/>
+    </radialGradient>
+    <linearGradient id="pet_biscuit_ear_inner" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ffadbc"/>
+      <stop offset="100%" stop-color="#ffe0e3"/>
+    </linearGradient>
+    <linearGradient id="pet_biscuit_iris" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#2b1710"/>
+      <stop offset="55%" stop-color="#593221"/>
+      <stop offset="88%" stop-color="#9e633f"/>
+      <stop offset="100%" stop-color="#cfa176"/>
+    </linearGradient>
+    <linearGradient id="pet_biscuit_nose" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#5e3a2e"/>
+      <stop offset="100%" stop-color="#331c15"/>
+    </linearGradient>
+    <linearGradient id="pet_biscuit_tongue" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ff9ab0"/>
+      <stop offset="100%" stop-color="#e86484"/>
+    </linearGradient>
+    <radialGradient id="pet_biscuit_blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff8d9c" stop-opacity="0.54"/>
+      <stop offset="100%" stop-color="#ff8d9c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Floor shadow at y=385 -->
+  <ellipse cx="212" cy="386" rx="100" ry="15" fill="url(#pet_biscuit_shadow)"/>
+
+  <!-- Fluffy corgi pom-pom tail puff on right hip -->
+  <path d="M274 334 C296 322, 320 328, 322 346 C324 360, 308 372, 290 368 C280 366, 272 356, 274 334 Z"
+        fill="url(#pet_biscuit_white)" stroke="#7a421e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M294 334 C306 332, 314 340, 314 350" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.9"/>
+
+  <!-- Round corgi haunches -->
+  <ellipse cx="148" cy="342" rx="38" ry="40" fill="url(#pet_biscuit_ginger_body)" stroke="#7a421e" stroke-width="3"/>
+  <ellipse cx="272" cy="342" rx="38" ry="40" fill="url(#pet_biscuit_ginger_body)" stroke="#7a421e" stroke-width="3"/>
+
+  <!-- Cute stubby white back paws resting on floor line y=385 -->
+  <ellipse cx="132" cy="376" rx="22" ry="12" fill="url(#pet_biscuit_white)" stroke="#7a421e" stroke-width="2.8"/>
+  <path d="M123 379 Q125 372 127 379 M133 379 Q135 372 137 379" fill="none" stroke="#c49d7d" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="288" cy="376" rx="22" ry="12" fill="url(#pet_biscuit_white)" stroke="#7a421e" stroke-width="2.8"/>
+  <path d="M283 379 Q285 372 287 379 M293 379 Q295 372 297 379" fill="none" stroke="#c49d7d" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Plump corgi torso -->
+  <path d="M146 248 C130 278, 130 340, 148 368 C164 384, 256 384, 272 368 C290 340, 290 278, 274 248 C254 228, 166 228, 146 248 Z"
+        fill="url(#pet_biscuit_ginger_body)" stroke="#7a421e" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- Generous fluffy white corgi chest ruff -->
+  <path d="M158 238 C148 268, 158 308, 180 326 C192 336, 202 342, 210 346 C218 342, 228 336, 240 326 C262 308, 272 268, 262 238 Z"
+        fill="url(#pet_biscuit_white)"/>
+  <!-- Fluffy ruff scallops -->
+  <path d="M168 286 C178 304, 194 316, 210 320 C226 316, 242 304, 252 286"
+        fill="none" stroke="#e8d7c5" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Cute short white corgi front legs & paws on floor line y=385 -->
+  <path d="M166 308 C163 334, 164 358, 168 373 C172 384, 200 385, 204 373 C207 360, 205 334, 202 312"
+        fill="url(#pet_biscuit_white)" stroke="#7a421e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M254 308 C257 334, 256 358, 252 373 C248 384, 220 385, 216 373 C213 360, 215 334, 218 312"
+        fill="url(#pet_biscuit_white)" stroke="#7a421e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M178 382 Q180 374 182 382 M191 382 Q193 374 195 382" fill="none" stroke="#c49d7d" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M225 382 Q227 374 229 382 M238 382 Q240 374 242 382" fill="none" stroke="#c49d7d" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Big Iconic Upright Corgi Ears (left ~(142,76), right ~(278,76)) -->
+  <!-- Left ear -->
+  <path d="M136 154 C112 118, 114 72, 138 64 C162 56, 186 88, 196 116 Z"
+        fill="url(#pet_biscuit_ginger_head)" stroke="#7a421e" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M142 140 C126 114, 128 84, 143 78 C158 72, 174 96, 182 118 C166 124, 152 132, 142 140 Z"
+        fill="url(#pet_biscuit_ear_inner)"/>
+  <path d="M145 134 Q156 122 168 124 Q158 134 156 142" fill="#ffffff" opacity="0.92"/>
+
+  <!-- Right ear -->
+  <path d="M284 154 C308 118, 306 72, 282 64 C258 56, 234 88, 224 116 Z"
+        fill="url(#pet_biscuit_ginger_head)" stroke="#7a421e" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M278 140 C294 114, 292 84, 277 78 C262 72, 246 96, 238 118 C254 124, 268 132, 278 140 Z"
+        fill="url(#pet_biscuit_ear_inner)"/>
+  <path d="M275 134 Q264 122 252 124 Q262 134 264 142" fill="#ffffff" opacity="0.92"/>
+
+  <!-- Corgi Head (center 210,165, top y=100, fluffy cheek tufts) -->
+  <path d="M210 100 C248 100, 280 124, 285 162 C292 172, 292 186, 282 194 C284 206, 272 218, 256 224 C242 232, 226 236, 210 236 C194 236, 178 232, 164 224 C148 218, 136 206, 138 194 C128 186, 128 172, 135 162 C140 124, 172 100, 210 100 Z"
+        fill="url(#pet_biscuit_ginger_head)" stroke="#7a421e" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- Iconic white corgi forehead blaze + fluffy white cheeks & muzzle -->
+  <path d="M210 104 C216 122, 218 146, 224 166 C236 178, 262 180, 276 190 C282 198, 272 214, 254 223 C240 231, 226 235, 210 235 C194 235, 180 231, 166 223 C148 214, 138 198, 144 190 C158 180, 184 178, 196 166 C202 146, 204 122, 210 104 Z"
+        fill="url(#pet_biscuit_white)"/>
+
+  <!-- Cute white eyebrow pips -->
+  <ellipse cx="176" cy="135" rx="9" ry="5" transform="rotate(-12 176 135)" fill="#fff7eb" opacity="0.88"/>
+  <ellipse cx="244" cy="135" rx="9" ry="5" transform="rotate(12 244 135)" fill="#fff7eb" opacity="0.88"/>
+
+  <!-- Rosy corgi cheeks -->
+  <ellipse cx="152" cy="194" rx="16" ry="10" fill="url(#pet_biscuit_blush)"/>
+  <ellipse cx="268" cy="194" rx="16" ry="10" fill="url(#pet_biscuit_blush)"/>
+
+  <!-- Bright Dark Chocolate Disney Eyes (left 178,165; right 242,165) -->
+  <g>
+    <ellipse cx="178" cy="165" rx="18.5" ry="21" fill="#ffffff" stroke="#472615" stroke-width="2.4"/>
+    <ellipse cx="179" cy="166" rx="15" ry="17.5" fill="url(#pet_biscuit_iris)"/>
+    <path d="M168 173 Q179 181 190 173 Q179 178 168 173 Z" fill="#e6be94" opacity="0.72"/>
+    <ellipse cx="179.5" cy="165.5" rx="8.2" ry="9.8" fill="#1c0e09"/>
+    <ellipse cx="172.5" cy="157.5" rx="5.5" ry="6" transform="rotate(-18 172.5 157.5)" fill="#ffffff"/>
+    <circle cx="186" cy="173.5" r="2.6" fill="#ffffff" opacity="0.95"/>
+    <path d="M156 156 C164 141, 187 140, 197 153" fill="none" stroke="#3b1f12" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <g>
+    <ellipse cx="242" cy="165" rx="18.5" ry="21" fill="#ffffff" stroke="#472615" stroke-width="2.4"/>
+    <ellipse cx="241" cy="166" rx="15" ry="17.5" fill="url(#pet_biscuit_iris)"/>
+    <path d="M230 173 Q241 181 252 173 Q241 178 230 173 Z" fill="#e6be94" opacity="0.72"/>
+    <ellipse cx="240.5" cy="165.5" rx="8.2" ry="9.8" fill="#1c0e09"/>
+    <ellipse cx="234.5" cy="157.5" rx="5.5" ry="6" transform="rotate(-18 234.5 157.5)" fill="#ffffff"/>
+    <circle cx="248" cy="173.5" r="2.6" fill="#ffffff" opacity="0.95"/>
+    <path d="M223 153 C233 140, 256 141, 264 156" fill="none" stroke="#3b1f12" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Big cheerful corgi grin with happy pink tongue peek -->
+  <path d="M192 202 Q210 225 228 202 Z" fill="#5e2430"/>
+  <path d="M201 206 C201 217, 205 223, 210 223 C215 223, 219 217, 219 206 Z"
+        fill="url(#pet_biscuit_tongue)"/>
+  <path d="M210 194 L210 201" stroke="#4f2d1b" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M188 199 C194 209, 206 208, 210 200 C214 208, 226 209, 232 199"
+        fill="none" stroke="#4f2d1b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Glossy dark corgi button nose -->
+  <path d="M199 186 C199 179, 221 179, 221 186 C221 192, 214 197, 210 197 C206 197, 199 192, 199 186 Z"
+        fill="url(#pet_biscuit_nose)" stroke="#26140d" stroke-width="1.8"/>
+  <ellipse cx="206" cy="184.5" rx="4" ry="1.9" transform="rotate(-12 206 184.5)" fill="#ffffff" opacity="0.68"/>
+</svg>

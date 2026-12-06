@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420">
+  <defs>
+    <!-- Mini Crown (pet_acc_crown) unique gradients -->
+    <linearGradient id="pet_acc_crown_sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.58"/>
+      <stop offset="40%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="75%" stop-color="#4d2612" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#4d2612" stop-opacity="0.30"/>
+    </linearGradient>
+    <linearGradient id="pet_acc_crown_band" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4a2810" stop-opacity="0.22"/>
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#ffffff" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#4a2810" stop-opacity="0.26"/>
+    </linearGradient>
+    <radialGradient id="pet_acc_crown_gem" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#4a1d3a" stop-opacity="0.28"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Perched playfully atop the head around (210, 88) -->
+  <g transform="translate(210 86) rotate(-5)">
+    <!-- Soft shadow onto head crown -->
+    <ellipse cx="0" cy="18" rx="38" ry="8" fill="#4f324a" opacity="0.20"/>
+
+    <!-- Back royal velvet dome peeking behind crown points -->
+    <path d="M-26 8 C-24 -12, -12 -22, 0 -22 C12 -22, 24 -12, 26 8 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#6b3e4f" stroke-width="2"/>
+
+    <!-- Main sculpted royal princess crown silhouette -->
+    <path d="M-34 14 L-40 -16 C-28 -6, -20 -6, -15 -22 C-8 -10, -4 -10, 0 -32 C4 -10, 8 -10, 15 -22 C20 -6, 28 -6, 40 -16 L34 14 C14 20, -14 20, -34 14 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#6e4226" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M-34 14 L-40 -16 C-28 -6, -20 -6, -15 -22 C-8 -10, -4 -10, 0 -32 C4 -10, 8 -10, 15 -22 C20 -6, 28 -6, 40 -16 L34 14 C14 20, -14 20, -34 14 Z"
+          fill="url(#pet_acc_crown_sheen)"/>
+
+    <!-- Golden accent trim band along the lower rim -->
+    <path d="M-35 7 C-14 14, 14 14, 35 7 L34 15 C14 22, -14 22, -34 15 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#7a4c14" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M-35 7 C-14 14, 14 14, 35 7 L34 15 C14 22, -14 22, -34 15 Z"
+          fill="url(#pet_acc_crown_band)"/>
+
+    <!-- Delicate filigree shine lines inside crown prongs -->
+    <path d="M-28 2 L-32 -10 M-12 2 L-13 -14 M0 0 L0 -22 M12 2 L13 -14 M28 2 L32 -10"
+          stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.52"/>
+
+    <!-- Pearls crowning each prong tip -->
+    <circle cx="-40" cy="-18" r="4.8" fill="var(--item-accent, #f7c948)" stroke="#7a4c14" stroke-width="1.8"/>
+    <circle cx="-41.5" cy="-19.5" r="1.5" fill="#ffffff" opacity="0.9"/>
+
+    <circle cx="-15" cy="-24" r="4.6" fill="var(--item-secondary, #ffd6ea)" stroke="#6e4226" stroke-width="1.8"/>
+    <circle cx="-16.3" cy="-25.3" r="1.5" fill="#ffffff" opacity="0.9"/>
+
+    <circle cx="0" cy="-35" r="6" fill="var(--item-accent, #f7c948)" stroke="#7a4c14" stroke-width="2"/>
+    <circle cx="-2" cy="-37" r="2" fill="#ffffff" opacity="0.95"/>
+
+    <circle cx="15" cy="-24" r="4.6" fill="var(--item-secondary, #ffd6ea)" stroke="#6e4226" stroke-width="1.8"/>
+    <circle cx="13.7" cy="-25.3" r="1.5" fill="#ffffff" opacity="0.9"/>
+
+    <circle cx="40" cy="-18" r="4.8" fill="var(--item-accent, #f7c948)" stroke="#7a4c14" stroke-width="1.8"/>
+    <circle cx="38.5" cy="-19.5" r="1.5" fill="#ffffff" opacity="0.9"/>
+
+    <!-- Centerpiece heart gem & side diamond studs -->
+    <path d="M0 10 C-7 5, -9 -1, -4 -4 C-1 -5.5, 0 -2.5, 0 -2.5 C0 -2.5, 1 -5.5, 4 -4 C9 -1, 7 5, 0 10 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#6e3a52" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M0 10 C-7 5, -9 -1, -4 -4 C-1 -5.5, 0 -2.5, 0 -2.5 C0 -2.5, 1 -5.5, 4 -4 C9 -1, 7 5, 0 10 Z"
+          fill="url(#pet_acc_crown_gem)"/>
+    <circle cx="-2.2" cy="-1.5" r="1.4" fill="#ffffff" opacity="0.92"/>
+
+    <circle cx="-20" cy="11" r="3.2" fill="var(--item-secondary, #ffd6ea)" stroke="#7a4c14" stroke-width="1.4"/>
+    <circle cx="20" cy="11" r="3.2" fill="var(--item-secondary, #ffd6ea)" stroke="#7a4c14" stroke-width="1.4"/>
+
+    <!-- Twinkling fairy stars -->
+    <path d="M-48 -28 L-46.5 -23 L-41.5 -21.5 L-46.5 -20 L-48 -15 L-49.5 -20 L-54.5 -21.5 L-49.5 -23 Z"
+          fill="#ffffff" stroke="var(--item-accent, #f7c948)" stroke-width="0.9"/>
+    <path d="M48 -32 L49.5 -27.5 L54 -26 L49.5 -24.5 L48 -20 L46.5 -24.5 L42 -26 L46.5 -27.5 Z"
+          fill="#ffffff" stroke="var(--item-accent, #f7c948)" stroke-width="0.9"/>
+  </g>
+</svg>

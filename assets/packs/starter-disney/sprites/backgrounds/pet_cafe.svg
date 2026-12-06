@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <!-- Kitty Café (bg_pet_cafe) unique gradients -->
+    <linearGradient id="bg_cafe_wall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f2fcf8"/>
+      <stop offset="58%" stop-color="#e3f7f0"/>
+      <stop offset="100%" stop-color="#d2efe5"/>
+    </linearGradient>
+    <linearGradient id="bg_cafe_window_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c4e6ff"/>
+      <stop offset="55%" stop-color="#e8f5ff"/>
+      <stop offset="100%" stop-color="#fff5e6"/>
+    </linearGradient>
+    <linearGradient id="bg_cafe_awning_pink" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff9ec2"/>
+      <stop offset="75%" stop-color="#f578a8"/>
+      <stop offset="100%" stop-color="#de5d8e"/>
+    </linearGradient>
+    <linearGradient id="bg_cafe_awning_cream" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf7"/>
+      <stop offset="80%" stop-color="#fff3e0"/>
+      <stop offset="100%" stop-color="#f0dec5"/>
+    </linearGradient>
+    <linearGradient id="bg_cafe_wainscot" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffaf2"/>
+      <stop offset="100%" stop-color="#f2e4d3"/>
+    </linearGradient>
+    <linearGradient id="bg_cafe_floor" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f2cfab"/>
+      <stop offset="52%" stop-color="#e3b68a"/>
+      <stop offset="100%" stop-color="#cf9b6b"/>
+    </linearGradient>
+    <linearGradient id="bg_cafe_wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e8bd8e"/>
+      <stop offset="100%" stop-color="#c79563"/>
+    </linearGradient>
+    <linearGradient id="bg_cafe_chalkboard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4d5c63"/>
+      <stop offset="100%" stop-color="#36424a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Pastel Mint-Cream Café Wall -->
+  <rect x="0" y="0" width="1024" height="1264" fill="url(#bg_cafe_wall)"/>
+
+  <!-- Wainscoting Lower Wall Panels (y=942..1262) -->
+  <g>
+    <rect x="0" y="944" width="1024" height="320" fill="url(#bg_cafe_wainscot)"/>
+    <rect x="0" y="932" width="1024" height="20" fill="#ffffff" stroke="#dbc7b2" stroke-width="2"/>
+    <g fill="#fffcf7" stroke="#e0ccb8" stroke-width="2.5">
+      <rect x="34" y="980" width="174" height="218" rx="8"/>
+      <rect x="242" y="980" width="174" height="218" rx="8"/>
+      <rect x="450" y="980" width="124" height="218" rx="8"/>
+      <rect x="608" y="980" width="174" height="218" rx="8"/>
+      <rect x="816" y="980" width="174" height="218" rx="8"/>
+    </g>
+    <rect x="0" y="1228" width="1024" height="36" fill="#fffdf9" stroke="#d9c3ad" stroke-width="2"/>
+  </g>
+
+  <!-- Large Arched Parisian Café Window Behind Center (x=286..738, y=268..930) -->
+  <g>
+    <!-- Outer cream wood arch frame -->
+    <path d="M270 932 L270 468 C270 326, 374 252, 512 252 C650 252, 754 326, 754 468 L754 932 Z"
+          fill="#fffdf8" stroke="#d4bda7" stroke-width="4"/>
+    <!-- Sunlit Parisian street vista outside -->
+    <path d="M290 912 L290 472 C290 344, 386 274, 512 274 C638 274, 734 344, 734 472 L734 912 Z"
+          fill="url(#bg_cafe_window_sky)"/>
+    <!-- Soft pastel clouds outside -->
+    <path d="M332 452 C340 428, 372 420, 396 432 C414 408, 452 410, 468 432 C490 430, 508 446, 504 464 C456 470, 372 470, 332 452 Z"
+          fill="#ffffff" opacity="0.85"/>
+    <path d="M558 518 C568 498, 594 492, 616 502 C634 482, 668 486, 682 506 C700 504, 714 518, 708 534 C664 538, 592 538, 558 518 Z"
+          fill="#ffffff" opacity="0.8"/>
+    <!-- Soft pastel Parisian buildings across the street (low contrast so center stays bright!) -->
+    <g opacity="0.72">
+      <rect x="290" y="710" width="142" height="202" fill="#ffdfeb"/>
+      <rect x="432" y="742" width="160" height="170" fill="#fff2d6"/>
+      <rect x="592" y="698" width="142" height="214" fill="#e2d9ff"/>
+      <path d="M290 710 L360 668 L432 710 Z" fill="#f0b6cf"/>
+      <path d="M592 698 L664 656 L734 698 Z" fill="#c7b8f2"/>
+      <!-- Soft sunlit street tree -->
+      <circle cx="336" cy="842" r="46" fill="#b4e3ba"/>
+      <circle cx="688" cy="836" r="48" fill="#b4e3ba"/>
+    </g>
+    <!-- Crisp cream café window mullions -->
+    <g stroke="#fffdf8" stroke-width="10" fill="none">
+      <line x1="512" y1="274" x2="512" y2="912"/>
+      <line x1="290" y1="490" x2="734" y2="490"/>
+      <line x1="290" y1="704" x2="734" y2="704"/>
+    </g>
+    <!-- Subtle window sill with tiny blooming planter box -->
+    <rect x="252" y="908" width="520" height="26" rx="8" fill="#fffdf8" stroke="#d4bda7" stroke-width="2.5"/>
+  </g>
+
+  <!-- Left Wall: Framed Café Chalkboard Menu with Cute Cat & Teacup Doodle -->
+  <g>
+    <rect x="38" y="388" width="186" height="256" rx="14" fill="url(#bg_cafe_wood)" stroke="#a8794b" stroke-width="3"/>
+    <rect x="52" y="402" width="158" height="228" rx="8" fill="url(#bg_cafe_chalkboard)"/>
+    <!-- Cute chalk cat-head doodle -->
+    <g fill="none" stroke="#fff9eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
+      <path d="M106 462 L102 436 L122 448 Q131 445 140 448 L160 436 L156 462 C164 476, 154 494, 131 494 C108 494, 98 476, 106 462 Z"/>
+      <circle cx="122" cy="470" r="2.2" fill="#fff9eb"/>
+      <circle cx="140" cy="470" r="2.2" fill="#fff9eb"/>
+      <path d="M126 478 Q131 482 136 478"/>
+      <!-- Chalk menu squiggles & heart -->
+      <line x1="78" y1="528" x2="184" y2="528" stroke="#ffd6e8"/>
+      <line x1="88" y1="554" x2="174" y2="554"/>
+      <line x1="88" y1="578" x2="164" y2="578"/>
+      <path d="M131 612 C121 604, 120 595, 126 593 C129 592, 131 596, 131 596 C131 596, 133 592, 136 593 C142 595, 141 604, 131 612 Z" fill="#ffa8cc" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- Right Wall: Adorable Cat-Ear Wall Shelf with Teacups & Potted Plant -->
+  <g>
+    <!-- Cat-ear wooden wall backboard -->
+    <path d="M812 522 L810 462 L858 492 C878 486, 906 486, 926 492 L974 462 L972 522 C982 544, 982 586, 970 618 L814 618 C802 586, 802 544, 812 522 Z"
+          fill="#fff5e6" stroke="#cfa57c" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Inner pastel pink ear accents -->
+    <path d="M820 506 L819 478 L848 496 Z" fill="#ffd4e5"/>
+    <path d="M964 506 L965 478 L936 496 Z" fill="#ffd4e5"/>
+    <!-- Floating shelf ledge -->
+    <rect x="794" y="608" width="196" height="20" rx="7" fill="url(#bg_cafe_wood)" stroke="#a8794b" stroke-width="2.4"/>
+    <!-- Stacked pastel teacups -->
+    <path d="M824 608 L820 582 L856 582 L852 608 Z" fill="#ffbcd9" stroke="#cf7ca1" stroke-width="2"/>
+    <path d="M855 588 C865 588, 865 602, 853 602" fill="none" stroke="#cf7ca1" stroke-width="2.4"/>
+    <path d="M876 608 L872 582 L908 582 L904 608 Z" fill="#bce6ff" stroke="#78b0d4" stroke-width="2"/>
+    <path d="M907 588 C917 588, 917 602, 905 602" fill="none" stroke="#78b0d4" stroke-width="2.4"/>
+    <!-- Tiny potted leafy plant -->
+    <path d="M934 608 L929 580 L963 580 L958 608 Z" fill="#f7cfa8" stroke="#c49062" stroke-width="2"/>
+    <circle cx="946" cy="566" r="14" fill="#82cf96"/>
+    <circle cx="934" cy="574" r="10" fill="#6cc283"/>
+    <circle cx="958" cy="574" r="10" fill="#6cc283"/>
+  </g>
+
+  <!-- Cheerful Pastel Bunting Flags Strung Under the Awning -->
+  <g>
+    <path d="M0 198 Q256 266 512 220 Q768 266 1024 198" fill="none" stroke="#d4ab87" stroke-width="3"/>
+    <polygon points="72,218 124,228 96,276" fill="#ffd4e5" stroke="#d98cab" stroke-width="2"/>
+    <polygon points="154,234 206,240 178,288" fill="#ffeaa3" stroke="#d6b458" stroke-width="2"/>
+    <polygon points="238,242 290,242 264,292" fill="#bfe8ff" stroke="#7cb4d6" stroke-width="2"/>
+    <polygon points="324,240 376,236 352,286" fill="#d9c4ff" stroke="#9e82cc" stroke-width="2"/>
+    <polygon points="410,232 462,226 438,274" fill="#b8f0d4" stroke="#6ec29a" stroke-width="2"/>
+
+    <polygon points="562,226 614,232 586,274" fill="#b8f0d4" stroke="#6ec29a" stroke-width="2"/>
+    <polygon points="648,236 700,240 672,286" fill="#d9c4ff" stroke="#9e82cc" stroke-width="2"/>
+    <polygon points="734,242 786,242 760,292" fill="#bfe8ff" stroke="#7cb4d6" stroke-width="2"/>
+    <polygon points="818,240 870,234 846,288" fill="#ffeaa3" stroke="#d6b458" stroke-width="2"/>
+    <polygon points="900,228 952,218 928,276" fill="#ffd4e5" stroke="#d98cab" stroke-width="2"/>
+  </g>
+
+  <!-- Scalloped Strawberry-Pink & Cream Striped Parisian Café Awning (y=0..186) -->
+  <g>
+    <!-- Soft shadow below awning -->
+    <path d="M0 170 L1024 170 L1024 192 Q960 226 896 192 Q832 226 768 192 Q704 226 640 192 Q576 226 512 192 Q448 226 384 192 Q320 226 256 192 Q192 226 128 192 Q64 226 0 192 Z"
+          fill="#85a69b" opacity="0.22"/>
+    <!-- 8 alternating scalloped stripes -->
+    <path d="M0 0 L128 0 L128 164 C128 196, 0 196, 0 164 Z" fill="url(#bg_cafe_awning_pink)" stroke="#cc5c89" stroke-width="2.5"/>
+    <path d="M128 0 L256 0 L256 164 C256 196, 128 196, 128 164 Z" fill="url(#bg_cafe_awning_cream)" stroke="#d4bda3" stroke-width="2.5"/>
+    <path d="M256 0 L384 0 L384 164 C384 196, 256 196, 256 164 Z" fill="url(#bg_cafe_awning_pink)" stroke="#cc5c89" stroke-width="2.5"/>
+    <path d="M384 0 L512 0 L512 164 C512 196, 384 196, 384 164 Z" fill="url(#bg_cafe_awning_cream)" stroke="#d4bda3" stroke-width="2.5"/>
+    <path d="M512 0 L640 0 L640 164 C640 196, 512 196, 512 164 Z" fill="url(#bg_cafe_awning_pink)" stroke="#cc5c89" stroke-width="2.5"/>
+    <path d="M640 0 L768 0 L768 164 C768 196, 640 196, 640 164 Z" fill="url(#bg_cafe_awning_cream)" stroke="#d4bda3" stroke-width="2.5"/>
+    <path d="M768 0 L896 0 L896 164 C896 196, 768 196, 768 164 Z" fill="url(#bg_cafe_awning_pink)" stroke="#cc5c89" stroke-width="2.5"/>
+    <path d="M896 0 L1024 0 L1024 164 C1024 196, 896 196, 896 164 Z" fill="url(#bg_cafe_awning_cream)" stroke="#d4bda3" stroke-width="2.5"/>
+    <!-- Golden scalloped trim bar -->
+    <line x1="0" y1="150" x2="1024" y2="150" stroke="#f7d583" stroke-width="4" opacity="0.72"/>
+  </g>
+
+  <!-- Warm Sunlit Café Wooden Floor (y=1260..1536, clear hero standing zone y=1320..1460) -->
+  <g>
+    <rect x="0" y="1260" width="1024" height="276" fill="url(#bg_cafe_floor)"/>
+    <g stroke="#bd8a5c" stroke-width="2.2" opacity="0.48">
+      <line x1="0" y1="1310" x2="1024" y2="1310"/>
+      <line x1="0" y1="1374" x2="1024" y2="1374"/>
+      <line x1="0" y1="1450" x2="1024" y2="1450"/>
+      <line x1="176" y1="1260" x2="54" y2="1536"/>
+      <line x1="344" y1="1260" x2="278" y2="1536"/>
+      <line x1="512" y1="1260" x2="512" y2="1536"/>
+      <line x1="680" y1="1260" x2="746" y2="1536"/>
+      <line x1="848" y1="1260" x2="970" y2="1536"/>
+    </g>
+    <!-- Soft sunlit floor glow in center -->
+    <ellipse cx="512" cy="1404" rx="340" ry="88" fill="#fff8e6" opacity="0.34"/>
+  </g>
+
+  <!-- Cute Left Parisian Bistro Table with Kitty Teacup & Macarons (x=0..230) -->
+  <g>
+    <ellipse cx="112" cy="1384" rx="92" ry="20" fill="#a87549" opacity="0.28"/>
+    <!-- Table pedestal & curved wrought-iron feet -->
+    <path d="M112 1170 L112 1364 M112 1344 C82 1354, 62 1372, 54 1384 M112 1344 C142 1354, 162 1372, 170 1384"
+          fill="none" stroke="#856556" stroke-width="10" stroke-linecap="round"/>
+    <!-- Round cream marble tabletop -->
+    <ellipse cx="112" cy="1164" rx="122" ry="30" fill="#fffaf5" stroke="#d4bda7" stroke-width="3"/>
+    <ellipse cx="112" cy="1160" rx="108" ry="22" fill="#fffdf9"/>
+    <!-- Cute kitty-ear teacup on saucer -->
+    <ellipse cx="76" cy="1156" rx="28" ry="8" fill="#ffd9eb" stroke="#cf7ca1" stroke-width="2"/>
+    <path d="M58 1152 L55 1126 L64 1118 L70 1126 L82 1126 L88 1118 L97 1126 L94 1152 Z"
+          fill="#ffffff" stroke="#cf7ca1" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M96 1132 C106 1132, 106 1146, 94 1146" fill="none" stroke="#cf7ca1" stroke-width="2.4"/>
+    <!-- Pastel macaron stack on plate -->
+    <ellipse cx="156" cy="1158" rx="32" ry="9" fill="#e0f7ee" stroke="#7cb8a2" stroke-width="2"/>
+    <rect x="136" y="1142" width="40" height="12" rx="6" fill="#ffaccb" stroke="#cf7396" stroke-width="1.8"/>
+    <rect x="138" y="1130" width="36" height="12" rx="6" fill="#ffe699" stroke="#cfa848" stroke-width="1.8"/>
+    <rect x="140" y="1118" width="32" height="12" rx="6" fill="#b8f0d8" stroke="#6db396" stroke-width="1.8"/>
+  </g>
+
+  <!-- Cozy Woven Kitty Basket in Right Foreground Corner (x=812..1000, y=1326..1430) -->
+  <g>
+    <ellipse cx="904" cy="1420" rx="98" ry="28" fill="#a87549" opacity="0.28"/>
+    <!-- Plush mint inner cushion -->
+    <ellipse cx="904" cy="1366" rx="82" ry="28" fill="#c7f5e4" stroke="#75bfa5" stroke-width="2.4"/>
+    <!-- Woven cream-honey basket body -->
+    <path d="M812 1368 C814 1408, 848 1424, 904 1424 C960 1424, 994 1408, 996 1368 C972 1384, 836 1384, 812 1368 Z"
+          fill="#f2d4b1" stroke="#b88c5e" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Woven basket texture stripes -->
+    <path d="M824 1392 Q904 1408 984 1392 M840 1408 Q904 1420 968 1408"
+          fill="none" stroke="#cfa376" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+</svg>
