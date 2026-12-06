@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="hair_long_waves_b_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="55%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </linearGradient>
+    <linearGradient id="hair_long_waves_b_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--hair-shade, #482615)" stop-opacity="0.72"/>
+      <stop offset="25%" stop-color="var(--hair-shade, #482615)" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="var(--hair-shade, #482615)" stop-opacity="0.5"/>
+      <stop offset="75%" stop-color="var(--hair-shade, #482615)" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)" stop-opacity="0.72"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep back mass of flowing princess waves cascading past the waist -->
+  <path d="M512 162
+           C418 162 362 224 358 320
+           C354 398 332 456 322 536
+           C312 612 344 662 332 738
+           C322 798 340 854 374 888
+           C382 864 396 846 410 864
+           C426 882 454 892 480 874
+           C498 862 526 862 544 874
+           C570 892 598 882 614 864
+           C628 846 642 864 650 888
+           C684 854 702 798 692 738
+           C680 662 712 612 702 536
+           C692 456 670 398 666 320
+           C662 224 606 162 512 162 Z"
+        fill="url(#hair_long_waves_b_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.6" stroke-linejoin="round"/>
+
+  <!-- Interior depth shadow behind neck/torso -->
+  <path d="M402 360 C382 470 374 630 398 852 C448 872 576 872 626 852 C650 630 642 470 622 360 Z"
+        fill="url(#hair_long_waves_b_sh)"/>
+
+  <!-- Flowing sculpted wave ribbons & highlights -->
+  <path d="M372 340 C346 420 356 490 342 566 C332 624 358 686 350 756 C346 792 358 824 374 844"
+        fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="11" stroke-linecap="round" opacity="0.48"/>
+  <path d="M652 340 C678 420 668 490 682 566 C692 624 666 686 674 756 C678 792 666 824 650 844"
+        fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="11" stroke-linecap="round" opacity="0.48"/>
+  <path d="M404 495 C386 580 392 670 376 765 C372 794 382 824 402 842"
+        fill="none" stroke="var(--hair-shade, #482615)" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+  <path d="M620 495 C638 580 632 670 648 765 C652 794 642 824 622 842"
+        fill="none" stroke="var(--hair-shade, #482615)" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+  <!-- Soft outer curled wave tips -->
+  <path d="M332 622 C314 664 316 716 336 746" fill="none" stroke="var(--hair-shade, #482615)" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  <path d="M692 622 C710 664 708 716 688 746" fill="none" stroke="var(--hair-shade, #482615)" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+</svg>

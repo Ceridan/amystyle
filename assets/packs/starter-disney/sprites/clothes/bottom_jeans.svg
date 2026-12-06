@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="bottom_jeans_main" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--item-primary, #63b3ed)"/>
+      <stop offset="50%" stop-color="var(--item-primary, #63b3ed)"/>
+      <stop offset="100%" stop-color="var(--item-primary, #63b3ed)"/>
+    </linearGradient>
+    <linearGradient id="bottom_jeans_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1e2442" stop-opacity="0.32"/>
+      <stop offset="18%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="48%" stop-color="#1e2442" stop-opacity="0.22"/>
+      <stop offset="52%" stop-color="#1e2442" stop-opacity="0.22"/>
+      <stop offset="82%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#1e2442" stop-opacity="0.32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full-Length Classic Fitted Jeans (y=704..1358) -->
+  <g id="bottom_jeans_body">
+    <path d="M440 704
+             Q512 716 584 704
+             C594 748 614 784 615 826
+             C616 894 610 986 604 1094
+             C606 1170 604 1252 590 1336
+             L540 1336
+             C534 1244 530 1166 534 1094
+             C526 1018 520 946 516 892
+             C514 882 510 882 508 892
+             C504 946 498 1018 490 1094
+             C494 1166 490 1244 484 1336
+             L434 1336
+             C420 1252 418 1170 420 1094
+             C414 986 408 894 409 826
+             C410 784 430 748 440 704 Z"
+          fill="url(#bottom_jeans_main)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M440 704 Q512 716 584 704 C594 748 614 784 615 826 C616 894 610 986 604 1094 C606 1170 604 1252 590 1336 L540 1336 C534 1244 530 1166 534 1094 C526 1018 520 946 516 892 C514 882 510 882 508 892 C504 946 498 1018 490 1094 C494 1166 490 1244 484 1336 L434 1336 C420 1252 418 1170 420 1094 C414 986 408 894 409 826 C410 784 430 748 440 704 Z"
+          fill="url(#bottom_jeans_sh)"/>
+
+    <!-- Cute Turned-Up Denim Ankle Cuffs (y=1326..1358) -->
+    <path d="M430 1326 L488 1326 L486 1358 C468 1364 446 1364 432 1358 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M536 1326 L594 1326 L592 1358 C578 1364 556 1364 538 1358 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Waistband, Belt Loops & Golden Denim Button -->
+    <path d="M438 728 Q512 740 586 728" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="2.4" stroke-dasharray="6 4"/>
+    <rect x="462" y="707" width="8" height="24" rx="3" fill="var(--item-primary, #63b3ed)" stroke="#5a3d4a" stroke-opacity="0.65" stroke-width="2"/>
+    <rect x="554" y="707" width="8" height="24" rx="3" fill="var(--item-primary, #63b3ed)" stroke="#5a3d4a" stroke-opacity="0.65" stroke-width="2"/>
+    <circle cx="512" cy="720" r="6" fill="var(--item-accent, #f7c948)" stroke="#8a621c" stroke-width="2"/>
+
+    <!-- Zipper Fly & Front Curved Pockets with Topstitching -->
+    <path d="M512 732 L512 832 C512 848 524 854 532 854" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round"/>
+    <path d="M436 742 C446 772 468 794 494 794" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="2.6" stroke-dasharray="6 4" stroke-linecap="round"/>
+    <path d="M588 742 C578 772 556 794 530 794" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="2.6" stroke-dasharray="6 4" stroke-linecap="round"/>
+
+    <!-- Cute Embroidered Heart Stitch Detail on Right Hip/Thigh Pocket -->
+    <path d="M566 814 C561 806 551 808 552 817 C553 824 561 829 566 834 C571 829 579 824 580 817 C581 808 571 806 566 814 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="var(--item-accent, #f7c948)" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- Soft denim knee fade highlights & creases -->
+    <ellipse cx="456" cy="1096" rx="22" ry="34" fill="#ffffff" opacity="0.14"/>
+    <ellipse cx="568" cy="1096" rx="22" ry="34" fill="#ffffff" opacity="0.14"/>
+    <path d="M438 1110 Q456 1118 474 1110 M550 1110 Q568 1118 586 1110" fill="none" stroke="#1e2442" stroke-opacity="0.22" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+</svg>

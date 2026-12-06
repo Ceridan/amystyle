@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="body_classic_skin_v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--skin-base, #f6cbb0)"/>
+      <stop offset="72%" stop-color="var(--skin-base, #f6cbb0)"/>
+      <stop offset="100%" stop-color="var(--skin-shade, #e4ad8d)"/>
+    </linearGradient>
+    <linearGradient id="body_classic_skin_h" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--skin-shade, #e4ad8d)"/>
+      <stop offset="18%" stop-color="var(--skin-base, #f6cbb0)"/>
+      <stop offset="50%" stop-color="var(--skin-base, #f6cbb0)"/>
+      <stop offset="82%" stop-color="var(--skin-base, #f6cbb0)"/>
+      <stop offset="100%" stop-color="var(--skin-shade, #e4ad8d)"/>
+    </linearGradient>
+    <radialGradient id="body_classic_head_g" cx="50%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="var(--skin-base, #f6cbb0)"/>
+      <stop offset="74%" stop-color="var(--skin-base, #f6cbb0)"/>
+      <stop offset="100%" stop-color="var(--skin-shade, #e4ad8d)"/>
+    </radialGradient>
+    <radialGradient id="body_classic_blush_l" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="var(--skin-blush, #f499a2)" stop-opacity="0.52"/>
+      <stop offset="65%" stop-color="var(--skin-blush, #f499a2)" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="var(--skin-blush, #f499a2)" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="body_classic_blush_r" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="var(--skin-blush, #f499a2)" stop-opacity="0.52"/>
+      <stop offset="65%" stop-color="var(--skin-blush, #f499a2)" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="var(--skin-blush, #f499a2)" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="body_classic_knee_tint" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="var(--skin-blush, #f499a2)" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="var(--skin-blush, #f499a2)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body_classic_under_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffaf5"/>
+      <stop offset="100%" stop-color="#f6e7da"/>
+    </linearGradient>
+    <linearGradient id="body_classic_neck_sh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--skin-shade, #e4ad8d)" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="var(--skin-shade, #e4ad8d)" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="body_classic_ground" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6d4b5e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#6d4b5e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Subtle grounding shadow -->
+  <ellipse cx="512" cy="1429" rx="132" ry="18" fill="url(#body_classic_ground)"/>
+
+  <!-- Arms & graceful hands (gentle A-pose) -->
+  <g id="body_classic_arms">
+    <!-- Left Arm -->
+    <path d="M408 505
+             C388 516 376 544 366 588
+             C355 636 346 664 337 686
+             C326 714 316 776 306 842
+             C300 854 293 874 291 891
+             C290 899 295 903 300 899
+             C301 898 302 895 304 890
+             C301 903 298 910 303 913
+             C308 916 312 910 315 898
+             C314 910 314 915 319 915
+             C324 915 326 905 327 892
+             C328 885 329 881 331 878
+             C335 883 340 885 343 880
+             C346 875 342 866 336 857
+             C333 853 331 849 331 846
+             C348 794 362 730 372 692
+             C388 652 409 612 432 576
+             Z"
+          fill="url(#body_classic_skin_h)" stroke="#8b5a46" stroke-opacity="0.62" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- Left inner arm soft shading -->
+    <path d="M372 692 C358 740 344 796 330 845 C325 846 322 842 325 832 C338 785 352 732 365 688 C382 645 404 606 426 572 C430 573 432 575 432 576 C409 612 388 652 372 692 Z"
+          fill="var(--skin-shade, #e4ad8d)" opacity="0.32"/>
+
+    <!-- Right Arm (exact mirror) -->
+    <path d="M616 505
+             C636 516 648 544 658 588
+             C669 636 678 664 687 686
+             C698 714 708 776 718 842
+             C724 854 731 874 733 891
+             C734 899 729 903 724 899
+             C723 898 722 895 720 890
+             C723 903 726 910 721 913
+             C716 916 712 910 709 898
+             C710 910 710 915 705 915
+             C700 915 698 905 697 892
+             C696 885 695 881 693 878
+             C689 883 684 885 681 880
+             C678 875 682 866 688 857
+             C691 853 693 849 693 846
+             C676 794 662 730 652 692
+             C636 652 615 612 592 576
+             Z"
+          fill="url(#body_classic_skin_h)" stroke="#8b5a46" stroke-opacity="0.62" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- Right inner arm soft shading -->
+    <path d="M652 692 C666 740 680 796 694 845 C699 846 702 842 699 832 C686 785 672 732 659 688 C642 645 620 606 598 572 C594 573 592 575 592 576 C615 612 636 652 652 692 Z"
+          fill="var(--skin-shade, #e4ad8d)" opacity="0.32"/>
+  </g>
+
+  <!-- Torso, Hips, Legs & Feet -->
+  <g id="body_classic_torso_legs">
+    <path d="M482 465
+             L482 486
+             C468 494 432 496 408 505
+             C418 525 426 552 432 576
+             C436 616 443 668 442 708
+             C440 744 416 780 414 825
+             C411 886 416 968 424 1072
+             C425 1094 426 1110 426 1122
+             C422 1168 420 1212 428 1265
+             C434 1304 440 1328 441 1348
+             C441 1364 430 1384 428 1404
+             C426 1418 434 1425 454 1425
+             C474 1425 484 1419 483 1405
+             C482 1390 476 1366 476 1348
+             C477 1326 484 1296 488 1256
+             C492 1210 490 1166 486 1122
+             C486 1106 489 1084 493 1052
+             C500 990 506 936 509 896
+             C510 886 514 886 515 896
+             C518 936 524 990 531 1052
+             C535 1084 538 1106 538 1122
+             C534 1166 532 1210 536 1256
+             C540 1296 547 1326 548 1348
+             C548 1366 542 1390 541 1405
+             C540 1419 550 1425 570 1425
+             C590 1425 598 1418 596 1404
+             C594 1384 583 1364 583 1348
+             C584 1328 590 1304 596 1265
+             C604 1212 602 1168 598 1122
+             C598 1110 599 1094 600 1072
+             C608 968 613 886 610 825
+             C608 780 584 744 582 708
+             C581 668 588 616 592 576
+             C598 552 606 525 616 505
+             C592 496 556 494 542 486
+             L542 465 Z"
+          fill="url(#body_classic_skin_h)" stroke="#8b5a46" stroke-opacity="0.62" stroke-width="3.2" stroke-linejoin="round"/>
+
+    <!-- Soft inner leg & side torso shading -->
+    <path d="M482 486 C495 496 529 496 542 486 L542 434 L482 434 Z"
+          fill="var(--skin-base, #f6cbb0)" stroke="#8b5a46" stroke-opacity="0.58" stroke-width="3"/>
+    <!-- Neck cast shadow under chin -->
+    <path d="M482 435 C496 456 528 456 542 435 L542 466 C524 475 500 475 482 466 Z"
+          fill="url(#body_classic_neck_sh)"/>
+
+    <!-- Delicate collarbone hints -->
+    <path d="M452 514 Q478 524 500 518" fill="none" stroke="var(--skin-shade, #e4ad8d)" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
+    <path d="M572 514 Q546 524 524 518" fill="none" stroke="var(--skin-shade, #e4ad8d)" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
+    <!-- Soft shoulder highlights -->
+    <ellipse cx="426" cy="516" rx="18" ry="8" transform="rotate(-14 426 516)" fill="#ffffff" opacity="0.22"/>
+    <ellipse cx="598" cy="516" rx="18" ry="8" transform="rotate(14 598 516)" fill="#ffffff" opacity="0.22"/>
+
+    <!-- Subtle knee dimples & warm blush -->
+    <ellipse cx="456" cy="1110" rx="22" ry="18" fill="url(#body_classic_knee_tint)"/>
+    <ellipse cx="568" cy="1110" rx="22" ry="18" fill="url(#body_classic_knee_tint)"/>
+    <path d="M444 1114 Q456 1122 468 1114" fill="none" stroke="var(--skin-shade, #e4ad8d)" stroke-width="2.6" stroke-linecap="round" opacity="0.55"/>
+    <path d="M556 1114 Q568 1122 580 1114" fill="none" stroke="var(--skin-shade, #e4ad8d)" stroke-width="2.6" stroke-linecap="round" opacity="0.55"/>
+
+    <!-- Subtle shin highlights -->
+    <path d="M452 1152 Q450 1235 456 1318" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.16"/>
+    <path d="M572 1152 Q574 1235 568 1318" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.16"/>
+
+    <!-- Subtle toe & ankle hints -->
+    <path d="M438 1418 Q444 1412 450 1418 M454 1419 Q460 1413 466 1419" fill="none" stroke="#8b5a46" stroke-opacity="0.34" stroke-width="2" stroke-linecap="round"/>
+    <path d="M558 1419 Q564 1413 570 1419 M574 1418 Q580 1412 586 1418" fill="none" stroke="#8b5a46" stroke-opacity="0.34" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Modest light cream camisole + shorts base undergarment -->
+  <g id="body_classic_undergarment">
+    <!-- Camisole thin straps (tucked neatly inside wardrobe straps/necklines) -->
+    <path d="M452 497 L456 566 L467 566 L463 496 Z" fill="#fffaf5" stroke="#d9c2b2" stroke-width="1.8"/>
+    <path d="M572 497 L568 566 L557 566 L561 496 Z" fill="#fffaf5" stroke="#d9c2b2" stroke-width="1.8"/>
+    <!-- Camisole bodice -->
+    <path d="M435 574
+             C446 560 456 558 468 563
+             C486 572 538 572 556 563
+             C568 558 578 560 589 574
+             C590 618 584 672 583 726
+             C556 734 468 734 441 726
+             C440 672 434 618 435 574 Z"
+          fill="url(#body_classic_under_g)" stroke="#d2b6a4" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Delicate lace trim at neckline -->
+    <path d="M440 572 Q454 562 468 567 Q490 577 512 577 Q534 577 556 567 Q570 562 584 572"
+          fill="none" stroke="#ead4c5" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round"/>
+    <!-- Tiny sweet center ribbon bow -->
+    <path d="M512 575 C504 568 497 572 500 579 C503 583 509 580 512 577 C515 580 521 583 524 579 C527 572 520 568 512 575 Z"
+          fill="#f4c5cf" stroke="#d496a5" stroke-width="1.4"/>
+    <circle cx="512" cy="576" r="3" fill="#f9d8e0" stroke="#d496a5" stroke-width="1.2"/>
+
+    <!-- Modest cream shorts -->
+    <path d="M441 724
+             C468 730 556 730 583 724
+             C591 756 609 788 611 826
+             C612 856 610 878 606 898
+             C580 906 544 906 517 898
+             L512 874
+             L507 898
+             C480 906 444 906 418 898
+             C414 878 412 856 413 826
+             C415 788 433 756 441 724 Z"
+          fill="url(#body_classic_under_g)" stroke="#d2b6a4" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Subtle waistband & hem stitch -->
+    <path d="M441 733 Q512 741 583 733" fill="none" stroke="#e4cbb9" stroke-width="2.2"/>
+    <path d="M420 892 Q462 900 505 892" fill="none" stroke="#e4cbb9" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M519 892 Q562 900 604 892" fill="none" stroke="#e4cbb9" stroke-width="2" stroke-dasharray="5 4"/>
+  </g>
+
+  <!-- Ears & Expressive Disney-inspired Head -->
+  <g id="body_classic_head">
+    <!-- Left Ear -->
+    <path d="M412 312 C394 310 388 334 394 356 C399 372 411 376 418 366 Z"
+          fill="var(--skin-base, #f6cbb0)" stroke="#8b5a46" stroke-opacity="0.62" stroke-width="3"/>
+    <path d="M407 325 C399 327 397 344 404 355" fill="none" stroke="var(--skin-shade, #e4ad8d)" stroke-width="2.8" stroke-linecap="round"/>
+    <!-- Right Ear -->
+    <path d="M612 312 C630 310 636 334 630 356 C625 372 613 376 606 366 Z"
+          fill="var(--skin-base, #f6cbb0)" stroke="#8b5a46" stroke-opacity="0.62" stroke-width="3"/>
+    <path d="M617 325 C625 327 627 344 620 355" fill="none" stroke="var(--skin-shade, #e4ad8d)" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Head silhouette: crown y=185, cheeks x=404..620, chin y=440 -->
+    <path d="M512 185
+             C446 185 404 226 404 294
+             C404 334 408 366 426 394
+             C446 424 484 440 512 440
+             C540 440 578 424 598 394
+             C616 366 620 334 620 294
+             C620 226 578 185 512 185 Z"
+          fill="url(#body_classic_head_g)" stroke="#8b5a46" stroke-opacity="0.62" stroke-width="3.2"/>
+
+    <!-- Soft forehead glow -->
+    <ellipse cx="512" cy="242" rx="54" ry="26" fill="#ffffff" opacity="0.16"/>
+
+    <!-- Rosy animated cheeks -->
+    <ellipse cx="442" cy="358" rx="32" ry="20" fill="url(#body_classic_blush_l)"/>
+    <ellipse cx="582" cy="358" rx="32" ry="20" fill="url(#body_classic_blush_r)"/>
+
+    <!-- Cute delicate Disney nose (soft upturned curve + sunlit tip) -->
+    <path d="M505 352 Q512 359 519 352" fill="none" stroke="var(--skin-shade, #e4ad8d)" stroke-width="3.2" stroke-linecap="round"/>
+    <ellipse cx="512" cy="347" rx="5" ry="3" fill="#ffffff" opacity="0.34"/>
+  </g>
+</svg>

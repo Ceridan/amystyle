@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="acc_glasses_lens_l" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52"/>
+      <stop offset="45%" stop-color="var(--item-secondary, #ffd6ea)" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="var(--item-primary, #eb6ca8)" stop-opacity="0.24"/>
+    </linearGradient>
+    <linearGradient id="acc_glasses_lens_r" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52"/>
+      <stop offset="45%" stop-color="var(--item-secondary, #ffd6ea)" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="var(--item-primary, #eb6ca8)" stop-opacity="0.24"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Pastel Heart-Shaped Glasses centered right on eyes y=320 (left 464, right 560) -->
+  <g id="acc_heart_glasses_main">
+    <!-- Slim temple arms resting toward ears -->
+    <path d="M424 316 L402 320" stroke="var(--item-primary, #eb6ca8)" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M600 316 L622 320" stroke="var(--item-primary, #eb6ca8)" stroke-width="5.5" stroke-linecap="round"/>
+
+    <!-- Nose bridge -->
+    <path d="M500 318 Q512 308 524 318" fill="none" stroke="var(--item-primary, #eb6ca8)" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M500 318 Q512 308 524 318" fill="none" stroke="#5a3d4a" stroke-opacity="0.48" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- LEFT HEART LENS & FRAME (center 464, 322) -->
+    <path d="M464 306
+             C454 286 426 288 424 314
+             C422 338 446 356 464 366
+             C482 356 504 338 502 314
+             C500 288 474 286 464 306 Z"
+          fill="url(#acc_glasses_lens_l)" stroke="var(--item-primary, #eb6ca8)" stroke-width="7.5" stroke-linejoin="round"/>
+    <path d="M464 306 C454 286 426 288 424 314 C422 338 446 356 464 366 C482 356 504 338 502 314 C500 288 474 286 464 306 Z"
+          fill="none" stroke="#5a3d4a" stroke-opacity="0.45" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Translucent diagonal lens gloss -->
+    <path d="M438 308 L452 300 M436 322 L458 308" stroke="#ffffff" stroke-opacity="0.65" stroke-width="3.6" stroke-linecap="round"/>
+
+    <!-- RIGHT HEART LENS & FRAME (center 560, 322) -->
+    <path d="M560 306
+             C550 286 524 288 522 314
+             C520 338 542 356 560 366
+             C578 356 602 338 600 314
+             C598 288 570 286 560 306 Z"
+          fill="url(#acc_glasses_lens_r)" stroke="var(--item-primary, #eb6ca8)" stroke-width="7.5" stroke-linejoin="round"/>
+    <path d="M560 306 C550 286 524 288 522 314 C520 338 542 356 560 366 C578 356 602 338 600 314 C598 288 570 286 560 306 Z"
+          fill="none" stroke="#5a3d4a" stroke-opacity="0.45" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M536 308 L550 300 M534 322 L556 308" stroke="#ffffff" stroke-opacity="0.65" stroke-width="3.6" stroke-linecap="round"/>
+
+    <!-- Tiny golden corner sparkle studs on frames -->
+    <circle cx="427" cy="306" r="3" fill="var(--item-accent, #f7c948)" stroke="#ffffff" stroke-width="1"/>
+    <circle cx="597" cy="306" r="3" fill="var(--item-accent, #f7c948)" stroke="#ffffff" stroke-width="1"/>
+  </g>
+</svg>

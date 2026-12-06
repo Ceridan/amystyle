@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="acc_tiara_gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff4b8"/>
+      <stop offset="48%" stop-color="var(--item-primary, #f5c443)"/>
+      <stop offset="100%" stop-color="#b87e1e"/>
+    </linearGradient>
+    <linearGradient id="acc_tiara_gem" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="var(--item-secondary, #ffd6ea)"/>
+      <stop offset="100%" stop-color="#d65d98"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sparkling Disney-Style Jeweled Tiara seated cleanly at crown y=148..224 -->
+  <g id="acc_tiara_body">
+    <!-- Base curved tiara headband -->
+    <path d="M428 214
+             C458 198 566 198 596 214
+             C598 220 594 224 586 222
+             C558 210 466 210 438 222
+             C430 224 426 220 428 214 Z"
+          fill="url(#acc_tiara_gold)" stroke="#7a5314" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Ornate Princess Filigree Scrollwork & Royal Peaks -->
+    <path d="M442 210
+             C446 184 462 174 474 186
+             C480 192 480 202 474 206
+             C478 176 494 152 512 146
+             C530 152 546 176 550 206
+             C544 202 544 192 550 186
+             C562 174 578 184 582 210"
+          fill="none" stroke="url(#acc_tiara_gold)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M442 210
+             C446 184 462 174 474 186
+             C480 192 480 202 474 206
+             C478 176 494 152 512 146
+             C530 152 546 176 550 206
+             C544 202 544 192 550 186
+             C562 174 578 184 582 210"
+          fill="none" stroke="#7a5314" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Inner delicate golden curls -->
+    <path d="M460 206 C464 190 482 182 496 194 M564 206 C560 190 542 182 528 194"
+          fill="none" stroke="url(#acc_tiara_gold)" stroke-width="4.6" stroke-linecap="round"/>
+
+    <!-- Royal Pearl Tips -->
+    <circle cx="512" cy="144" r="6" fill="#fffdf6" stroke="#b87e1e" stroke-width="1.8"/>
+    <circle cx="465" cy="176" r="4.8" fill="#fffdf6" stroke="#b87e1e" stroke-width="1.6"/>
+    <circle cx="559" cy="176" r="4.8" fill="#fffdf6" stroke="#b87e1e" stroke-width="1.6"/>
+    <circle cx="436" cy="204" r="4" fill="#fffdf6" stroke="#b87e1e" stroke-width="1.4"/>
+    <circle cx="588" cy="204" r="4" fill="#fffdf6" stroke="#b87e1e" stroke-width="1.4"/>
+
+    <!-- Center Jeweled Heart Gem -->
+    <path d="M512 176 C504 164 491 168 494 180 C497 190 506 196 512 203 C518 196 527 190 530 180 C533 168 520 164 512 176 Z"
+          fill="url(#acc_tiara_gem)" stroke="#8a5a18" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="506" cy="178" r="3" fill="#ffffff" opacity="0.92"/>
+
+    <!-- Side Teardrop Gems -->
+    <ellipse cx="474" cy="196" rx="5.5" ry="7.5" transform="rotate(-14 474 196)" fill="url(#acc_tiara_gem)" stroke="#8a5a18" stroke-width="1.6"/>
+    <ellipse cx="550" cy="196" rx="5.5" ry="7.5" transform="rotate(14 550 196)" fill="url(#acc_tiara_gem)" stroke="#8a5a18" stroke-width="1.6"/>
+
+    <!-- Magical Sparkle Twinkles -->
+    <g fill="#fffdf0">
+      <path d="M512 124 L514.5 131.5 L522 134 L514.5 136.5 L512 144 L509.5 136.5 L502 134 L509.5 131.5 Z" opacity="0.92"/>
+      <path d="M446 154 L448 159 L453 161 L448 163 L446 168 L444 163 L439 161 L444 159 Z" opacity="0.86"/>
+      <path d="M578 154 L580 159 L585 161 L580 163 L578 168 L576 163 L571 161 L576 159 Z" opacity="0.86"/>
+    </g>
+  </g>
+</svg>

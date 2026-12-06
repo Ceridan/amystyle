@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="hair_long_waves_f_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--hair-highlight, #9e6440)"/>
+      <stop offset="22%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="85%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </linearGradient>
+    <linearGradient id="hair_long_waves_f_sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--hair-highlight, #9e6440)" stop-opacity="0"/>
+      <stop offset="30%" stop-color="var(--hair-highlight, #9e6440)" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="70%" stop-color="var(--hair-highlight, #9e6440)" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="var(--hair-highlight, #9e6440)" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sweeping side-part princess bangs & crown -->
+  <path d="M466 170
+           C412 178 378 224 378 294
+           C378 338 386 382 378 446
+           C372 492 386 544 406 576
+           C400 532 406 492 414 452
+           C422 408 412 362 414 316
+           C416 276 436 244 468 232
+           C466 254 476 266 494 268
+           C482 252 482 238 492 224
+           C526 244 562 254 592 276
+           C608 288 614 306 614 334
+           C614 378 602 416 610 462
+           C618 504 624 542 616 582
+           C638 548 652 496 646 446
+           C638 382 646 336 646 292
+           C646 218 600 166 520 164
+           C498 164 480 166 466 170 Z"
+        fill="url(#hair_long_waves_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.4" stroke-linejoin="round"/>
+
+  <!-- Soft right-swept bang lock curving gracefully above right eyebrow -->
+  <path d="M472 174
+           C512 184 562 204 596 244
+           C614 266 624 294 620 326
+           C608 296 588 274 552 258
+           C518 242 488 226 474 204 Z"
+        fill="var(--hair-base, #6b3e26)" stroke="var(--hair-shade, #482615)" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <!-- Left temple graceful swoop -->
+  <path d="M466 176
+           C444 198 424 234 410 278
+           C402 302 400 326 404 344
+           C392 316 392 276 406 238
+           C418 204 440 182 466 176 Z"
+        fill="var(--hair-base, #6b3e26)" stroke="var(--hair-shade, #482615)" stroke-width="2.4"/>
+
+  <!-- Glossy Disney hair sheen halo across crown & swoops -->
+  <path d="M412 224 C446 196 510 190 568 206 C590 212 608 224 616 238 C596 226 568 218 532 214 C486 208 442 214 412 224 Z"
+        fill="url(#hair_long_waves_f_sheen)"/>
+  <path d="M394 342 C390 402 396 456 394 522" fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="6.5" stroke-linecap="round" opacity="0.58"/>
+  <path d="M630 342 C634 402 628 456 630 522" fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="6.5" stroke-linecap="round" opacity="0.58"/>
+
+  <!-- Delicate strand linework -->
+  <path d="M478 184 C520 202 562 224 594 258" fill="none" stroke="var(--hair-shade, #482615)" stroke-width="2.2" stroke-linecap="round" opacity="0.48"/>
+  <path d="M460 184 C434 212 414 250 405 294" fill="none" stroke="var(--hair-shade, #482615)" stroke-width="2.2" stroke-linecap="round" opacity="0.48"/>
+</svg>

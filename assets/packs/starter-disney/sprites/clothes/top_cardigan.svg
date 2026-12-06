@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="top_cardigan_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #63b3ed)"/>
+      <stop offset="100%" stop-color="var(--item-primary, #63b3ed)"/>
+    </linearGradient>
+    <linearGradient id="top_cardigan_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3c263e" stop-opacity="0.2"/>
+      <stop offset="28%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="72%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#3c263e" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp White Collared Shirt Peeking Inside the Cardigan V-Neck -->
+  <g id="top_cardigan_inner_shirt">
+    <path d="M474 494 L550 494 L558 594 L512 642 L466 594 Z"
+          fill="#fffdf9" stroke="#c8b8c0" stroke-width="2.4"/>
+    <!-- Crisp pointed white shirt collar -->
+    <path d="M474 490 L460 526 L496 544 L512 520 Z" fill="#ffffff" stroke="#5a3d4a" stroke-opacity="0.65" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M550 490 L564 526 L528 544 L512 520 Z" fill="#ffffff" stroke="#5a3d4a" stroke-opacity="0.65" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Little shirt button -->
+    <circle cx="512" cy="548" r="3.4" fill="#ebe3e7" stroke="#9e8b95" stroke-width="1.2"/>
+    <circle cx="512" cy="580" r="3.4" fill="#ebe3e7" stroke="#9e8b95" stroke-width="1.2"/>
+  </g>
+
+  <!-- Cozy Long Cardigan Sleeves reaching wrists (y=828) -->
+  <g id="top_cardigan_sleeves">
+    <!-- Left sleeve -->
+    <path d="M438 498
+             C402 500 374 526 356 590
+             C342 640 328 696 314 756
+             L302 820
+             C314 832 334 834 346 824
+             C358 774 370 726 384 686
+             C400 644 416 610 434 584 Z"
+          fill="var(--item-primary, #63b3ed)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M302 802 C316 814 334 816 346 806 L344 828 C332 838 314 836 300 824 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.6"/>
+
+    <!-- Right sleeve -->
+    <path d="M586 498
+             C622 500 650 526 668 590
+             C682 640 696 696 710 756
+             L722 820
+             C710 832 690 834 678 824
+             C666 774 654 726 640 686
+             C624 644 608 610 590 584 Z"
+          fill="var(--item-primary, #63b3ed)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M722 802 C708 814 690 816 678 806 L680 828 C692 838 710 836 724 824 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.6"/>
+  </g>
+
+  <!-- Pastel Button-Up Cardigan Body (y=494..754) -->
+  <g id="top_cardigan_body">
+    <path d="M472 494
+             L432 500
+             C426 544 430 612 432 678
+             C432 708 430 732 428 748
+             C468 758 556 758 596 748
+             C594 732 592 708 592 678
+             C594 612 598 544 592 500
+             L552 494
+             L512 606 Z"
+          fill="url(#top_cardigan_g)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M472 494 L432 500 C426 544 430 612 432 678 L428 748 C468 758 556 758 596 748 L592 678 C594 612 598 544 592 500 L552 494 L512 606 Z"
+          fill="url(#top_cardigan_sh)"/>
+
+    <!-- Ribbed Cardigan V-Neck Placket & Hem Band -->
+    <path d="M470 496 L504 606 L504 752 L520 752 L520 606 L554 496 L544 495 L512 592 L480 495 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.58" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M428 730 Q512 742 596 730 L596 752 Q512 764 428 752 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.6"/>
+
+    <!-- Golden Cardigan Buttons -->
+    <circle cx="512" cy="624" r="6" fill="var(--item-accent, #f7c948)" stroke="#8c6319" stroke-width="1.8"/>
+    <circle cx="512" cy="664" r="6" fill="var(--item-accent, #f7c948)" stroke="#8c6319" stroke-width="1.8"/>
+    <circle cx="512" cy="704" r="6" fill="var(--item-accent, #f7c948)" stroke="#8c6319" stroke-width="1.8"/>
+    <circle cx="512" cy="742" r="5.5" fill="var(--item-accent, #f7c948)" stroke="#8c6319" stroke-width="1.8"/>
+
+    <!-- Cute Twin Front Cardigan Pockets -->
+    <path d="M446 672 L488 672 L488 712 C488 720 482 724 474 724 L460 724 C452 724 446 720 446 712 Z"
+          fill="var(--item-secondary, #ffd6ea)" opacity="0.88" stroke="#5a3d4a" stroke-opacity="0.65" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M536 672 L578 672 L578 712 C578 720 572 724 564 724 L550 724 C542 724 536 720 536 712 Z"
+          fill="var(--item-secondary, #ffd6ea)" opacity="0.88" stroke="#5a3d4a" stroke-opacity="0.65" stroke-width="2.4" stroke-linejoin="round"/>
+  </g>
+</svg>

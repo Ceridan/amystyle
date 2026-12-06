@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="face_wink_iris_r" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221933" stop-opacity="0.48"/>
+      <stop offset="32%" stop-color="var(--eye-color, #4a88d8)"/>
+      <stop offset="80%" stop-color="var(--eye-color, #4a88d8)"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.6"/>
+    </linearGradient>
+    <clipPath id="face_wink_eye_clip_r">
+      <path d="M587 322 C584 296 562 292 546 296 C534 299 529 312 530 326 C533 344 549 350 566 349 C581 348 588 336 587 322 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Playful lifted eyebrows -->
+  <path d="M434 287 C450 278 474 278 492 287" fill="none" stroke="#6c4534" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M590 277 C575 264 551 264 532 275" fill="none" stroke="#6c4534" stroke-width="5.2" stroke-linecap="round"/>
+
+  <!-- LEFT EYE WINKING (cheerful curved happy wink at x=466, y=320) -->
+  <g id="face_wink_left_eye">
+    <path d="M436 325 C449 306 477 306 493 324" fill="none" stroke="#3a2329" stroke-width="7.5" stroke-linecap="round"/>
+    <!-- Expressive wing lashes -->
+    <path d="M437 321 C427 316 422 310 419 303 C426 306 433 310 440 315 Z" fill="#3a2329"/>
+    <path d="M443 315 C436 309 432 304 430 298 C436 302 442 307 447 311 Z" fill="#3a2329"/>
+    <!-- Cute happy crease under wink -->
+    <path d="M445 337 Q466 331 486 337" fill="none" stroke="#c8867a" stroke-opacity="0.42" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- RIGHT EYE SPARKLING OPEN (center 558, 320) -->
+  <g id="face_wink_right_eye">
+    <path d="M582 292 C568 283 546 284 533 293" fill="none" stroke="#9e6d58" stroke-opacity="0.52" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M587 322 C584 296 562 292 546 296 C534 299 529 312 530 326 C533 344 549 350 566 349 C581 348 588 336 587 322 Z" fill="#fffdfe"/>
+    <g clip-path="url(#face_wink_eye_clip_r)">
+      <path d="M526 294 Q558 306 591 294 L591 312 Q558 318 526 312 Z" fill="#c7cce0" opacity="0.45"/>
+      <ellipse cx="556" cy="322" rx="20" ry="23" fill="var(--eye-color, #4a88d8)"/>
+      <ellipse cx="556" cy="322" rx="20" ry="23" fill="url(#face_wink_iris_r)"/>
+      <path d="M542 333 Q556 344 570 333 Q556 338 542 333 Z" fill="#ffffff" opacity="0.58"/>
+      <ellipse cx="556" cy="322" rx="10" ry="11.5" fill="#231926"/>
+      <ellipse cx="547" cy="311" rx="6.4" ry="7.6" transform="rotate(-14 547 311)" fill="#ffffff"/>
+      <circle cx="566" cy="330" r="3.4" fill="#ffffff" opacity="0.94"/>
+      <circle cx="542" cy="324" r="2.2" fill="#ffffff" opacity="0.68"/>
+    </g>
+    <path d="M581 344 Q558 353 535 340" fill="none" stroke="#6c454a" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M593 312
+             C585 294 562 288 541 295
+             C532 298 528 306 528 313
+             C532 306 539 302 548 300
+             C565 297 580 303 587 322
+             C591 320 594 317 593 312 Z"
+          fill="#3a2329"/>
+    <path d="M589 307 C597 302 601 296 604 290 C598 293 591 297 585 301 Z" fill="#3a2329"/>
+    <path d="M585 302 C591 296 594 291 596 286 C590 290 585 294 580 297 Z" fill="#3a2329"/>
+  </g>
+
+  <!-- Playful rosy cheek sheen -->
+  <ellipse cx="442" cy="356" rx="8" ry="4" fill="#ffffff" opacity="0.46"/>
+  <ellipse cx="584" cy="356" rx="7" ry="3.5" fill="#ffffff" opacity="0.42"/>
+
+  <!-- Joyful playful grin (slightly asymmetric charm, centered at y=388) -->
+  <g id="face_wink_mouth">
+    <path d="M477 380
+             C492 387 532 386 548 377
+             C542 403 526 413 511 412
+             C495 411 483 402 477 380 Z"
+          fill="#c45669"/>
+    <path d="M482 383 C498 390 528 389 543 381 C538 392 526 396 512 396 C496 396 486 392 482 383 Z" fill="#fffdf9"/>
+    <path d="M494 404 Q512 395 530 403 Q522 411 511 411 Q501 411 494 404 Z" fill="#f497a5"/>
+    <path d="M475 379 C493 389 532 388 549 376" fill="none" stroke="#994352" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M479 383 C486 405 498 412 511 412 C525 412 539 404 546 380" fill="none" stroke="#b35364" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M500 417 Q512 421 524 416" fill="none" stroke="#e47a8b" stroke-width="3.2" stroke-linecap="round" opacity="0.58"/>
+  </g>
+</svg>

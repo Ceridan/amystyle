@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="dress_ballgown_main_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #eb6ca8)"/>
+      <stop offset="55%" stop-color="var(--item-primary, #eb6ca8)"/>
+      <stop offset="100%" stop-color="var(--item-secondary, #ffd6ea)"/>
+    </linearGradient>
+    <linearGradient id="dress_ballgown_skirt_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3c1b35" stop-opacity="0.24"/>
+      <stop offset="22%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="78%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#3c1b35" stop-opacity="0.24"/>
+    </linearGradient>
+    <linearGradient id="dress_ballgown_tulle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-secondary, #ffd6ea)" stop-opacity="0.88"/>
+      <stop offset="65%" stop-color="var(--item-primary, #eb6ca8)" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.58"/>
+    </linearGradient>
+    <linearGradient id="dress_ballgown_gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff1a8"/>
+      <stop offset="50%" stop-color="var(--item-accent, #f7c948)"/>
+      <stop offset="100%" stop-color="#d49724"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fairytale Puff Sleeves (covering shoulders & upper arms cleanly) -->
+  <g id="dress_ballgown_sleeves">
+    <!-- Left puff sleeve -->
+    <path d="M446 498
+             C412 486 364 504 352 548
+             C344 578 358 608 380 618
+             C398 622 418 614 432 592
+             C444 568 450 526 446 498 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="3"/>
+    <path d="M438 504 C408 502 374 522 368 558 C364 584 378 604 398 608 C416 604 428 584 436 558 Z"
+          fill="var(--item-primary, #eb6ca8)" opacity="0.38"/>
+    <path d="M368 606 Q396 622 428 600" fill="none" stroke="url(#dress_ballgown_gold)" stroke-width="5.5" stroke-linecap="round"/>
+
+    <!-- Right puff sleeve -->
+    <path d="M578 498
+             C612 486 660 504 672 548
+             C680 578 666 608 644 618
+             C626 622 606 614 592 592
+             C580 568 574 526 578 498 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="3"/>
+    <path d="M586 504 C616 502 650 522 656 558 C660 584 646 604 626 608 C608 604 596 584 588 558 Z"
+          fill="var(--item-primary, #eb6ca8)" opacity="0.38"/>
+    <path d="M656 606 Q628 622 596 600" fill="none" stroke="url(#dress_ballgown_gold)" stroke-width="5.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Full Layered Fairytale Ballgown Skirt (sweeping gracefully past hands to y=1380) -->
+  <g id="dress_ballgown_skirt">
+    <!-- Inner petticoat hem peek -->
+    <path d="M276 1352 C344 1390 680 1390 748 1352 C740 1378 660 1394 512 1394 C364 1394 284 1378 276 1352 Z"
+          fill="#fffaf5" stroke="#cbb5c2" stroke-width="2.4"/>
+
+    <!-- Main billowing silk ballgown skirt -->
+    <path d="M442 706
+             C404 756 368 836 348 934
+             C322 1062 292 1218 268 1350
+             C310 1370 350 1368 386 1378
+             C430 1388 470 1380 512 1384
+             C554 1380 594 1388 638 1378
+             C674 1368 714 1370 756 1350
+             C732 1218 702 1062 676 934
+             C656 836 620 756 582 706 Z"
+          fill="url(#dress_ballgown_main_g)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.4" stroke-linejoin="round"/>
+
+    <!-- Sculpted silky vertical drapery shading -->
+    <path d="M442 706 C404 756 368 836 348 934 C322 1062 292 1218 268 1350 C340 1386 684 1386 756 1350 C732 1218 702 1062 676 934 C656 836 620 756 582 706 Z"
+          fill="url(#dress_ballgown_skirt_sh)"/>
+
+    <!-- Translucent luminous tulle overskirt panel -->
+    <path d="M452 710
+             C426 830 398 1060 368 1368
+             C422 1384 602 1384 656 1368
+             C626 1060 598 830 572 710 Z"
+          fill="url(#dress_ballgown_tulle)"/>
+
+    <!-- Graceful skirt fold lines -->
+    <path d="M466 734 C446 920 416 1130 394 1364" fill="none" stroke="#ffffff" stroke-opacity="0.42" stroke-width="4" stroke-linecap="round"/>
+    <path d="M558 734 C578 920 608 1130 630 1364" fill="none" stroke="#ffffff" stroke-opacity="0.42" stroke-width="4" stroke-linecap="round"/>
+    <path d="M512 738 C512 940 512 1150 512 1372" fill="none" stroke="#ffffff" stroke-opacity="0.34" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M418 820 C384 990 348 1176 318 1352" fill="none" stroke="#5a3d4a" stroke-opacity="0.22" stroke-width="3" stroke-linecap="round"/>
+    <path d="M606 820 C640 990 676 1176 706 1352" fill="none" stroke="#5a3d4a" stroke-opacity="0.22" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Golden scalloped filigree trim along ballgown hem -->
+    <path d="M276 1336 Q318 1358 360 1344 Q410 1368 462 1350 Q512 1372 562 1350 Q614 1368 664 1344 Q706 1358 748 1336"
+          fill="none" stroke="url(#dress_ballgown_gold)" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- Royal Peplum Swags draping gracefully from the waist -->
+    <path d="M440 704
+             C402 742 374 794 374 844
+             C418 854 472 820 512 764
+             C552 820 606 854 650 844
+             C650 794 622 742 584 704 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.65" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M378 836 C420 844 472 812 512 758 C552 812 604 844 646 836"
+          fill="none" stroke="url(#dress_ballgown_gold)" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Delicate twinkling starlight sparkles across the tulle -->
+    <g fill="#fff8d6" opacity="0.88">
+      <path d="M430 960 L433 969 L442 972 L433 975 L430 984 L427 975 L418 972 L427 969 Z"/>
+      <path d="M594 1010 L597 1018 L605 1021 L597 1024 L594 1032 L591 1024 L583 1021 L591 1018 Z"/>
+      <path d="M512 1140 L515 1149 L524 1152 L515 1155 L512 1164 L509 1155 L500 1152 L509 1149 Z"/>
+      <path d="M380 1190 L382 1197 L389 1199 L382 1201 L380 1208 L378 1201 L371 1199 L378 1197 Z"/>
+      <path d="M642 1220 L644 1227 L651 1229 L644 1231 L642 1238 L640 1231 L633 1229 L640 1227 Z"/>
+      <circle cx="468" cy="1064" r="3"/>
+      <circle cx="556" cy="918" r="2.8"/>
+      <circle cx="476" cy="1270" r="3.2"/>
+      <circle cx="566" cy="1264" r="2.6"/>
+    </g>
+  </g>
+
+  <!-- Fitted Fairytale Bodice with Sweetheart Neckline & Golden Filigree -->
+  <g id="dress_ballgown_bodice">
+    <!-- Delicate sheer shoulder illusion straps covering undergarment straps -->
+    <path d="M446 496 L466 495 L470 556 L446 556 Z" fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.45" stroke-width="2"/>
+    <path d="M578 496 L558 495 L554 556 L578 556 Z" fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.45" stroke-width="2"/>
+
+    <!-- Main sweetheart bodice -->
+    <path d="M430 562
+             C444 538 474 538 512 558
+             C550 538 580 538 594 562
+             C594 616 588 668 584 708
+             C558 726 534 738 512 744
+             C490 738 466 726 440 708
+             C436 668 430 616 430 562 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+
+    <!-- Luminous center corset panel -->
+    <path d="M474 554 C488 558 500 562 512 566 C524 562 536 558 550 554 L542 728 C530 736 520 740 512 742 C504 740 494 736 482 728 Z"
+          fill="var(--item-secondary, #ffd6ea)" opacity="0.52"/>
+
+    <!-- Golden princess trim & crisscross ribbon detail -->
+    <path d="M434 560 C448 538 476 538 512 558 C548 538 576 538 590 560"
+          fill="none" stroke="url(#dress_ballgown_gold)" stroke-width="5.2" stroke-linecap="round"/>
+    <path d="M474 560 L484 724 M550 560 L540 724"
+          fill="none" stroke="url(#dress_ballgown_gold)" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M484 584 L540 614 M540 584 L484 614 M485 628 L539 658 M539 628 L485 658 M486 672 L538 700 M538 672 L486 700"
+          fill="none" stroke="url(#dress_ballgown_gold)" stroke-width="2.4" stroke-linecap="round" opacity="0.86"/>
+    <!-- Waist V-border & jeweled brooch -->
+    <path d="M440 706 C468 724 492 736 512 742 C532 736 556 724 584 706"
+          fill="none" stroke="url(#dress_ballgown_gold)" stroke-width="5" stroke-linecap="round"/>
+    <!-- Royal heart gem brooch at neckline -->
+    <path d="M512 574 C506 565 496 568 498 577 C500 584 508 589 512 594 C516 589 524 584 526 577 C528 568 518 565 512 574 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#fff7d4" stroke-width="2.2"/>
+    <circle cx="508" cy="576" r="2.5" fill="#ffffff" opacity="0.9"/>
+  </g>
+</svg>

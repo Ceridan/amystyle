@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="hair_pony_f_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--hair-highlight, #9e6440)"/>
+      <stop offset="30%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </linearGradient>
+    <linearGradient id="hair_pony_f_sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sleek swept-up royal crown with graceful parted bangs -->
+  <path d="M512 166
+           C436 166 392 214 390 290
+           C390 316 396 340 404 358
+           C406 322 414 282 434 256
+           C452 232 478 220 502 218
+           C494 236 502 248 518 250
+           C508 236 512 224 524 218
+           C552 222 578 234 594 258
+           C612 284 618 322 620 358
+           C628 340 634 316 634 290
+           C632 214 588 166 512 166 Z"
+        fill="url(#hair_pony_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- Cute curled face-framing side wisps (left & right) -->
+  <path d="M402 304 C384 342 380 390 394 432 C402 452 416 462 424 456 C410 438 408 406 410 374 C412 346 414 322 402 304 Z"
+        fill="url(#hair_pony_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M622 304 C640 342 644 390 630 432 C622 452 608 462 600 456 C614 438 616 406 614 374 C612 346 610 322 622 304 Z"
+        fill="url(#hair_pony_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <!-- Sleek upward pulled strand lines & glossy crown halo -->
+  <path d="M416 232 C454 198 570 198 608 232 C584 218 548 212 512 212 C476 212 440 218 416 232 Z"
+        fill="url(#hair_pony_f_sheen)"/>
+  <path d="M442 224 C464 198 486 184 504 176" fill="none" stroke="var(--hair-shade, #482615)" stroke-width="2.2" stroke-linecap="round" opacity="0.44"/>
+  <path d="M582 224 C560 198 538 184 520 176" fill="none" stroke="var(--hair-shade, #482615)" stroke-width="2.2" stroke-linecap="round" opacity="0.44"/>
+</svg>

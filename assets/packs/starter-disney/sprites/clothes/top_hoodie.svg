@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="top_hoodie_main" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #63b3ed)"/>
+      <stop offset="100%" stop-color="var(--item-primary, #63b3ed)"/>
+    </linearGradient>
+    <linearGradient id="top_hoodie_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#30213d" stop-opacity="0.22"/>
+      <stop offset="28%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="72%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#30213d" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cozy Draped Hood Collar behind & around shoulders -->
+  <path d="M466 482
+           C436 486 420 506 428 532
+           C452 548 572 548 596 532
+           C604 506 588 486 558 482
+           C536 494 488 494 466 482 Z"
+        fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Relaxed Long Hoodie Sleeves reaching wrists (y=828) -->
+  <g id="top_hoodie_sleeves">
+    <!-- Left sleeve -->
+    <path d="M430 496
+             C392 500 364 530 348 596
+             C334 648 318 704 306 760
+             L294 820
+             C310 834 332 836 346 824
+             C358 776 372 728 386 688
+             C402 644 418 614 434 590 Z"
+          fill="var(--item-primary, #63b3ed)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M294 800 C310 812 332 814 346 804 L344 830 C330 840 310 838 292 826 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.8"/>
+
+    <!-- Right sleeve -->
+    <path d="M594 496
+             C632 500 660 530 676 596
+             C690 648 706 704 718 760
+             L730 820
+             C714 834 692 836 678 824
+             C666 776 652 728 638 688
+             C622 644 606 614 590 590 Z"
+          fill="var(--item-primary, #63b3ed)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M730 800 C714 812 692 814 678 804 L680 830 C694 840 714 838 732 826 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.8"/>
+  </g>
+
+  <!-- Comfy Sporty Hoodie Body (y=496..766) -->
+  <g id="top_hoodie_body">
+    <path d="M466 494
+             L424 502
+             C418 552 424 624 424 696
+             C424 726 422 746 422 758
+             C468 770 556 770 602 758
+             C602 746 600 726 600 696
+             C600 624 606 552 600 502
+             L558 494
+             C536 524 488 524 466 494 Z"
+          fill="url(#top_hoodie_main)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M466 494 L424 502 C418 552 424 624 424 696 L422 758 C468 770 556 770 602 758 L600 696 C600 624 606 552 600 502 L558 494 C536 524 488 524 466 494 Z"
+          fill="url(#top_hoodie_sh)"/>
+
+    <!-- Ribbed Hoodie Hem -->
+    <path d="M422 734 Q512 746 602 734 L602 762 Q512 774 422 762 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3"/>
+
+    <!-- Front Kangaroo Pocket -->
+    <path d="M462 664
+             L562 664
+             L580 714
+             C580 726 572 732 560 734
+             L464 734
+             C452 732 444 726 444 714 Z"
+          fill="var(--item-primary, #63b3ed)" stroke="#5a3d4a" stroke-opacity="0.65" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M466 668 L558 668 L572 714 C572 722 566 726 556 728 L468 728 C458 726 452 722 452 714 Z"
+          fill="#ffffff" opacity="0.14"/>
+
+    <!-- Hoodie Drawstrings & Golden Star Aglets -->
+    <path d="M490 520 C486 552 484 584 488 614" fill="none" stroke="#fffdf9" stroke-width="5.2" stroke-linecap="round"/>
+    <path d="M490 520 C486 552 484 584 488 614" fill="none" stroke="#5a3d4a" stroke-opacity="0.4" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M534 520 C538 552 540 584 536 614" fill="none" stroke="#fffdf9" stroke-width="5.2" stroke-linecap="round"/>
+    <path d="M534 520 C538 552 540 584 536 614" fill="none" stroke="#5a3d4a" stroke-opacity="0.4" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="488" cy="618" r="5" fill="var(--item-accent, #f7c948)" stroke="#8c6319" stroke-width="1.6"/>
+    <circle cx="536" cy="618" r="5" fill="var(--item-accent, #f7c948)" stroke="#8c6319" stroke-width="1.6"/>
+
+    <!-- Bright Star Patch on Chest -->
+    <path d="M512 564 L520 584 L542 586 L525 600 L530 621 L512 610 L494 621 L499 600 L482 586 L504 584 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#fffdf9" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="548" cy="566" r="4" fill="#fffdf9" opacity="0.88"/>
+    <circle cx="476" cy="624" r="3.2" fill="#fffdf9" opacity="0.82"/>
+  </g>
+</svg>

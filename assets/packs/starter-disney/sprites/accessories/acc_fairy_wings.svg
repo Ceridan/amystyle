@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="acc_wings_upper_l" x1="1" y1="0.5" x2="0" y2="0">
+      <stop offset="0%" stop-color="var(--item-primary, #eb6ca8)" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="var(--item-secondary, #ffd6ea)" stop-opacity="0.68"/>
+      <stop offset="82%" stop-color="#d4f3ff" stop-opacity="0.64"/>
+      <stop offset="100%" stop-color="#fff8d6" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="acc_wings_upper_r" x1="0" y1="0.5" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--item-primary, #eb6ca8)" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="var(--item-secondary, #ffd6ea)" stop-opacity="0.68"/>
+      <stop offset="82%" stop-color="#d4f3ff" stop-opacity="0.64"/>
+      <stop offset="100%" stop-color="#fff8d6" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="acc_wings_lower" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #eb6ca8)" stop-opacity="0.66"/>
+      <stop offset="60%" stop-color="var(--item-secondary, #ffd6ea)" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#d9f6ff" stop-opacity="0.66"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shimmering Iridescent Fairy Wings spreading behind shoulders (y=440..936, x=112..912) -->
+  <g id="acc_fairy_wings_left">
+    <!-- Left Upper Wing -->
+    <path d="M498 634
+             C430 530 304 426 176 444
+             C128 450 112 496 134 548
+             C156 600 202 642 260 666
+             C294 680 374 686 498 672 Z"
+          fill="url(#acc_wings_upper_l)" stroke="var(--item-primary, #eb6ca8)" stroke-opacity="0.75" stroke-width="3.6" stroke-linejoin="round"/>
+    <!-- Left Lower Wing -->
+    <path d="M498 672
+             C382 692 260 726 218 796
+             C192 840 218 892 268 918
+             C318 944 388 920 434 854
+             C466 808 486 742 498 672 Z"
+          fill="url(#acc_wings_lower)" stroke="var(--item-primary, #eb6ca8)" stroke-opacity="0.72" stroke-width="3.4" stroke-linejoin="round"/>
+    <!-- Delicate iridescent golden-white wing veins -->
+    <g fill="none" stroke="#fffef6" stroke-opacity="0.78" stroke-width="3" stroke-linecap="round">
+      <path d="M484 640 C380 554 274 484 166 476"/>
+      <path d="M472 652 C356 602 256 574 176 566"/>
+      <path d="M472 666 C364 654 282 648 232 636"/>
+      <path d="M482 686 C380 738 296 792 248 854"/>
+      <path d="M484 696 C420 778 366 842 324 892"/>
+      <!-- Graceful swirled wing filigree -->
+      <path d="M220 518 C252 496 294 510 296 544 C298 566 276 582 254 574"/>
+      <path d="M294 812 C320 792 356 802 358 830 C360 850 340 864 320 858"/>
+    </g>
+    <!-- Shimmering pearl & accent spots -->
+    <circle cx="176" cy="494" r="10" fill="#ffffff" opacity="0.62"/>
+    <circle cx="204" cy="542" r="7" fill="var(--item-accent, #f7c948)" opacity="0.65"/>
+    <circle cx="268" cy="868" r="9" fill="#ffffff" opacity="0.6"/>
+  </g>
+
+  <g id="acc_fairy_wings_right">
+    <!-- Right Upper Wing -->
+    <path d="M526 634
+             C594 530 720 426 848 444
+             C896 450 912 496 890 548
+             C868 600 822 642 764 666
+             C730 680 650 686 526 672 Z"
+          fill="url(#acc_wings_upper_r)" stroke="var(--item-primary, #eb6ca8)" stroke-opacity="0.75" stroke-width="3.6" stroke-linejoin="round"/>
+    <!-- Right Lower Wing -->
+    <path d="M526 672
+             C642 692 764 726 806 796
+             C832 840 806 892 756 918
+             C706 944 636 920 590 854
+             C558 808 538 742 526 672 Z"
+          fill="url(#acc_wings_lower)" stroke="var(--item-primary, #eb6ca8)" stroke-opacity="0.72" stroke-width="3.4" stroke-linejoin="round"/>
+    <!-- Iridescent veins -->
+    <g fill="none" stroke="#fffef6" stroke-opacity="0.78" stroke-width="3" stroke-linecap="round">
+      <path d="M540 640 C644 554 750 484 858 476"/>
+      <path d="M552 652 C668 602 768 574 848 566"/>
+      <path d="M552 666 C660 654 742 648 792 636"/>
+      <path d="M542 686 C644 738 728 792 776 854"/>
+      <path d="M540 696 C604 778 658 842 700 892"/>
+      <path d="M804 518 C772 496 730 510 728 544 C726 566 748 582 770 574"/>
+      <path d="M730 812 C704 792 668 802 666 830 C664 850 684 864 704 858"/>
+    </g>
+    <circle cx="848" cy="494" r="10" fill="#ffffff" opacity="0.62"/>
+    <circle cx="820" cy="542" r="7" fill="var(--item-accent, #f7c948)" opacity="0.65"/>
+    <circle cx="756" cy="868" r="9" fill="#ffffff" opacity="0.6"/>
+  </g>
+
+  <!-- Floating pixie dust sparkles around wings -->
+  <g fill="#fff8cc" opacity="0.9">
+    <path d="M160 416 L163 425 L172 428 L163 431 L160 440 L157 431 L148 428 L157 425 Z"/>
+    <path d="M864 416 L867 425 L876 428 L867 431 L864 440 L861 431 L852 428 L861 425 Z"/>
+    <path d="M196 896 L198 903 L205 905 L198 907 L196 914 L194 907 L187 905 L194 903 Z"/>
+    <path d="M828 896 L830 903 L837 905 L830 907 L828 914 L826 907 L819 905 L826 903 Z"/>
+  </g>
+</svg>

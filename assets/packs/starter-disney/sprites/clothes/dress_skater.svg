@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="dress_skater_main" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #eb6ca8)"/>
+      <stop offset="78%" stop-color="var(--item-primary, #eb6ca8)"/>
+      <stop offset="100%" stop-color="var(--item-secondary, #ffd6ea)"/>
+    </linearGradient>
+    <linearGradient id="dress_skater_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3a1c3b" stop-opacity="0.22"/>
+      <stop offset="28%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="72%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#3a1c3b" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fitted 3/4 Sleeves following A-pose arms cleanly down to y=755 -->
+  <g id="dress_skater_sleeves">
+    <!-- Left sleeve -->
+    <path d="M438 498
+             C406 498 380 518 364 576
+             C352 622 338 666 328 708
+             L320 750
+             C332 762 352 764 364 756
+             C372 720 382 686 394 656
+             C410 618 424 592 436 574 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M320 744 C334 756 352 758 364 750" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- Right sleeve -->
+    <path d="M586 498
+             C618 498 644 518 660 576
+             C672 622 686 666 696 708
+             L704 750
+             C692 762 672 764 660 756
+             C652 720 642 686 630 656
+             C614 618 600 592 588 574 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M704 744 C690 756 672 758 660 750" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Flared Starry A-Line Skater Skirt (y=708..1038) -->
+  <g id="dress_skater_skirt">
+    <path d="M440 706
+             C412 768 380 868 352 998
+             C384 1022 414 1006 446 1024
+             C476 1038 500 1018 512 1028
+             C524 1018 548 1038 578 1024
+             C610 1006 640 1022 672 998
+             C644 868 612 768 584 706 Z"
+          fill="url(#dress_skater_main)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M440 706 C412 768 380 868 352 998 C406 1034 618 1034 672 998 C644 868 612 768 584 706 Z"
+          fill="url(#dress_skater_sh)"/>
+
+    <!-- Dynamic skater pleats -->
+    <path d="M460 718 C438 820 416 920 398 1010" fill="none" stroke="#5a3d4a" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round"/>
+    <path d="M488 722 C476 824 466 924 456 1020" fill="none" stroke="#5a3d4a" stroke-opacity="0.22" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M536 722 C548 824 558 924 568 1020" fill="none" stroke="#5a3d4a" stroke-opacity="0.22" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M564 718 C586 820 608 920 626 1010" fill="none" stroke="#5a3d4a" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Shimmering golden starlight constellation print on skirt -->
+    <g fill="var(--item-accent, #f7c948)" opacity="0.92">
+      <path d="M420 848 L424 859 L435 862 L424 865 L420 876 L416 865 L405 862 L416 859 Z"/>
+      <path d="M604 862 L608 872 L618 875 L608 878 L604 888 L600 878 L590 875 L600 872 Z"/>
+      <path d="M512 910 L516 922 L528 926 L516 930 L512 942 L508 930 L496 926 L508 922 Z"/>
+      <path d="M396 958 L399 967 L408 970 L399 973 L396 982 L393 973 L384 970 L393 967 Z"/>
+      <path d="M628 954 L631 963 L640 966 L631 969 L628 978 L625 969 L616 966 L625 963 Z"/>
+      <!-- Little crescent moon & sparkle dots -->
+      <path d="M468 952 A12 12 0 1 0 482 966 A9 9 0 1 1 468 952 Z"/>
+      <circle cx="564" cy="968" r="4"/>
+      <circle cx="468" cy="808" r="3.4"/>
+      <circle cx="556" cy="804" r="3.4"/>
+      <circle cx="512" cy="992" r="3.6"/>
+    </g>
+    <!-- Golden starlight hem stripe -->
+    <path d="M358 986 Q436 1018 512 1014 Q588 1018 666 986" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="3.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Fitted Top Bodice & Peter-Pan Collar -->
+  <g id="dress_skater_bodice">
+    <path d="M474 494
+             L434 500
+             C426 524 430 554 432 578
+             C436 624 440 668 440 708
+             C472 718 552 718 584 708
+             C584 668 588 624 592 578
+             C594 554 598 524 590 500
+             L550 494
+             C534 510 490 510 474 494 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <!-- Subtle bodice sheen -->
+    <path d="M476 544 C478 606 480 656 484 702" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Crisp Peter-Pan Collar -->
+    <path d="M474 494 C456 508 456 534 480 542 C496 546 508 536 512 522 C500 518 484 508 474 494 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M550 494 C568 508 568 534 544 542 C528 546 516 536 512 522 C524 518 540 508 550 494 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Little star charm at collar -->
+    <path d="M512 526 L515 535 L524 538 L515 541 L512 550 L509 541 L500 538 L509 535 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#9e7420" stroke-width="1.4"/>
+
+    <!-- Slim Golden Star Belt at Waist (y=708) -->
+    <path d="M438 698 Q512 710 586 698 L585 716 Q512 728 439 716 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.6"/>
+    <path d="M512 699 L516 708 L526 711 L516 714 L512 724 L508 714 L498 711 L508 708 Z"
+          fill="#fff6c4" stroke="#9e7420" stroke-width="1.8"/>
+  </g>
+</svg>

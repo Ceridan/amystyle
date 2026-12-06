@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="top_blouse_main" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #63b3ed)"/>
+      <stop offset="100%" stop-color="var(--item-secondary, #ffd6ea)"/>
+    </linearGradient>
+    <linearGradient id="top_blouse_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3a2540" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3a2540" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fairytale Puffed Sleeves -->
+  <g id="top_blouse_sleeves">
+    <!-- Left puff sleeve -->
+    <path d="M446 496
+             C406 488 358 514 348 562
+             C342 592 358 622 384 630
+             C404 634 422 618 434 590
+             C444 562 448 524 446 496 Z"
+          fill="var(--item-primary, #63b3ed)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M366 618 Q396 634 428 606" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M366 618 Q396 634 428 606" fill="none" stroke="#5a3d4a" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Right puff sleeve -->
+    <path d="M578 496
+             C618 488 666 514 676 562
+             C682 592 666 622 640 630
+             C620 634 602 618 590 590
+             C580 562 576 524 578 496 Z"
+          fill="var(--item-primary, #63b3ed)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M658 618 Q628 634 596 606" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M658 618 Q628 634 596 606" fill="none" stroke="#5a3d4a" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Fitted Princess Blouse Body with Sweet Peplum Hem -->
+  <g id="top_blouse_body">
+    <path d="M472 494
+             L442 498
+             C434 532 430 572 432 610
+             C436 654 440 688 438 712
+             C432 728 424 738 422 746
+             C454 760 486 750 512 758
+             C538 750 570 760 602 746
+             C600 738 592 728 586 712
+             C584 688 588 654 592 610
+             C594 572 590 532 582 498
+             L552 494
+             C538 524 486 524 472 494 Z"
+          fill="url(#top_blouse_main)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M472 494 L442 498 C434 532 430 572 432 610 C436 654 440 688 438 712 L422 746 C468 762 556 762 602 746 L586 712 C584 688 588 654 592 610 C594 572 590 532 582 498 L552 494 Z"
+          fill="url(#top_blouse_sh)"/>
+
+    <!-- Sweetheart Ruffled Collar -->
+    <path d="M472 494
+             C452 516 458 552 488 554
+             C500 554 508 544 512 532
+             C516 544 524 554 536 554
+             C566 552 572 516 552 494
+             C536 518 488 518 472 494 Z"
+          fill="#fffaf5" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- Center placket & pearl buttons -->
+    <line x1="512" y1="544" x2="512" y2="752" stroke="#5a3d4a" stroke-opacity="0.28" stroke-width="2.4"/>
+    <circle cx="512" cy="588" r="4.2" fill="#fffdf8" stroke="#c0a6b3" stroke-width="1.4"/>
+    <circle cx="512" cy="624" r="4.2" fill="#fffdf8" stroke="#c0a6b3" stroke-width="1.4"/>
+    <circle cx="512" cy="660" r="4.2" fill="#fffdf8" stroke="#c0a6b3" stroke-width="1.4"/>
+    <circle cx="512" cy="696" r="4.2" fill="#fffdf8" stroke="#c0a6b3" stroke-width="1.4"/>
+
+    <!-- Waistline seam & ruffled trim -->
+    <path d="M438 712 Q512 724 586 712" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Satin Ribbon Collar Bow -->
+    <g id="top_blouse_bow">
+      <path d="M510 536 L494 576 L506 574 L512 544 L518 574 L530 576 L514 536 Z"
+            fill="var(--item-accent, #f7c948)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2"/>
+      <path d="M512 534 C494 520 478 526 482 540 C486 550 502 546 512 538 Z"
+            fill="var(--item-accent, #f7c948)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.2"/>
+      <path d="M512 534 C530 520 546 526 542 540 C538 550 522 546 512 538 Z"
+            fill="var(--item-accent, #f7c948)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.2"/>
+      <circle cx="512" cy="536" r="6" fill="var(--item-accent, #f7c948)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

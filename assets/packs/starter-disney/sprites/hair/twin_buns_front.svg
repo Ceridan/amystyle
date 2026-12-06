@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="hair_buns_f_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--hair-highlight, #9e6440)"/>
+      <stop offset="28%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </linearGradient>
+    <linearGradient id="hair_buns_f_sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sleek playful crown with sweet parted bangs -->
+  <path d="M512 166
+           C436 166 390 214 388 292
+           C388 316 394 338 402 356
+           C406 318 416 280 438 258
+           C454 242 476 234 494 234
+           C492 252 500 264 512 268
+           C524 264 532 252 530 234
+           C548 234 570 242 586 258
+           C608 280 618 318 622 356
+           C630 338 636 316 636 292
+           C634 214 588 166 512 166 Z"
+        fill="url(#hair_buns_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- Bouncy wispy side curls framing both cheeks -->
+  <path d="M402 302
+           C382 342 376 388 386 436
+           C392 464 380 486 392 504
+           C402 518 420 510 418 492
+           C410 478 418 456 414 426
+           C408 388 414 342 402 302 Z"
+        fill="url(#hair_buns_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M622 302
+           C642 342 648 388 638 436
+           C632 464 644 486 632 504
+           C622 518 604 510 606 492
+           C614 478 606 456 610 426
+           C616 388 610 342 622 302 Z"
+        fill="url(#hair_buns_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <!-- Crown gloss & soft wispy highlights -->
+  <path d="M418 228 C456 196 568 196 606 228 C582 216 546 210 512 210 C478 210 442 216 418 228 Z"
+        fill="url(#hair_buns_f_sheen)"/>
+  <path d="M396 362 C390 404 398 446 398 486" fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="5" stroke-linecap="round" opacity="0.56"/>
+  <path d="M628 362 C634 404 626 446 626 486" fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="5" stroke-linecap="round" opacity="0.56"/>
+</svg>

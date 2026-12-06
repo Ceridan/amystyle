@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <radialGradient id="hair_buns_b_l" cx="42%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="var(--hair-highlight, #9e6440)"/>
+      <stop offset="48%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </radialGradient>
+    <radialGradient id="hair_buns_b_r" cx="58%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="var(--hair-highlight, #9e6440)"/>
+      <stop offset="48%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Playful high twin space-buns perched symmetrically at (390, 198) and (634, 198) -->
+  <g id="hair_buns_b_left">
+    <circle cx="388" cy="198" r="64" fill="url(#hair_buns_b_l)" stroke="var(--hair-shade, #482615)" stroke-width="3.6"/>
+    <!-- Swirling bun strand texture -->
+    <path d="M352 176 C374 150 416 154 432 184 C442 202 434 226 414 236" fill="none" stroke="var(--hair-shade, #482615)" stroke-width="3.4" stroke-linecap="round" opacity="0.5"/>
+    <path d="M348 214 C364 184 396 172 422 188" fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="7" stroke-linecap="round" opacity="0.58"/>
+    <!-- Cute pastel ribbon base wrap -->
+    <path d="M416 244 C426 226 440 208 446 190" fill="none" stroke="#f7a8c8" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <g id="hair_buns_b_right">
+    <circle cx="636" cy="198" r="64" fill="url(#hair_buns_b_r)" stroke="var(--hair-shade, #482615)" stroke-width="3.6"/>
+    <path d="M672 176 C650 150 608 154 592 184 C582 202 590 226 610 236" fill="none" stroke="var(--hair-shade, #482615)" stroke-width="3.4" stroke-linecap="round" opacity="0.5"/>
+    <path d="M676 214 C660 184 628 172 602 188" fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="7" stroke-linecap="round" opacity="0.58"/>
+    <path d="M608 244 C598 226 584 208 578 190" fill="none" stroke="#f7a8c8" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <!-- Soft back hair cap behind ears & nape -->
+  <path d="M402 256 C386 312 384 368 400 412 C424 446 468 462 512 462 C556 462 600 446 624 412 C640 368 638 312 622 256 Z"
+        fill="var(--hair-shade, #482615)"/>
+</svg>

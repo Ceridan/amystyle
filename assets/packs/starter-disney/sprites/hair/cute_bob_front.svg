@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="hair_bob_f_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--hair-highlight, #9e6440)"/>
+      <stop offset="25%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="86%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </linearGradient>
+    <linearGradient id="hair_bob_f_sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="32%" stop-color="var(--hair-highlight, #9e6440)" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="68%" stop-color="var(--hair-highlight, #9e6440)" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Parisian wavy bob front frame with bouncy inward-curling cheek locks & airy feathered bangs -->
+  <path d="M512 166
+           C430 166 376 218 372 302
+           C368 366 356 426 378 468
+           C392 492 418 502 442 492
+           C422 478 412 454 414 422
+           C416 384 410 340 416 302
+           C422 268 438 250 456 244
+           C454 260 462 270 474 272
+           C470 256 474 244 484 238
+           C488 256 500 268 514 270
+           C512 252 518 242 528 238
+           C534 254 544 266 556 270
+           C558 256 566 248 574 246
+           C594 256 604 276 608 304
+           C614 342 608 384 610 422
+           C612 454 602 478 582 492
+           C606 502 632 492 646 468
+           C668 426 656 366 652 302
+           C648 218 594 166 512 166 Z"
+        fill="url(#hair_bob_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- Glossy curved crown highlight -->
+  <path d="M406 232 C446 196 578 196 618 232 C594 218 552 212 512 212 C472 212 430 218 406 232 Z"
+        fill="url(#hair_bob_f_sheen)"/>
+
+  <!-- Soft curved side highlights -->
+  <path d="M390 342 C384 396 386 442 414 474" fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="7" stroke-linecap="round" opacity="0.56"/>
+  <path d="M634 342 C640 396 638 442 610 474" fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="7" stroke-linecap="round" opacity="0.56"/>
+  <!-- Delicate bang parting lines -->
+  <path d="M484 206 C474 222 468 238 468 258 M514 204 C512 222 512 240 512 258 M542 206 C550 222 554 238 554 256"
+        fill="none" stroke="var(--hair-shade, #482615)" stroke-width="2" stroke-linecap="round" opacity="0.42"/>
+</svg>
