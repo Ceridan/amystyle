@@ -1,7 +1,7 @@
 {
   "packId": "starter-disney",
   "name": "Enchanted Boutique",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "canvas": {
     "width": 1024,
     "height": 1536
@@ -30,67 +30,235 @@
   ],
   "palettes": {
     "skin": [
-      { "name": "Porcelain", "hex": "#fde2d0" },
-      { "name": "Peach", "hex": "#f6cbb0" },
-      { "name": "Warm Honey", "hex": "#e4ae86" },
-      { "name": "Caramel", "hex": "#c68657" },
-      { "name": "Chestnut", "hex": "#9b603b" },
-      { "name": "Espresso", "hex": "#6c3f26" }
+      {
+        "name": "Porcelain",
+        "hex": "#fde2d0"
+      },
+      {
+        "name": "Peach",
+        "hex": "#f6cbb0"
+      },
+      {
+        "name": "Warm Honey",
+        "hex": "#e4ae86"
+      },
+      {
+        "name": "Caramel",
+        "hex": "#c68657"
+      },
+      {
+        "name": "Chestnut",
+        "hex": "#9b603b"
+      },
+      {
+        "name": "Espresso",
+        "hex": "#6c3f26"
+      }
     ],
     "eye": [
-      { "name": "Sky Blue", "hex": "#4a88d8" },
-      { "name": "Emerald", "hex": "#3ca374" },
-      { "name": "Hazel", "hex": "#9a7438" },
-      { "name": "Warm Brown", "hex": "#6a4128" },
-      { "name": "Violet", "hex": "#8c5cd6" },
-      { "name": "Teal", "hex": "#2fa1a8" }
+      {
+        "name": "Sky Blue",
+        "hex": "#4a88d8"
+      },
+      {
+        "name": "Emerald",
+        "hex": "#3ca374"
+      },
+      {
+        "name": "Hazel",
+        "hex": "#9a7438"
+      },
+      {
+        "name": "Warm Brown",
+        "hex": "#6a4128"
+      },
+      {
+        "name": "Violet",
+        "hex": "#8c5cd6"
+      },
+      {
+        "name": "Teal",
+        "hex": "#2fa1a8"
+      }
     ],
     "hair": [
-      { "name": "Chestnut", "hex": "#6b3e26" },
-      { "name": "Golden Blonde", "hex": "#e6b85c" },
-      { "name": "Strawberry", "hex": "#d9734e" },
-      { "name": "Raven", "hex": "#2c2838" },
-      { "name": "Copper", "hex": "#b84f2c" },
-      { "name": "Rose Pink", "hex": "#e678aa" },
-      { "name": "Lavender", "hex": "#a882e8" },
-      { "name": "Ocean Blue", "hex": "#4f9ae6" }
+      {
+        "name": "Chestnut",
+        "hex": "#6b3e26"
+      },
+      {
+        "name": "Golden Blonde",
+        "hex": "#e6b85c"
+      },
+      {
+        "name": "Strawberry",
+        "hex": "#d9734e"
+      },
+      {
+        "name": "Raven",
+        "hex": "#2c2838"
+      },
+      {
+        "name": "Copper",
+        "hex": "#b84f2c"
+      },
+      {
+        "name": "Rose Pink",
+        "hex": "#e678aa"
+      },
+      {
+        "name": "Lavender",
+        "hex": "#a882e8"
+      },
+      {
+        "name": "Ocean Blue",
+        "hex": "#4f9ae6"
+      }
     ],
     "outfit": [
-      { "name": "Princess Pink", "hex": "#eb6ca8" },
-      { "name": "Sky Blue", "hex": "#63b3ed" },
-      { "name": "Lavender", "hex": "#a78bfa" },
-      { "name": "Mint", "hex": "#5fd0a8" },
-      { "name": "Sunny Gold", "hex": "#f5c443" },
-      { "name": "Ruby Red", "hex": "#e0485a" },
-      { "name": "Coral", "hex": "#f7836c" },
-      { "name": "Royal Navy", "hex": "#3b5998" },
-      { "name": "Cream", "hex": "#f7efe4" },
-      { "name": "Berry", "hex": "#9c3d7b" }
+      {
+        "name": "Princess Pink",
+        "hex": "#eb6ca8"
+      },
+      {
+        "name": "Sky Blue",
+        "hex": "#63b3ed"
+      },
+      {
+        "name": "Lavender",
+        "hex": "#a78bfa"
+      },
+      {
+        "name": "Mint",
+        "hex": "#5fd0a8"
+      },
+      {
+        "name": "Sunny Gold",
+        "hex": "#f5c443"
+      },
+      {
+        "name": "Ruby Red",
+        "hex": "#e0485a"
+      },
+      {
+        "name": "Coral",
+        "hex": "#f7836c"
+      },
+      {
+        "name": "Royal Navy",
+        "hex": "#3b5998"
+      },
+      {
+        "name": "Cream",
+        "hex": "#f7efe4"
+      },
+      {
+        "name": "Berry",
+        "hex": "#9c3d7b"
+      }
     ]
   },
   "categories": [
-    { "id": "body", "label": "Girl", "icon": "✨", "palette": "skin", "required": true },
-    { "id": "face", "label": "Face", "icon": "😊", "palette": "eye", "required": true },
-    { "id": "hair", "label": "Hair", "icon": "💇‍♀️", "palette": "hair" },
-    { "id": "dress", "label": "Dresses", "icon": "👗", "palette": "outfit", "replaces": ["top", "bottom", "my_designs"] },
-    { "id": "top", "label": "Tops", "icon": "👚", "palette": "outfit", "replaces": ["dress", "my_designs"] },
-    { "id": "bottom", "label": "Bottoms", "icon": "👖", "palette": "outfit", "replaces": ["dress", "my_designs"] },
-    { "id": "shoes", "label": "Shoes", "icon": "👠", "palette": "outfit" },
-    { "id": "accessory", "label": "Extras", "icon": "👑", "palette": "outfit", "multiSelect": true },
-    { "id": "pet", "label": "Pets", "icon": "🐾" },
-    { "id": "pet_accessory", "label": "Pet Style", "icon": "🎀", "palette": "outfit" },
-    { "id": "background", "label": "Scenes", "icon": "🏰" },
-    { "id": "my_designs", "label": "My Designs", "icon": "✏️", "replaces": ["dress", "top", "bottom"] }
+    {
+      "id": "body",
+      "label": "Girl",
+      "icon": "✨",
+      "palette": "skin",
+      "required": true
+    },
+    {
+      "id": "face",
+      "label": "Face",
+      "icon": "😊",
+      "palette": "eye",
+      "required": true
+    },
+    {
+      "id": "hair",
+      "label": "Hair",
+      "icon": "💇‍♀️",
+      "palette": "hair"
+    },
+    {
+      "id": "dress",
+      "label": "Dresses",
+      "icon": "👗",
+      "palette": "outfit",
+      "replaces": [
+        "top",
+        "bottom",
+        "my_designs"
+      ]
+    },
+    {
+      "id": "top",
+      "label": "Tops",
+      "icon": "👚",
+      "palette": "outfit",
+      "replaces": [
+        "dress",
+        "my_designs"
+      ]
+    },
+    {
+      "id": "bottom",
+      "label": "Bottoms",
+      "icon": "👖",
+      "palette": "outfit",
+      "replaces": [
+        "dress",
+        "my_designs"
+      ]
+    },
+    {
+      "id": "shoes",
+      "label": "Shoes",
+      "icon": "👠",
+      "palette": "outfit"
+    },
+    {
+      "id": "accessory",
+      "label": "Extras",
+      "icon": "👑",
+      "palette": "outfit",
+      "multiSelect": true
+    },
+    {
+      "id": "pet",
+      "label": "Pets",
+      "icon": "🐾"
+    },
+    {
+      "id": "pet_accessory",
+      "label": "Pet Style",
+      "icon": "🎀",
+      "palette": "outfit"
+    },
+    {
+      "id": "background",
+      "label": "Scenes",
+      "icon": "🏰"
+    },
+    {
+      "id": "my_designs",
+      "label": "My Designs",
+      "icon": "✏️",
+      "replaces": [
+        "dress",
+        "top",
+        "bottom"
+      ]
+    }
   ],
   "defaultOutfit": {
     "equipped": {
       "body": "girl_body_classic",
       "face": "girl_face_smile",
-      "hair": null,
-      "dress": null,
+      "hair": "hair_long_waves",
+      "dress": "dress_ballgown",
       "top": null,
       "bottom": null,
-      "shoes": null,
+      "shoes": "shoes_ballet",
       "pet": "pet_white_cat",
       "pet_accessory": null,
       "background": "bg_castle_balcony",
@@ -121,42 +289,612 @@
       "category": "body",
       "name": "Amy",
       "layers": {
-        "body": "sprites/girl/body_fixture.svg"
+        "body": "sprites/girl/body_classic.svg"
       },
       "tintable": true,
       "colorKey": "skin",
-      "offset": { "x": 0, "y": 0, "scale": 1 }
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
     },
     {
       "id": "girl_face_smile",
       "category": "face",
       "name": "Warm Smile",
       "layers": {
-        "face": "sprites/girl/face_fixture.svg"
+        "face": "sprites/girl/face_smile.svg"
       },
       "tintable": true,
       "colorKey": "eye",
-      "offset": { "x": 0, "y": 0, "scale": 1 }
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "girl_face_wink",
+      "category": "face",
+      "name": "Playful Wink",
+      "layers": {
+        "face": "sprites/girl/face_wink.svg"
+      },
+      "tintable": true,
+      "colorKey": "eye",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "girl_face_starry",
+      "category": "face",
+      "name": "Starry Eyed",
+      "layers": {
+        "face": "sprites/girl/face_starry.svg"
+      },
+      "tintable": true,
+      "colorKey": "eye",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "hair_long_waves",
+      "category": "hair",
+      "name": "Princess Waves",
+      "layers": {
+        "hair_back": "sprites/hair/long_waves_back.svg",
+        "hair_front": "sprites/hair/long_waves_front.svg"
+      },
+      "tintable": true,
+      "colorKey": "hair",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "hair_braided_crown",
+      "category": "hair",
+      "name": "Braided Crown",
+      "layers": {
+        "hair_back": "sprites/hair/braided_crown_back.svg",
+        "hair_front": "sprites/hair/braided_crown_front.svg"
+      },
+      "tintable": true,
+      "colorKey": "hair",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "hair_high_ponytail",
+      "category": "hair",
+      "name": "Royal Ponytail",
+      "layers": {
+        "hair_back": "sprites/hair/high_ponytail_back.svg",
+        "hair_front": "sprites/hair/high_ponytail_front.svg"
+      },
+      "tintable": true,
+      "colorKey": "hair",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "hair_cute_bob",
+      "category": "hair",
+      "name": "Parisian Bob",
+      "layers": {
+        "hair_back": "sprites/hair/cute_bob_back.svg",
+        "hair_front": "sprites/hair/cute_bob_front.svg"
+      },
+      "tintable": true,
+      "colorKey": "hair",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "hair_twin_buns",
+      "category": "hair",
+      "name": "Twin Buns",
+      "layers": {
+        "hair_back": "sprites/hair/twin_buns_back.svg",
+        "hair_front": "sprites/hair/twin_buns_front.svg"
+      },
+      "tintable": true,
+      "colorKey": "hair",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "dress_ballgown",
+      "category": "dress",
+      "name": "Enchanted Ballgown",
+      "layers": {
+        "dress": "sprites/clothes/dress_ballgown.svg"
+      },
+      "tintable": true,
+      "colorKey": "dress",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "dress_sundress",
+      "category": "dress",
+      "name": "Garden Sundress",
+      "layers": {
+        "dress": "sprites/clothes/dress_sundress.svg"
+      },
+      "tintable": true,
+      "colorKey": "dress",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "dress_skater",
+      "category": "dress",
+      "name": "Starlight Skater",
+      "layers": {
+        "dress": "sprites/clothes/dress_skater.svg"
+      },
+      "tintable": true,
+      "colorKey": "dress",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "dress_sweater",
+      "category": "dress",
+      "name": "Cozy Kitty Dress",
+      "layers": {
+        "dress": "sprites/clothes/dress_sweater.svg"
+      },
+      "tintable": true,
+      "colorKey": "dress",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "top_puff_blouse",
+      "category": "top",
+      "name": "Princess Blouse",
+      "layers": {
+        "top": "sprites/clothes/top_puff_blouse.svg"
+      },
+      "tintable": true,
+      "colorKey": "top",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "top_cat_tee",
+      "category": "top",
+      "name": "Kitten Tee",
+      "layers": {
+        "top": "sprites/clothes/top_cat_tee.svg"
+      },
+      "tintable": true,
+      "colorKey": "top",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "top_cardigan",
+      "category": "top",
+      "name": "Cozy Cardigan",
+      "layers": {
+        "top": "sprites/clothes/top_cardigan.svg"
+      },
+      "tintable": true,
+      "colorKey": "top",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "top_hoodie",
+      "category": "top",
+      "name": "Star Hoodie",
+      "layers": {
+        "top": "sprites/clothes/top_hoodie.svg"
+      },
+      "tintable": true,
+      "colorKey": "top",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "bottom_pleated_skirt",
+      "category": "bottom",
+      "name": "Pleated Skirt",
+      "layers": {
+        "bottom": "sprites/clothes/bottom_pleated_skirt.svg"
+      },
+      "tintable": true,
+      "colorKey": "bottom",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "bottom_tutu_skirt",
+      "category": "bottom",
+      "name": "Fairy Tutu",
+      "layers": {
+        "bottom": "sprites/clothes/bottom_tutu_skirt.svg"
+      },
+      "tintable": true,
+      "colorKey": "bottom",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "bottom_jeans",
+      "category": "bottom",
+      "name": "Classic Jeans",
+      "layers": {
+        "bottom": "sprites/clothes/bottom_jeans.svg"
+      },
+      "tintable": true,
+      "colorKey": "bottom",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "bottom_shorts",
+      "category": "bottom",
+      "name": "Summer Shorts",
+      "layers": {
+        "bottom": "sprites/clothes/bottom_shorts.svg"
+      },
+      "tintable": true,
+      "colorKey": "bottom",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "shoes_ballet",
+      "category": "shoes",
+      "name": "Glass Slippers",
+      "layers": {
+        "shoes": "sprites/clothes/shoes_ballet.svg"
+      },
+      "tintable": true,
+      "colorKey": "shoes",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "shoes_sneakers",
+      "category": "shoes",
+      "name": "Star Sneakers",
+      "layers": {
+        "shoes": "sprites/clothes/shoes_sneakers.svg"
+      },
+      "tintable": true,
+      "colorKey": "shoes",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "shoes_boots",
+      "category": "shoes",
+      "name": "Cozy Boots",
+      "layers": {
+        "shoes": "sprites/clothes/shoes_boots.svg"
+      },
+      "tintable": true,
+      "colorKey": "shoes",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "acc_tiara",
+      "category": "accessory",
+      "name": "Golden Tiara",
+      "layers": {
+        "accessory": "sprites/accessories/acc_tiara.svg"
+      },
+      "tintable": true,
+      "colorKey": "accessory",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "acc_cat_ears",
+      "category": "accessory",
+      "name": "Cat Ears Headband",
+      "layers": {
+        "accessory": "sprites/accessories/acc_cat_ears.svg"
+      },
+      "tintable": true,
+      "colorKey": "accessory",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "acc_heart_glasses",
+      "category": "accessory",
+      "name": "Heart Glasses",
+      "layers": {
+        "accessory": "sprites/accessories/acc_heart_glasses.svg"
+      },
+      "tintable": true,
+      "colorKey": "accessory",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "acc_fairy_wings",
+      "category": "accessory",
+      "name": "Fairy Wings",
+      "layers": {
+        "back_accessory": "sprites/accessories/acc_fairy_wings.svg"
+      },
+      "tintable": true,
+      "colorKey": "accessory",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "acc_cat_purse",
+      "category": "accessory",
+      "name": "Kitty Crossbody",
+      "layers": {
+        "accessory": "sprites/accessories/acc_cat_purse.svg"
+      },
+      "tintable": true,
+      "colorKey": "accessory",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
     },
     {
       "id": "pet_white_cat",
       "category": "pet",
       "name": "Snowbell",
       "layers": {
-        "pet": "sprites/pets/white_cat_fixture.svg"
+        "pet": "sprites/pets/white_cat.svg"
       },
       "tintable": false,
-      "offset": { "x": 0, "y": 0, "scale": 1 }
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "pet_tuxedo_cat",
+      "category": "pet",
+      "name": "Mittens",
+      "layers": {
+        "pet": "sprites/pets/tuxedo_cat.svg"
+      },
+      "tintable": false,
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "pet_golden_puppy",
+      "category": "pet",
+      "name": "Sunny",
+      "layers": {
+        "pet": "sprites/pets/golden_puppy.svg"
+      },
+      "tintable": false,
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "pet_corgi_puppy",
+      "category": "pet",
+      "name": "Biscuit",
+      "layers": {
+        "pet": "sprites/pets/corgi_puppy.svg"
+      },
+      "tintable": false,
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "pet_acc_bow",
+      "category": "pet_accessory",
+      "name": "Satin Ear Bow",
+      "layers": {
+        "pet_accessory": "sprites/pet_accessories/pet_acc_bow.svg"
+      },
+      "tintable": true,
+      "colorKey": "pet_accessory",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "pet_acc_crown",
+      "category": "pet_accessory",
+      "name": "Mini Crown",
+      "layers": {
+        "pet_accessory": "sprites/pet_accessories/pet_acc_crown.svg"
+      },
+      "tintable": true,
+      "colorKey": "pet_accessory",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "pet_acc_glasses",
+      "category": "pet_accessory",
+      "name": "Star Shades",
+      "layers": {
+        "pet_accessory": "sprites/pet_accessories/pet_acc_glasses.svg"
+      },
+      "tintable": true,
+      "colorKey": "pet_accessory",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "pet_acc_scarf",
+      "category": "pet_accessory",
+      "name": "Cozy Scarf",
+      "layers": {
+        "pet_accessory": "sprites/pet_accessories/pet_acc_scarf.svg"
+      },
+      "tintable": true,
+      "colorKey": "pet_accessory",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
     },
     {
       "id": "bg_castle_balcony",
       "category": "background",
       "name": "Castle Balcony",
       "layers": {
-        "background": "sprites/backgrounds/castle_fixture.svg"
+        "background": "sprites/backgrounds/castle_balcony.svg"
       },
       "tintable": false,
-      "offset": { "x": 0, "y": 0, "scale": 1 }
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "bg_cozy_bedroom",
+      "category": "background",
+      "name": "Cozy Bedroom",
+      "layers": {
+        "background": "sprites/backgrounds/cozy_bedroom.svg"
+      },
+      "tintable": false,
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "bg_flower_garden",
+      "category": "background",
+      "name": "Enchanted Garden",
+      "layers": {
+        "background": "sprites/backgrounds/flower_garden.svg"
+      },
+      "tintable": false,
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "bg_pet_cafe",
+      "category": "background",
+      "name": "Kitty Café",
+      "layers": {
+        "background": "sprites/backgrounds/pet_cafe.svg"
+      },
+      "tintable": false,
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
     }
   ]
 }

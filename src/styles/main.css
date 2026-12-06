@@ -253,6 +253,15 @@ button:disabled {
 
 /* Stage Layers rendered by src/engine/renderer.js */
 
+.doll-canvas {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.stage-layer,
+.stage-sprite,
 .doll-layer {
   position: absolute;
   inset: 0;
@@ -261,6 +270,8 @@ button:disabled {
   pointer-events: none;
 }
 
+.stage-sprite img,
+.stage-sprite svg,
 .doll-layer img,
 .doll-layer svg {
   width: 100%;
@@ -593,6 +604,7 @@ button:disabled {
 }
 
 .item-card-thumb {
+  position: relative;
   width: 100%;
   height: 82px;
   border-radius: 14px;
@@ -605,10 +617,51 @@ button:disabled {
 }
 
 .item-card-thumb img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
   pointer-events: none;
+}
+
+/* Category-aware framing so small items (shoes, tiaras, faces) fill their thumbnails cleanly */
+.item-card-thumb[data-category="face"] img {
+  transform: scale(4.2) translateY(29%);
+}
+.item-card-thumb[data-category="hair"] img {
+  transform: scale(2.15) translateY(20%);
+}
+.item-card-thumb[data-category="top"] img {
+  transform: scale(2.8) translateY(6%);
+}
+.item-card-thumb[data-category="bottom"] img {
+  transform: scale(2.2) translateY(-16%);
+}
+.item-card-thumb[data-category="dress"] img {
+  transform: scale(1.65) translateY(-11%);
+}
+.item-card-thumb[data-category="shoes"] img {
+  transform: scale(4.8) translateY(-38%);
+}
+.item-card-thumb[data-item-id="acc_tiara"] img,
+.item-card-thumb[data-item-id="acc_cat_ears"] img {
+  transform: scale(4.4) translateY(34%);
+}
+.item-card-thumb[data-item-id="acc_heart_glasses"] img {
+  transform: scale(4.8) translateY(29%);
+}
+.item-card-thumb[data-item-id="acc_fairy_wings"] img {
+  transform: scale(1.8) translateY(5%);
+}
+.item-card-thumb[data-item-id="acc_cat_purse"] img {
+  transform: scale(3.4) translate(-6%, -2%);
+}
+.item-card-thumb[data-category="pet_accessory"] img {
+  transform: scale(1.5) translateY(10%);
+}
+.item-card-thumb[data-item-id="pet_acc_scarf"] img {
+  transform: scale(1.7) translateY(-12%);
 }
 
 .item-card-thumb--scene {
