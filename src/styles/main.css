@@ -1,0 +1,8 @@
+/* M0 bootstrap placeholder — full boutique styling owned by UI-01 */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #fff7fb;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}

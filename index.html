@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#f8e8f2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="AmyDoll" />
+  <title>AmyDoll — Enchanted Boutique</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <section id="stage-panel" class="stage-panel" aria-label="Character Stage"></section>
+    <aside id="wardrobe-panel" class="wardrobe-panel" aria-label="Wardrobe"></aside>
+  </div>
+
+  <div id="lookbook-modal" class="modal-backdrop" hidden aria-hidden="true"></div>
+  <div id="photo-modal" class="modal-backdrop" hidden aria-hidden="true"></div>
+
+  <div id="update-toast" class="update-toast" hidden role="status" aria-live="polite">
+    <span>✨ New clothes arrived!</span>
+    <button id="update-toast-btn" type="button">Refresh</button>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

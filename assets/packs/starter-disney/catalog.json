@@ -1,0 +1,162 @@
+{
+  "packId": "starter-disney",
+  "name": "Enchanted Boutique",
+  "version": "0.1.0",
+  "canvas": {
+    "width": 1024,
+    "height": 1536
+  },
+  "petCanvas": {
+    "width": 420,
+    "height": 420
+  },
+  "layers": [
+    "background",
+    "hair_back",
+    "back_accessory",
+    "body",
+    "face",
+    "socks",
+    "shoes",
+    "bottom",
+    "top",
+    "dress",
+    "outerwear",
+    "hair_front",
+    "accessory",
+    "pet",
+    "pet_accessory",
+    "stickers"
+  ],
+  "palettes": {
+    "skin": [
+      { "name": "Porcelain", "hex": "#fde2d0" },
+      { "name": "Peach", "hex": "#f6cbb0" },
+      { "name": "Warm Honey", "hex": "#e4ae86" },
+      { "name": "Caramel", "hex": "#c68657" },
+      { "name": "Chestnut", "hex": "#9b603b" },
+      { "name": "Espresso", "hex": "#6c3f26" }
+    ],
+    "eye": [
+      { "name": "Sky Blue", "hex": "#4a88d8" },
+      { "name": "Emerald", "hex": "#3ca374" },
+      { "name": "Hazel", "hex": "#9a7438" },
+      { "name": "Warm Brown", "hex": "#6a4128" },
+      { "name": "Violet", "hex": "#8c5cd6" },
+      { "name": "Teal", "hex": "#2fa1a8" }
+    ],
+    "hair": [
+      { "name": "Chestnut", "hex": "#6b3e26" },
+      { "name": "Golden Blonde", "hex": "#e6b85c" },
+      { "name": "Strawberry", "hex": "#d9734e" },
+      { "name": "Raven", "hex": "#2c2838" },
+      { "name": "Copper", "hex": "#b84f2c" },
+      { "name": "Rose Pink", "hex": "#e678aa" },
+      { "name": "Lavender", "hex": "#a882e8" },
+      { "name": "Ocean Blue", "hex": "#4f9ae6" }
+    ],
+    "outfit": [
+      { "name": "Princess Pink", "hex": "#eb6ca8" },
+      { "name": "Sky Blue", "hex": "#63b3ed" },
+      { "name": "Lavender", "hex": "#a78bfa" },
+      { "name": "Mint", "hex": "#5fd0a8" },
+      { "name": "Sunny Gold", "hex": "#f5c443" },
+      { "name": "Ruby Red", "hex": "#e0485a" },
+      { "name": "Coral", "hex": "#f7836c" },
+      { "name": "Royal Navy", "hex": "#3b5998" },
+      { "name": "Cream", "hex": "#f7efe4" },
+      { "name": "Berry", "hex": "#9c3d7b" }
+    ]
+  },
+  "categories": [
+    { "id": "body", "label": "Girl", "icon": "✨", "palette": "skin", "required": true },
+    { "id": "face", "label": "Face", "icon": "😊", "palette": "eye", "required": true },
+    { "id": "hair", "label": "Hair", "icon": "💇‍♀️", "palette": "hair" },
+    { "id": "dress", "label": "Dresses", "icon": "👗", "palette": "outfit", "replaces": ["top", "bottom", "my_designs"] },
+    { "id": "top", "label": "Tops", "icon": "👚", "palette": "outfit", "replaces": ["dress", "my_designs"] },
+    { "id": "bottom", "label": "Bottoms", "icon": "👖", "palette": "outfit", "replaces": ["dress", "my_designs"] },
+    { "id": "shoes", "label": "Shoes", "icon": "👠", "palette": "outfit" },
+    { "id": "accessory", "label": "Extras", "icon": "👑", "palette": "outfit", "multiSelect": true },
+    { "id": "pet", "label": "Pets", "icon": "🐾" },
+    { "id": "pet_accessory", "label": "Pet Style", "icon": "🎀", "palette": "outfit" },
+    { "id": "background", "label": "Scenes", "icon": "🏰" },
+    { "id": "my_designs", "label": "My Designs", "icon": "✏️", "replaces": ["dress", "top", "bottom"] }
+  ],
+  "defaultOutfit": {
+    "equipped": {
+      "body": "girl_body_classic",
+      "face": "girl_face_smile",
+      "hair": null,
+      "dress": null,
+      "top": null,
+      "bottom": null,
+      "shoes": null,
+      "pet": "pet_white_cat",
+      "pet_accessory": null,
+      "background": "bg_castle_balcony",
+      "my_designs": null
+    },
+    "multiEquipped": {
+      "accessory": []
+    },
+    "colors": {
+      "skin": "#f6cbb0",
+      "eye": "#4a88d8",
+      "hair": "#6b3e26",
+      "dress": "#eb6ca8",
+      "top": "#63b3ed",
+      "bottom": "#a78bfa",
+      "shoes": "#eb6ca8",
+      "accessory": "#f5c443",
+      "pet_accessory": "#eb6ca8"
+    },
+    "petPosition": {
+      "xPct": 77,
+      "yPct": 81
+    }
+  },
+  "items": [
+    {
+      "id": "girl_body_classic",
+      "category": "body",
+      "name": "Amy",
+      "layers": {
+        "body": "sprites/girl/body_fixture.svg"
+      },
+      "tintable": true,
+      "colorKey": "skin",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "girl_face_smile",
+      "category": "face",
+      "name": "Warm Smile",
+      "layers": {
+        "face": "sprites/girl/face_fixture.svg"
+      },
+      "tintable": true,
+      "colorKey": "eye",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "pet_white_cat",
+      "category": "pet",
+      "name": "Snowbell",
+      "layers": {
+        "pet": "sprites/pets/white_cat_fixture.svg"
+      },
+      "tintable": false,
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "bg_castle_balcony",
+      "category": "background",
+      "name": "Castle Balcony",
+      "layers": {
+        "background": "sprites/backgrounds/castle_fixture.svg"
+      },
+      "tintable": false,
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    }
+  ]
+}
