@@ -61,13 +61,15 @@ function resolveColorKey(cat, state, pack) {
   return cat.palette || null;
 }
 
-function resolveItemPreviewUrl(item, pack) {
-  const relPath = item.thumbnail || Object.values(item.layers || {})[0];
-  if (!relPath) return '';
-  if (typeof pack.resolveAssetUrl === 'function') {
-    return pack.resolveAssetUrl(relPath);
+function resolveItemPreviewUrls(item, pack) {
+  const resolve = (rel) => (typeof pack.resolveAssetUrl === 'function' ? pack.resolveAssetUrl(rel) : rel);
+  if (item.thumbnail) return [resolve(item.thumbnail)];
+  const layers = item.layers || {};
+  if (layers.hair_back && layers.hair_front) {
+    return [resolve(layers.hair_back), resolve(layers.hair_front)];
   }
-  return relPath;
+  const first = Object.values(layers)[0];
+  return first ? [resolve(first)] : [];
 }
 
 export function mountWardrobeUI({ rootEl, pack, store, audio }) {
@@ -273,9 +275,11 @@ export function mountWardrobeUI({ rootEl, pack, store, audio }) {
 
       const thumbEl = document.createElement('div');
       thumbEl.className = `item-card-thumb${item.category === 'background' ? ' item-card-thumb--scene' : ''}`;
+      thumbEl.dataset.category = item.category;
+      thumbEl.dataset.itemId = item.id;
 
-      const previewUrl = resolveItemPreviewUrl(item, pack);
-      if (previewUrl) {
+      const previewUrls = resolveItemPreviewUrls(item, pack);
+      for (const previewUrl of previewUrls) {
         const img = document.createElement('img');
         img.src = previewUrl;
         img.alt = item.name;

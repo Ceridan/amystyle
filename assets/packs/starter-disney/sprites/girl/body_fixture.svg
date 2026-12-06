@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
-  <!-- Minimal M0 fixture replaced by ART-01 -->
-  <ellipse cx="512" cy="315" rx="102" ry="120" fill="var(--skin-base, #f6cbb0)" stroke="#b37d62" stroke-width="4"/>
-  <rect x="484" y="432" width="56" height="62" rx="18" fill="var(--skin-base, #f6cbb0)"/>
-  <path d="M412 505 Q512 482 612 505 L584 708 L610 830 L578 1418 L536 1418 L522 920 L502 920 L488 1418 L446 1418 L414 830 L440 708 Z" fill="var(--skin-base, #f6cbb0)" stroke="#b37d62" stroke-width="4"/>
-  <path d="M412 515 L312 885" stroke="var(--skin-base, #f6cbb0)" stroke-width="34" stroke-linecap="round"/>
-  <path d="M612 515 L712 885" stroke="var(--skin-base, #f6cbb0)" stroke-width="34" stroke-linecap="round"/>
-</svg>

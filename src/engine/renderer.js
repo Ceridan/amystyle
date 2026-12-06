@@ -506,7 +506,7 @@ export function createStageRenderer(stageContainerEl, pack, options = {}) {
       let el = existingByUid.get(sticker.uid);
       if (!el) {
         el = document.createElement('div');
-        el.className = 'stage-sticker';
+        el.className = 'stage-sticker sticker-item';
         el.dataset.stickerUid = sticker.uid;
         el.dataset.draggable = 'sticker';
         el.style.position = 'absolute';
@@ -516,8 +516,17 @@ export function createStageRenderer(stageContainerEl, pack, options = {}) {
         el.style.userSelect = 'none';
         el.style.cursor = 'grab';
         el.style.lineHeight = '1';
+
+        const glyphEl = document.createElement('span');
+        glyphEl.className = 'sticker-glyph';
+        el.appendChild(glyphEl);
       }
-      el.textContent = sticker.emoji;
+      const glyphEl = el.querySelector('.sticker-glyph');
+      if (glyphEl) {
+        glyphEl.textContent = sticker.emoji;
+      } else {
+        el.textContent = sticker.emoji;
+      }
       el.style.left = `${sticker.xPct}%`;
       el.style.top = `${sticker.yPct}%`;
       ordered.push(el);
