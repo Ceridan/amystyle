@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="dress_sundress_main" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #eb6ca8)"/>
+      <stop offset="100%" stop-color="var(--item-secondary, #ffd6ea)"/>
+    </linearGradient>
+    <linearGradient id="dress_sundress_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4e293d" stop-opacity="0.22"/>
+      <stop offset="25%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.26"/>
+      <stop offset="75%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#4e293d" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sweet Ruffled Straps (covering shoulder straps cleanly) -->
+  <g id="dress_sundress_straps">
+    <!-- Left ruffle wing -->
+    <path d="M444 494
+             C426 492 414 504 414 522
+             C414 538 424 550 434 560
+             L450 554 L468 495 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M446 494 L472 494 L476 558 L444 558 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.8" stroke-linejoin="round"/>
+
+    <!-- Right ruffle wing -->
+    <path d="M580 494
+             C598 492 610 504 610 522
+             C610 538 600 550 590 560
+             L574 554 L556 495 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M578 494 L552 494 L548 558 L580 558 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.8" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Flowy Knee-Length Garden Skirt (y=705..1085) -->
+  <g id="dress_sundress_skirt">
+    <!-- Subtle ivory cotton underskirt eyelet peek -->
+    <path d="M352 1068 Q392 1094 432 1074 Q472 1098 512 1076 Q552 1098 592 1074 Q632 1094 672 1068 L662 1046 L362 1046 Z"
+          fill="#fffaf4" stroke="#d5c0b6" stroke-width="2.4"/>
+
+    <!-- Main flowy skirt -->
+    <path d="M440 704
+             C412 764 386 854 366 954
+             C356 1002 350 1036 346 1062
+             C382 1078 416 1066 450 1078
+             C482 1088 542 1088 574 1078
+             C608 1066 642 1078 678 1062
+             C674 1036 668 1002 658 954
+             C638 854 612 764 584 704 Z"
+          fill="url(#dress_sundress_main)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M440 704 C412 764 386 854 366 954 C356 1002 350 1036 346 1062 C412 1088 612 1088 678 1062 C674 1036 668 1002 658 954 C638 854 612 764 584 704 Z"
+          fill="url(#dress_sundress_sh)"/>
+
+    <!-- Soft pleated breeze folds -->
+    <path d="M462 722 C442 842 426 958 414 1068" fill="none" stroke="#5a3d4a" stroke-opacity="0.22" stroke-width="3" stroke-linecap="round"/>
+    <path d="M512 726 L512 1078" fill="none" stroke="#ffffff" stroke-opacity="0.34" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M562 722 C582 842 598 958 610 1068" fill="none" stroke="#5a3d4a" stroke-opacity="0.22" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Delicate daisy/garden embroidery border near hem -->
+    <path d="M354 1044 Q432 1062 512 1062 Q592 1062 670 1044" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="3.4" stroke-dasharray="9 6" stroke-linecap="round"/>
+    <g fill="#fffdf8" stroke="var(--item-accent, #f7c948)" stroke-width="1.8">
+      <circle cx="394" cy="1028" r="6"/>
+      <circle cx="452" cy="1038" r="6"/>
+      <circle cx="512" cy="1042" r="6.5"/>
+      <circle cx="572" cy="1038" r="6"/>
+      <circle cx="630" cy="1028" r="6"/>
+    </g>
+    <g fill="var(--item-accent, #f7c948)">
+      <circle cx="394" cy="1028" r="2.6"/>
+      <circle cx="452" cy="1038" r="2.6"/>
+      <circle cx="512" cy="1042" r="2.8"/>
+      <circle cx="572" cy="1038" r="2.6"/>
+      <circle cx="630" cy="1028" r="2.6"/>
+    </g>
+  </g>
+
+  <!-- Fitted Smocked Sundress Bodice -->
+  <g id="dress_sundress_bodice">
+    <path d="M432 554
+             C456 544 486 550 512 552
+             C538 550 568 544 592 554
+             C594 606 588 662 584 706
+             C552 716 472 716 440 706
+             C436 662 430 606 432 554 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <!-- Delicate eyelet neckline lace -->
+    <path d="M434 556 Q474 548 512 554 Q550 548 590 556" fill="none" stroke="#fffaf4" stroke-width="5.5" stroke-dasharray="8 6" stroke-linecap="round"/>
+    <!-- Soft vertical princess seams -->
+    <path d="M468 566 C468 614 470 658 474 702 M556 566 C556 614 554 658 550 702"
+          fill="none" stroke="#ffffff" stroke-opacity="0.34" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Tiny pearl buttons down center bodice -->
+    <circle cx="512" cy="588" r="4" fill="#fffdf8" stroke="#cbb2bd" stroke-width="1.4"/>
+    <circle cx="512" cy="620" r="4" fill="#fffdf8" stroke="#cbb2bd" stroke-width="1.4"/>
+    <circle cx="512" cy="652" r="4" fill="#fffdf8" stroke="#cbb2bd" stroke-width="1.4"/>
+    <circle cx="512" cy="684" r="4" fill="#fffdf8" stroke="#cbb2bd" stroke-width="1.4"/>
+  </g>
+
+  <!-- Satin Ribbon Waist Sash & Trailing Bow -->
+  <g id="dress_sundress_bow">
+    <path d="M438 696 Q512 710 586 696 L584 720 Q512 734 440 720 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Trailing bow ribbons -->
+    <path d="M506 720 C492 752 478 796 472 824 L490 818 C498 788 506 756 512 726 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#5a3d4a" stroke-opacity="0.65" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M518 720 C532 752 546 796 552 824 L534 818 C526 788 518 756 512 726 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#5a3d4a" stroke-opacity="0.65" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Bow loops -->
+    <path d="M512 712 C486 690 462 698 466 718 C470 734 494 730 512 718 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M512 712 C538 690 562 698 558 718 C554 734 530 730 512 718 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.6" stroke-linejoin="round"/>
+    <ellipse cx="512" cy="715" rx="10" ry="9" fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.4"/>
+  </g>
+</svg>

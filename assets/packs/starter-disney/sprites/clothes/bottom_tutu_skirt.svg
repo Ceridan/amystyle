@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="bottom_tutu_base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #a78bfa)"/>
+      <stop offset="100%" stop-color="var(--item-secondary, #ffd6ea)"/>
+    </linearGradient>
+    <linearGradient id="bottom_tutu_veil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-secondary, #ffd6ea)" stop-opacity="0.82"/>
+      <stop offset="65%" stop-color="var(--item-primary, #a78bfa)" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.68"/>
+    </linearGradient>
+    <linearGradient id="bottom_tutu_top_tier" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #a78bfa)" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="var(--item-secondary, #ffd6ea)" stop-opacity="0.52"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dreamy Layered Fairy Tutu Midi Skirt (y=702..1142) -->
+  <g id="bottom_tutu_layers">
+    <!-- Soft satin lining skirt underneath -->
+    <path d="M442 722
+             C408 796 376 924 358 1094
+             C426 1126 598 1126 666 1094
+             C648 924 616 796 582 722 Z"
+          fill="url(#bottom_tutu_base)" stroke="#5a3d4a" stroke-opacity="0.58" stroke-width="2.6"/>
+
+    <!-- Translucent outer full tulle midi veil -->
+    <path d="M440 722
+             C398 794 356 932 332 1112
+             C368 1138 408 1118 446 1138
+             C482 1152 542 1152 578 1138
+             C616 1118 656 1138 692 1112
+             C668 932 626 794 584 722 Z"
+          fill="url(#bottom_tutu_veil)" stroke="#5a3d4a" stroke-opacity="0.46" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Middle dreamy ruffled tulle tier -->
+    <path d="M442 724
+             C406 788 370 890 350 1018
+             C384 1040 422 1022 460 1040
+             C494 1054 530 1054 564 1040
+             C602 1022 640 1040 674 1018
+             C654 890 618 788 582 724 Z"
+          fill="url(#bottom_tutu_top_tier)" stroke="#5a3d4a" stroke-opacity="0.4" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- Soft airy tulle gather folds -->
+    <path d="M466 734 C446 862 422 996 398 1122" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+    <path d="M512 738 C512 872 512 1006 512 1138" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M558 734 C578 862 602 996 626 1122" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Subtle magical fairy shimmer speckles -->
+    <g fill="#fff8d6" opacity="0.88">
+      <path d="M418 896 L421 904 L429 907 L421 910 L418 918 L415 910 L407 907 L415 904 Z"/>
+      <path d="M604 926 L607 934 L615 937 L607 940 L604 948 L601 940 L593 937 L601 934 Z"/>
+      <path d="M512 1068 L515 1076 L523 1079 L515 1082 L512 1090 L509 1082 L501 1079 L509 1076 Z"/>
+      <circle cx="464" cy="988" r="3"/>
+      <circle cx="560" cy="996" r="2.8"/>
+      <circle cx="384" cy="1074" r="2.8"/>
+      <circle cx="640" cy="1076" r="2.8"/>
+    </g>
+
+    <!-- Satin Elastic Waistband with Gold Star Center -->
+    <path d="M440 702 Q512 714 584 702 L586 732 Q512 744 438 732 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.8"/>
+    <path d="M442 712 Q512 724 582 712" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2.4"/>
+  </g>
+</svg>

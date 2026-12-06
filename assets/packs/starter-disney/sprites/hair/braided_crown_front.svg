@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="hair_braid_f_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--hair-highlight, #9e6440)"/>
+      <stop offset="28%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </linearGradient>
+    <linearGradient id="hair_braid_f_link" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--hair-highlight, #9e6440)"/>
+      <stop offset="55%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft center-parted bangs & romantic face-framing curls -->
+  <path d="M512 184
+           C466 196 426 226 406 270
+           C396 294 396 324 398 362
+           C400 398 386 436 392 480
+           C396 504 408 524 420 536
+           C408 504 412 468 416 428
+           C420 384 414 342 420 302
+           C428 260 462 232 512 222
+           C562 232 596 260 604 302
+           C610 342 604 384 608 428
+           C612 468 616 504 604 536
+           C616 524 628 504 632 480
+           C638 436 624 398 626 362
+           C628 324 628 294 618 270
+           C598 226 558 196 512 184 Z"
+        fill="url(#hair_braid_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- Crown volume beneath the braid -->
+  <path d="M390 278 C394 202 444 166 512 166 C580 166 630 202 634 278 C616 232 568 202 512 202 C456 202 408 232 390 278 Z"
+        fill="var(--hair-base, #6b3e26)" stroke="var(--hair-shade, #482615)" stroke-width="3"/>
+
+  <!-- Romantic Woven Fairy-Tale Crown Braid arching cleanly across the head -->
+  <g id="hair_braid_f_crown_links" stroke="var(--hair-shade, #482615)" stroke-width="2.6" stroke-linejoin="round">
+    <!-- Left to right overlapping braided segments -->
+    <path d="M388 270 C384 244 396 220 418 214 C422 236 410 262 394 276 Z" fill="url(#hair_braid_f_link)"/>
+    <path d="M406 234 C412 206 434 188 458 188 C454 212 436 234 412 242 Z" fill="url(#hair_braid_f_link)"/>
+    <path d="M438 204 C452 180 480 170 506 174 C494 198 470 214 442 214 Z" fill="url(#hair_braid_f_link)"/>
+    <path d="M478 184 C500 168 528 168 552 180 C536 202 508 208 480 200 Z" fill="url(#hair_braid_f_link)"/>
+    <path d="M520 176 C546 170 574 180 590 202 C568 214 540 208 522 192 Z" fill="url(#hair_braid_f_link)"/>
+    <path d="M562 188 C588 188 612 204 620 232 C596 234 574 216 562 198 Z" fill="url(#hair_braid_f_link)"/>
+    <path d="M604 214 C626 220 638 244 636 270 C618 262 604 238 604 214 Z" fill="url(#hair_braid_f_link)"/>
+  </g>
+
+  <!-- Subtle sunlit sheen on each braid plait -->
+  <path d="M418 218 Q434 202 450 198 M460 192 Q480 182 500 182 M522 182 Q546 184 564 194 M576 202 Q594 210 606 224"
+        fill="none" stroke="#ffffff" stroke-opacity="0.34" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Delicate fairy-tale golden blossom accents tucked in the braid -->
+  <g id="hair_braid_f_blossoms">
+    <circle cx="436" cy="212" r="7" fill="#fff3c4" stroke="#d4a348" stroke-width="1.6"/>
+    <circle cx="436" cy="212" r="2.8" fill="#f7c948"/>
+    <circle cx="512" cy="189" r="7.5" fill="#ffd9e8" stroke="#d985a8" stroke-width="1.6"/>
+    <circle cx="512" cy="189" r="3" fill="#f7c948"/>
+    <circle cx="588" cy="212" r="7" fill="#fff3c4" stroke="#d4a348" stroke-width="1.6"/>
+    <circle cx="588" cy="212" r="2.8" fill="#f7c948"/>
+  </g>
+
+  <!-- Soft face-framing curl sheen -->
+  <path d="M406 364 C402 414 402 458 408 498" fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="5.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M618 364 C622 414 622 458 616 498" fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="5.5" stroke-linecap="round" opacity="0.55"/>
+</svg>

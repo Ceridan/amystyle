@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="acc_purse_body_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-secondary, #ffd6ea)"/>
+      <stop offset="45%" stop-color="var(--item-primary, #eb6ca8)"/>
+      <stop offset="100%" stop-color="var(--item-primary, #eb6ca8)"/>
+    </linearGradient>
+    <linearGradient id="acc_purse_gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0a6"/>
+      <stop offset="55%" stop-color="var(--item-accent, #f7c948)"/>
+      <stop offset="100%" stop-color="#bf841d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Crossbody Purse Strap slung gracefully from left shoulder (436, 498) to right hip (582, 796) -->
+  <g id="acc_cat_purse_strap">
+    <path d="M438 498 C474 584 534 696 584 794"
+          fill="none" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="11" stroke-linecap="round"/>
+    <path d="M438 498 C474 584 534 696 584 794"
+          fill="none" stroke="var(--item-primary, #eb6ca8)" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M438 498 C474 584 534 696 584 794"
+          fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="2.4" stroke-dasharray="6 7" stroke-linecap="round"/>
+    <!-- Golden clasp rings -->
+    <circle cx="582" cy="792" r="6.5" fill="none" stroke="url(#acc_purse_gold)" stroke-width="3.2"/>
+  </g>
+
+  <!-- Adorable Cat-Shaped Crossbody Purse resting at right hip (center 586, 832) -->
+  <g id="acc_cat_purse_bag" transform="rotate(-6 586 832)">
+    <!-- Soft drop shadow behind purse -->
+    <ellipse cx="586" cy="842" rx="50" ry="38" fill="#442538" opacity="0.16"/>
+
+    <!-- Kitty-head purse body with cute pointed ears -->
+    <path d="M538 824
+             L543 780
+             L568 798
+             Q586 792 604 798
+             L629 780
+             L634 824
+             C638 858 618 878 586 878
+             C554 878 534 858 538 824 Z"
+          fill="url(#acc_purse_body_g)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3.2" stroke-linejoin="round"/>
+
+    <!-- Glossy purse highlight -->
+    <ellipse cx="568" cy="816" rx="18" ry="10" transform="rotate(-14 568 816)" fill="#ffffff" opacity="0.24"/>
+
+    <!-- Inner satin cat ears -->
+    <path d="M547 790 L547 809 L562 802 Z" fill="#fff4f8"/>
+    <path d="M625 790 L625 809 L610 802 Z" fill="#fff4f8"/>
+
+    <!-- Cute stitched kitty face on purse flap -->
+    <path d="M560 832 Q567 823 574 832" fill="none" stroke="#4a2e3b" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M598 832 Q605 823 612 832" fill="none" stroke="#4a2e3b" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Rosy cheeks -->
+    <ellipse cx="556" cy="844" rx="7.5" ry="4.5" fill="#ffb8c8" opacity="0.72"/>
+    <ellipse cx="616" cy="844" rx="7.5" ry="4.5" fill="#ffb8c8" opacity="0.72"/>
+    <!-- Golden heart nose clasp -->
+    <path d="M586 838 C582 833 577 835 578 840 C579 844 584 847 586 850 C588 847 593 844 594 840 C595 835 590 833 586 838 Z"
+          fill="url(#acc_purse_gold)" stroke="#8c6218" stroke-width="1.4"/>
+    <!-- Whiskers -->
+    <path d="M542 834 L554 836 M541 843 L553 843 M630 834 L618 836 M631 843 L619 843"
+          fill="none" stroke="#4a2e3b" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Tiny bow & golden tassel charm on purse ear -->
+    <path d="M622 798 C614 788 606 792 610 800 C614 806 620 802 622 798 Z" fill="url(#acc_purse_gold)" stroke="#8c6218" stroke-width="1.4"/>
+    <path d="M622 798 C630 788 638 792 634 800 C630 806 624 802 622 798 Z" fill="url(#acc_purse_gold)" stroke="#8c6218" stroke-width="1.4"/>
+    <circle cx="622" cy="798" r="3.4" fill="#fffdf6" stroke="#8c6218" stroke-width="1.2"/>
+  </g>
+</svg>

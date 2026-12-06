@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="top_cat_tee_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #63b3ed)"/>
+      <stop offset="100%" stop-color="var(--item-primary, #63b3ed)"/>
+    </linearGradient>
+    <linearGradient id="top_cat_tee_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#36243d" stop-opacity="0.18"/>
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#36243d" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Casual Short-Sleeve Tee Silhouette -->
+  <path d="M472 494
+           L422 500
+           C396 506 376 534 362 586
+           C358 602 358 614 362 622
+           C378 634 404 636 422 624
+           L430 604
+           C434 648 436 692 434 734
+           C472 746 552 746 590 734
+           C588 692 590 648 594 604
+           L602 624
+           C620 636 646 634 662 622
+           C666 614 666 602 662 586
+           C648 534 628 506 602 500
+           L552 494
+           C534 522 490 522 472 494 Z"
+        fill="url(#top_cat_tee_g)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M472 494 L422 500 C396 506 376 534 362 586 L362 622 C378 634 404 636 422 624 L430 604 C434 648 436 692 434 734 C472 746 552 746 590 734 C588 692 590 648 594 604 L602 624 C620 636 646 634 662 622 L662 586 C648 534 628 506 602 500 L552 494 C534 522 490 522 472 494 Z"
+        fill="url(#top_cat_tee_sh)"/>
+
+  <!-- Contrast Ringer Neckband & Sleeve Cuffs -->
+  <path d="M468 494 C488 526 536 526 556 494" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M468 494 C488 526 536 526 556 494" fill="none" stroke="#5a3d4a" stroke-opacity="0.62" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M362 616 C378 628 404 630 422 618" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M662 616 C646 628 620 630 602 618" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M438 726 Q512 738 586 726" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2.2" stroke-dasharray="6 5"/>
+
+  <!-- Adorable Kitty & Paw Chest Emblem -->
+  <g id="top_cat_tee_emblem">
+    <!-- Little sparkling circle badge -->
+    <circle cx="512" cy="614" r="46" fill="var(--item-secondary, #ffd6ea)" opacity="0.88" stroke="#5a3d4a" stroke-opacity="0.45" stroke-width="2.2"/>
+    <!-- Cute white kitty face -->
+    <path d="M484 614
+             L487 586
+             L502 598
+             Q512 594 522 598
+             L537 586
+             L540 614
+             C542 634 529 646 512 646
+             C495 646 482 634 484 614 Z"
+          fill="#fffdf9" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M489 592 L489 605 L499 600 Z" fill="#f7a8be"/>
+    <path d="M535 592 L535 605 L525 600 Z" fill="#f7a8be"/>
+    <circle cx="501" cy="618" r="3.4" fill="#462f3b"/>
+    <circle cx="523" cy="618" r="3.4" fill="#462f3b"/>
+    <circle cx="500" cy="617" r="1.2" fill="#ffffff"/>
+    <circle cx="522" cy="617" r="1.2" fill="#ffffff"/>
+    <path d="M509 623 L515 623 L512 627 Z" fill="#f28ca0"/>
+    <path d="M506 630 Q509 634 512 629 Q515 634 518 630" fill="none" stroke="#462f3b" stroke-width="2" stroke-linecap="round"/>
+    <!-- Tiny golden bow on kitty ear -->
+    <path d="M532 595 C525 588 518 592 522 598 C526 602 531 598 532 595 Z" fill="var(--item-accent, #f7c948)" stroke="#9c6f19" stroke-width="1.4"/>
+    <path d="M532 595 C539 588 546 592 542 598 C538 602 533 598 532 595 Z" fill="var(--item-accent, #f7c948)" stroke="#9c6f19" stroke-width="1.4"/>
+    <!-- Cute tiny paw prints flanking emblem -->
+    <g fill="var(--item-accent, #f7c948)" opacity="0.88">
+      <circle cx="468" cy="648" r="4.5"/>
+      <circle cx="462" cy="641" r="2"/>
+      <circle cx="468" cy="639" r="2"/>
+      <circle cx="474" cy="641" r="2"/>
+      <circle cx="556" cy="586" r="4.5"/>
+      <circle cx="550" cy="579" r="2"/>
+      <circle cx="556" cy="577" r="2"/>
+      <circle cx="562" cy="579" r="2"/>
+    </g>
+  </g>
+</svg>

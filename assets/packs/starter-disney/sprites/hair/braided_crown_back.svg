@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="hair_braid_b_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="60%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Romantic soft long fairy-tale locks flowing behind shoulders -->
+  <path d="M512 168
+           C426 168 372 222 368 312
+           C364 384 356 446 348 524
+           C342 588 358 656 354 726
+           C352 770 368 808 394 826
+           C406 802 422 794 438 812
+           C458 832 486 836 512 820
+           C538 836 566 832 586 812
+           C602 794 618 802 630 826
+           C656 808 672 770 670 726
+           C666 656 682 588 676 524
+           C668 446 660 384 656 312
+           C652 222 598 168 512 168 Z"
+        fill="url(#hair_braid_b_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.6" stroke-linejoin="round"/>
+
+  <!-- Soft interior shadow -->
+  <path d="M408 380 C392 496 392 642 414 804 C462 820 562 820 610 804 C632 642 632 496 616 380 Z"
+        fill="var(--hair-shade, #482615)" opacity="0.32"/>
+
+  <!-- Soft silky vertical wave highlights -->
+  <path d="M382 370 C368 468 378 564 370 672 C368 718 376 758 394 786"
+        fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="10" stroke-linecap="round" opacity="0.46"/>
+  <path d="M642 370 C656 468 646 564 654 672 C656 718 648 758 630 786"
+        fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="10" stroke-linecap="round" opacity="0.46"/>
+  <path d="M424 520 C412 612 414 700 426 782" fill="none" stroke="var(--hair-shade, #482615)" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+  <path d="M600 520 C612 612 610 700 598 782" fill="none" stroke="var(--hair-shade, #482615)" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+</svg>

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="face_smile_iris_l" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221933" stop-opacity="0.48"/>
+      <stop offset="32%" stop-color="var(--eye-color, #4a88d8)"/>
+      <stop offset="80%" stop-color="var(--eye-color, #4a88d8)"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.58"/>
+    </linearGradient>
+    <linearGradient id="face_smile_iris_r" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221933" stop-opacity="0.48"/>
+      <stop offset="32%" stop-color="var(--eye-color, #4a88d8)"/>
+      <stop offset="80%" stop-color="var(--eye-color, #4a88d8)"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.58"/>
+    </linearGradient>
+    <linearGradient id="face_smile_lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f28c9c"/>
+      <stop offset="100%" stop-color="#d8687b"/>
+    </linearGradient>
+    <clipPath id="face_smile_eye_clip_l">
+      <path d="M437 322 C440 296 462 292 478 296 C490 299 495 312 494 326 C491 344 475 350 458 349 C443 348 436 336 437 322 Z"/>
+    </clipPath>
+    <clipPath id="face_smile_eye_clip_r">
+      <path d="M587 322 C584 296 562 292 546 296 C534 299 529 312 530 326 C533 344 549 350 566 349 C581 348 588 336 587 322 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Soft expressive Disney eyebrows -->
+  <path d="M434 282 C448 270 472 269 492 278" fill="none" stroke="#6c4534" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M590 282 C576 270 552 269 532 278" fill="none" stroke="#6c4534" stroke-width="5.2" stroke-linecap="round"/>
+
+  <!-- Subtle upper eyelid crease -->
+  <path d="M442 293 C456 284 478 285 491 294" fill="none" stroke="#9e6d58" stroke-opacity="0.52" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M582 293 C568 284 546 285 533 294" fill="none" stroke="#9e6d58" stroke-opacity="0.52" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- LEFT EYE (center 466, 320) -->
+  <g id="face_smile_left_eye">
+    <path d="M437 322 C440 296 462 292 478 296 C490 299 495 312 494 326 C491 344 475 350 458 349 C443 348 436 336 437 322 Z" fill="#fffdfe"/>
+    <g clip-path="url(#face_smile_eye_clip_l)">
+      <!-- Subtle top sclera shadow -->
+      <path d="M433 294 Q466 306 498 294 L498 312 Q466 318 433 312 Z" fill="#c7cce0" opacity="0.45"/>
+      <!-- Base iris color -->
+      <ellipse cx="468" cy="322" rx="20" ry="23" fill="var(--eye-color, #4a88d8)"/>
+      <!-- Depth gradient overlay -->
+      <ellipse cx="468" cy="322" rx="20" ry="23" fill="url(#face_smile_iris_l)"/>
+      <!-- Luminous lower iris crescent -->
+      <path d="M454 333 Q468 344 482 333 Q468 338 454 333 Z" fill="#ffffff" opacity="0.55"/>
+      <!-- Pupil -->
+      <ellipse cx="468" cy="322" rx="10" ry="11.5" fill="#231926"/>
+      <!-- Double Disney specular highlights -->
+      <ellipse cx="459" cy="311" rx="6.2" ry="7.4" transform="rotate(-14 459 311)" fill="#ffffff"/>
+      <circle cx="477" cy="330" r="3.2" fill="#ffffff" opacity="0.92"/>
+      <circle cx="454" cy="324" r="2" fill="#ffffff" opacity="0.65"/>
+    </g>
+    <!-- Lower soft lash line -->
+    <path d="M443 344 Q466 353 489 340" fill="none" stroke="#6c454a" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Plush upper lash & winged flick -->
+    <path d="M431 312
+             C439 294 462 288 483 295
+             C492 298 496 306 496 313
+             C492 306 485 302 476 300
+             C459 297 444 303 437 322
+             C433 320 430 317 431 312 Z"
+          fill="#3a2329"/>
+    <path d="M435 307 C427 302 423 296 420 290 C426 293 433 297 439 301 Z" fill="#3a2329"/>
+    <path d="M439 302 C433 296 430 291 428 286 C434 290 439 294 444 297 Z" fill="#3a2329"/>
+  </g>
+
+  <!-- RIGHT EYE (center 558, 320) -->
+  <g id="face_smile_right_eye">
+    <path d="M587 322 C584 296 562 292 546 296 C534 299 529 312 530 326 C533 344 549 350 566 349 C581 348 588 336 587 322 Z" fill="#fffdfe"/>
+    <g clip-path="url(#face_smile_eye_clip_r)">
+      <path d="M526 294 Q558 306 591 294 L591 312 Q558 318 526 312 Z" fill="#c7cce0" opacity="0.45"/>
+      <ellipse cx="556" cy="322" rx="20" ry="23" fill="var(--eye-color, #4a88d8)"/>
+      <ellipse cx="556" cy="322" rx="20" ry="23" fill="url(#face_smile_iris_r)"/>
+      <path d="M542 333 Q556 344 570 333 Q556 338 542 333 Z" fill="#ffffff" opacity="0.55"/>
+      <ellipse cx="556" cy="322" rx="10" ry="11.5" fill="#231926"/>
+      <ellipse cx="547" cy="311" rx="6.2" ry="7.4" transform="rotate(-14 547 311)" fill="#ffffff"/>
+      <circle cx="565" cy="330" r="3.2" fill="#ffffff" opacity="0.92"/>
+      <circle cx="542" cy="324" r="2" fill="#ffffff" opacity="0.65"/>
+    </g>
+    <path d="M581 344 Q558 353 535 340" fill="none" stroke="#6c454a" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M593 312
+             C585 294 562 288 541 295
+             C532 298 528 306 528 313
+             C532 306 539 302 548 300
+             C565 297 580 303 587 322
+             C591 320 594 317 593 312 Z"
+          fill="#3a2329"/>
+    <path d="M589 307 C597 302 601 296 604 290 C598 293 591 297 585 301 Z" fill="#3a2329"/>
+    <path d="M585 302 C591 296 594 291 596 286 C590 290 585 294 580 297 Z" fill="#3a2329"/>
+  </g>
+
+  <!-- Subtle animated cheek sparkles -->
+  <ellipse cx="440" cy="356" rx="7" ry="3.5" fill="#ffffff" opacity="0.42"/>
+  <ellipse cx="584" cy="356" rx="7" ry="3.5" fill="#ffffff" opacity="0.42"/>
+
+  <!-- Warm happy Disney smile (mouth line y=388) -->
+  <g id="face_smile_mouth">
+    <!-- Upper rosy lip curve -->
+    <path d="M479 382
+             C492 387 503 386 512 384
+             C521 386 532 387 545 382
+             C536 404 524 410 512 410
+             C500 410 488 404 479 382 Z"
+          fill="#c45669"/>
+    <!-- Bright pearly smile teeth -->
+    <path d="M484 385 C498 391 526 391 540 385 C536 393 526 396 512 396 C498 396 488 393 484 385 Z" fill="#fffdf9"/>
+    <!-- Cute warm tongue tint -->
+    <path d="M496 403 Q512 396 528 403 Q520 409 512 409 Q504 409 496 403 Z" fill="#f497a5"/>
+    <!-- Smile outline & sweet lip gloss -->
+    <path d="M477 381 C492 389 532 389 547 381" fill="none" stroke="#994352" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M481 384 C490 405 501 410 512 410 C523 410 534 405 543 384" fill="none" stroke="#b35364" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Soft lower lip highlight -->
+    <path d="M500 415 Q512 419 524 415" fill="none" stroke="url(#face_smile_lip)" stroke-width="3.4" stroke-linecap="round" opacity="0.62"/>
+  </g>
+</svg>

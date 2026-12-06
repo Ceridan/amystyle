@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="hair_bob_b_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="68%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Parisian chin-to-shoulder wavy bob back silhouette -->
+  <path d="M512 164
+           C426 164 368 220 364 316
+           C360 384 344 434 362 478
+           C378 516 420 526 462 512
+           C492 504 532 504 562 512
+           C604 526 646 516 662 478
+           C680 434 664 384 660 316
+           C656 220 598 164 512 164 Z"
+        fill="url(#hair_bob_b_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.4" stroke-linejoin="round"/>
+
+  <!-- Soft shadow beneath chin / neck area -->
+  <path d="M396 408 C422 478 468 498 512 496 C556 498 602 478 628 408 C624 468 592 508 552 506 C524 502 500 502 472 506 C432 508 400 468 396 408 Z"
+        fill="var(--hair-shade, #482615)" opacity="0.46"/>
+
+  <!-- Subtle bouncy bob highlight arcs -->
+  <path d="M378 360 C370 408 370 452 396 486" fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="9" stroke-linecap="round" opacity="0.48"/>
+  <path d="M646 360 C654 408 654 452 628 486" fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="9" stroke-linecap="round" opacity="0.48"/>
+</svg>

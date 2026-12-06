@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="dress_sweater_main" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #eb6ca8)"/>
+      <stop offset="80%" stop-color="var(--item-primary, #eb6ca8)"/>
+      <stop offset="100%" stop-color="var(--item-secondary, #ffd6ea)"/>
+    </linearGradient>
+    <linearGradient id="dress_sweater_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#442436" stop-opacity="0.2"/>
+      <stop offset="25%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="75%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#442436" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cozy Oversized Knit Long Sleeves reaching wrists (y=832) -->
+  <g id="dress_sweater_sleeves">
+    <!-- Left sleeve -->
+    <path d="M432 496
+             C396 498 370 524 352 588
+             C338 640 322 696 310 756
+             L298 818
+             C312 832 334 834 348 824
+             C358 776 372 726 386 686
+             C402 642 418 612 432 588 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <!-- Left ribbed knit cuff -->
+    <path d="M298 802 C314 814 334 816 348 806 L346 832 C332 842 312 840 296 828 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.8" stroke-linejoin="round"/>
+
+    <!-- Right sleeve -->
+    <path d="M592 496
+             C628 498 654 524 672 588
+             C686 640 702 696 714 756
+             L726 818
+             C712 832 690 834 676 824
+             C666 776 652 726 638 686
+             C622 642 606 612 592 588 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <!-- Right ribbed knit cuff -->
+    <path d="M726 802 C710 814 690 816 676 806 L678 832 C692 842 712 840 728 828 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.8" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Cozy Oversized Knitted Sweater-Dress Body (y=496..1026) -->
+  <g id="dress_sweater_body">
+    <path d="M472 494
+             L428 502
+             C422 544 424 612 422 688
+             C418 764 402 886 394 996
+             C446 1016 578 1016 630 996
+             C622 886 606 764 602 688
+             C600 612 602 544 596 502
+             L552 494 Z"
+          fill="url(#dress_sweater_main)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M472 494 L428 502 C422 544 424 612 422 688 C418 764 402 886 394 996 C446 1016 578 1016 630 996 C622 886 606 764 602 688 C600 612 602 544 596 502 L552 494 Z"
+          fill="url(#dress_sweater_sh)"/>
+
+    <!-- Subtle cable-knit vertical texture lines -->
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.26" stroke-width="3.2" stroke-dasharray="10 8" stroke-linecap="round">
+      <path d="M454 544 C448 696 440 842 432 982"/>
+      <path d="M570 544 C576 696 584 842 592 982"/>
+      <path d="M512 552 L512 764"/>
+    </g>
+
+    <!-- Soft Ribbed Knit Bottom Hem (y=986..1024) -->
+    <path d="M394 986 C446 1006 578 1006 630 986 L632 1020 C578 1038 446 1038 392 1020 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3" stroke-linejoin="round"/>
+    <g stroke="#5a3d4a" stroke-opacity="0.24" stroke-width="2.2">
+      <line x1="418" y1="996" x2="416" y2="1026"/>
+      <line x1="448" y1="1002" x2="447" y2="1032"/>
+      <line x1="480" y1="1005" x2="480" y2="1035"/>
+      <line x1="512" y1="1006" x2="512" y2="1036"/>
+      <line x1="544" y1="1005" x2="544" y2="1035"/>
+      <line x1="576" y1="1002" x2="577" y2="1032"/>
+      <line x1="606" y1="996" x2="608" y2="1026"/>
+    </g>
+
+    <!-- Cozy Ribbed Collar -->
+    <path d="M474 476 C498 486 526 486 550 476 L556 516 C532 532 492 532 468 516 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M490 484 L488 522 M512 486 L512 526 M534 484 L536 522"
+          fill="none" stroke="#5a3d4a" stroke-opacity="0.24" stroke-width="2.2"/>
+  </g>
+
+  <!-- Adorable Cat-Face Front Pocket Motif! -->
+  <g id="dress_sweater_kitty_pocket">
+    <!-- Kitty pocket shape with cute pointed ears -->
+    <path d="M454 812
+             L460 770
+             L488 792
+             Q512 786 536 792
+             L564 770
+             L570 812
+             C574 848 552 878 512 878
+             C472 878 450 848 454 812 Z"
+          fill="#fffdf9" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Inner pink cat ears -->
+    <path d="M463 781 L462 802 L480 794 Z" fill="var(--item-secondary, #ffd6ea)"/>
+    <path d="M561 781 L562 802 L544 794 Z" fill="var(--item-secondary, #ffd6ea)"/>
+    <!-- Cute happy embroidered kitty face -->
+    <path d="M482 828 Q490 818 498 828" fill="none" stroke="#5a3d4a" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M526 828 Q534 818 542 828" fill="none" stroke="#5a3d4a" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M507 835 L517 835 L512 841 Z" fill="#f28ca0"/>
+    <path d="M502 845 Q507 851 512 844 Q517 851 522 845" fill="none" stroke="#5a3d4a" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Rosy kitty cheeks & whiskers -->
+    <ellipse cx="480" cy="842" rx="8" ry="5" fill="#f7a8b8" opacity="0.65"/>
+    <ellipse cx="544" cy="842" rx="8" ry="5" fill="#f7a8b8" opacity="0.65"/>
+    <path d="M462 830 L474 832 M460 840 L473 840 M562 830 L550 832 M564 840 L551 840"
+          fill="none" stroke="#5a3d4a" stroke-opacity="0.65" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Tiny golden bell accent under kitty chin -->
+    <circle cx="512" cy="878" r="7" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="2"/>
+  </g>
+</svg>

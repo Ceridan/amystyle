@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="shoes_boots_g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--item-primary, #eb6ca8)"/>
+      <stop offset="100%" stop-color="var(--item-primary, #eb6ca8)"/>
+    </linearGradient>
+    <linearGradient id="shoes_boots_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2b1724" stop-opacity="0.32"/>
+      <stop offset="32%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="56%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#2b1724" stop-opacity="0.28"/>
+    </linearGradient>
+  </defs>
+
+  <!-- LEFT CALF-HIGH COZY BUCKLE BOOT (y=1202..1429) -->
+  <g id="shoes_boots_left">
+    <!-- Main boot shaft & foot -->
+    <path d="M420 1212
+             Q456 1222 492 1212
+             C492 1262 484 1310 480 1352
+             C484 1376 490 1400 488 1418
+             C486 1426 474 1429 456 1429
+             C436 1429 424 1425 424 1414
+             C424 1396 432 1376 437 1352
+             C434 1310 422 1262 420 1212 Z"
+          fill="url(#shoes_boots_g)" stroke="#5a3d4a" stroke-opacity="0.76" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M420 1212 Q456 1222 492 1212 C492 1262 484 1310 480 1352 C484 1376 490 1400 488 1418 C486 1426 474 1429 456 1429 C436 1429 424 1425 424 1414 C424 1396 432 1376 437 1352 C434 1310 422 1262 420 1212 Z"
+          fill="url(#shoes_boots_sh)"/>
+    <!-- Cozy cuffed boot top -->
+    <path d="M416 1198 Q456 1212 496 1198 L494 1226 Q456 1238 418 1226 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Ankle strap & golden buckle -->
+    <path d="M435 1344 Q458 1354 482 1344 L483 1360 Q458 1370 434 1360 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.4"/>
+    <rect x="427" y="1342" width="18" height="20" rx="4" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="2.2"/>
+    <rect x="432" y="1347" width="8" height="10" rx="2" fill="var(--item-secondary, #ffd6ea)"/>
+    <!-- Sturdy sculpted boot sole -->
+    <path d="M424 1416 C434 1426 478 1426 488 1416 L488 1424 C478 1431 434 1431 424 1424 Z"
+          fill="#4a313c" stroke="#36222c" stroke-width="2"/>
+    <!-- Glossy front boot shine -->
+    <path d="M448 1244 Q446 1292 452 1336" fill="none" stroke="#ffffff" stroke-opacity="0.34" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- RIGHT CALF-HIGH COZY BUCKLE BOOT (y=1202..1429) -->
+  <g id="shoes_boots_right">
+    <path d="M532 1212
+             Q568 1222 604 1212
+             C602 1262 590 1310 587 1352
+             C592 1376 600 1396 600 1414
+             C600 1425 588 1429 568 1429
+             C550 1429 538 1426 536 1418
+             C534 1400 540 1376 544 1352
+             C540 1310 532 1262 532 1212 Z"
+          fill="url(#shoes_boots_g)" stroke="#5a3d4a" stroke-opacity="0.76" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M532 1212 Q568 1222 604 1212 C602 1262 590 1310 587 1352 C592 1376 600 1396 600 1414 C600 1425 588 1429 568 1429 C550 1429 538 1426 536 1418 C534 1400 540 1376 544 1352 C540 1310 532 1262 532 1212 Z"
+          fill="url(#shoes_boots_sh)"/>
+    <path d="M528 1198 Q568 1212 608 1198 L606 1226 Q568 1238 530 1226 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M542 1344 Q566 1354 589 1344 L590 1360 Q566 1370 541 1360 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.4"/>
+    <rect x="579" y="1342" width="18" height="20" rx="4" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="2.2"/>
+    <rect x="584" y="1347" width="8" height="10" rx="2" fill="var(--item-secondary, #ffd6ea)"/>
+    <path d="M536 1416 C546 1426 590 1426 600 1416 L600 1424 C590 1431 546 1431 536 1424 Z"
+          fill="#4a313c" stroke="#36222c" stroke-width="2"/>
+    <path d="M576 1244 Q578 1292 572 1336" fill="none" stroke="#ffffff" stroke-opacity="0.34" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="hair_pony_b_g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="var(--hair-highlight, #9e6440)"/>
+      <stop offset="28%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="85%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </linearGradient>
+    <linearGradient id="hair_pony_b_band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f9d876"/>
+      <stop offset="100%" stop-color="#d49b2a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- High bouncy royal ponytail sweeping dynamically to the right & flowing behind shoulders -->
+  <path d="M512 162
+           C564 114 646 122 690 186
+           C734 250 724 344 744 434
+           C760 508 756 594 720 666
+           C696 714 654 748 614 760
+           C634 726 638 692 622 666
+           C602 700 572 722 536 728
+           C568 682 574 618 576 544
+           C578 462 598 378 594 294
+           C590 232 558 190 512 162 Z"
+        fill="url(#hair_pony_b_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.6" stroke-linejoin="round"/>
+
+  <!-- Left counterbalance bouncy tail peek for full royal volume -->
+  <path d="M512 162
+           C466 122 396 138 362 204
+           C330 266 340 342 328 416
+           C320 468 332 528 360 568
+           C366 530 382 504 402 496
+           C384 440 398 368 418 302
+           C436 244 468 196 512 162 Z"
+        fill="url(#hair_pony_b_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.4" stroke-linejoin="round"/>
+
+  <!-- Sculpted sweeping hair ribbon highlights -->
+  <path d="M562 158 C628 152 678 206 694 290 C710 374 726 474 704 584 C692 642 664 686 632 712"
+        fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="12" stroke-linecap="round" opacity="0.56"/>
+  <path d="M622 252 C664 330 664 438 648 548 C638 612 612 662 582 694"
+        fill="none" stroke="var(--hair-shade, #482615)" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+  <path d="M442 168 C394 184 366 238 360 318 C354 390 348 450 364 504"
+        fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="9" stroke-linecap="round" opacity="0.44"/>
+
+  <!-- Golden satin ponytail ribbon tie peeking neatly behind top crown -->
+  <path d="M472 174 C492 152 532 152 552 174 C538 186 486 186 472 174 Z"
+        fill="url(#hair_pony_b_band)" stroke="#a37218" stroke-width="2.4"/>
+</svg>

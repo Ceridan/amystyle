@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="acc_cat_ears_band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #f5c443)"/>
+      <stop offset="100%" stop-color="var(--item-primary, #f5c443)"/>
+    </linearGradient>
+    <linearGradient id="acc_cat_ears_inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffdce8"/>
+      <stop offset="100%" stop-color="var(--item-secondary, #ffd6ea)"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Curved Satin Headband hugging the crown -->
+  <path d="M396 270
+           C398 200 448 172 512 172
+           C576 172 626 200 628 270
+           C618 242 604 220 584 206
+           C564 192 540 186 512 186
+           C484 186 460 192 440 206
+           C420 220 406 242 396 270 Z"
+        fill="url(#acc_cat_ears_band)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Satin sheen along headband -->
+  <path d="M432 198 C464 180 560 180 592 198" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- LEFT FLUFFY CAT EAR -->
+  <g id="acc_cat_ears_left">
+    <path d="M416 218
+             C402 184 396 142 408 118
+             C414 108 424 110 434 118
+             C454 134 474 158 482 184
+             C460 190 436 202 416 218 Z"
+          fill="var(--item-primary, #f5c443)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3.2" stroke-linejoin="round"/>
+    <!-- Plush Inner Cat Ear -->
+    <path d="M424 200
+             C416 176 412 148 418 132
+             C434 142 454 162 466 184
+             C450 188 436 194 424 200 Z"
+          fill="url(#acc_cat_ears_inner)"/>
+    <!-- Cute fluffy ear fur tufts -->
+    <path d="M430 188 C436 178 444 178 446 186 M442 184 C448 174 456 176 458 184"
+          fill="none" stroke="#fffdf9" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- RIGHT FLUFFY CAT EAR -->
+  <g id="acc_cat_ears_right">
+    <path d="M608 218
+             C622 184 628 142 616 118
+             C610 108 600 110 590 118
+             C570 134 550 158 542 184
+             C564 190 588 202 608 218 Z"
+          fill="var(--item-primary, #f5c443)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M600 200
+             C608 176 612 148 606 132
+             C590 142 570 162 558 184
+             C574 188 588 194 600 200 Z"
+          fill="url(#acc_cat_ears_inner)"/>
+    <path d="M594 188 C588 178 580 178 578 186 M582 184 C576 174 568 176 566 184"
+          fill="none" stroke="#fffdf9" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Adorable Tiny Satin Bow & Bell tucked beside the right ear -->
+  <g id="acc_cat_ears_bow" transform="rotate(14 584 202)">
+    <path d="M584 202 C568 186 552 192 556 206 C560 218 574 214 584 206 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.2"/>
+    <path d="M584 202 C600 186 616 192 612 206 C608 218 594 214 584 206 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.2"/>
+    <circle cx="584" cy="204" r="6" fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="bottom_shorts_main" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #a78bfa)"/>
+      <stop offset="100%" stop-color="var(--item-primary, #a78bfa)"/>
+    </linearGradient>
+    <linearGradient id="bottom_shorts_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#362146" stop-opacity="0.22"/>
+      <stop offset="28%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.1"/>
+      <stop offset="72%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#362146" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cute Ruffled-Hem Summer Shorts with Belt (y=702..944) -->
+  <g id="bottom_shorts_body">
+    <!-- Main shorts body -->
+    <path d="M440 704
+             Q512 716 584 704
+             C596 748 616 786 618 828
+             C622 868 622 896 620 924
+             C596 938 552 938 520 922
+             L512 878
+             L504 922
+             C472 938 428 938 404 924
+             C402 896 402 868 406 828
+             C408 786 428 748 440 704 Z"
+          fill="url(#bottom_shorts_main)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M440 704 Q512 716 584 704 C596 748 616 786 618 828 C622 868 622 896 620 924 C596 938 552 938 520 922 L512 878 L504 922 C472 938 428 938 404 924 C402 896 402 868 406 828 C408 786 428 748 440 704 Z"
+          fill="url(#bottom_shorts_sh)"/>
+
+    <!-- Bouncy Scalloped Ruffle Leg Hems -->
+    <path d="M402 918 Q420 946 438 930 Q456 950 474 932 Q492 946 506 922 L506 912 Q454 924 402 912 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M622 918 Q604 946 586 930 Q568 950 550 932 Q532 946 518 922 L518 912 Q570 924 622 912 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- Soft front pleats & side pockets -->
+    <path d="M474 736 C468 784 466 832 468 880" fill="none" stroke="#5a3d4a" stroke-opacity="0.28" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M550 736 C556 784 558 832 556 880" fill="none" stroke="#5a3d4a" stroke-opacity="0.28" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M432 752 C440 784 452 806 468 814" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M592 752 C584 784 572 806 556 814" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="512" y1="734" x2="512" y2="876" stroke="#5a3d4a" stroke-opacity="0.32" stroke-width="2.4"/>
+
+    <!-- Chic Belt with Golden Buckle -->
+    <path d="M438 704 Q512 716 586 704 L588 730 Q512 742 436 730 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2.8"/>
+    <rect x="498" y="707" width="28" height="26" rx="6" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="2.6"/>
+    <rect x="505" y="713" width="14" height="14" rx="3" fill="var(--item-secondary, #ffd6ea)" stroke="#8c6218" stroke-width="1.8"/>
+  </g>
+</svg>
