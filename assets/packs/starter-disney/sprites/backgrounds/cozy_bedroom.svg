@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <!-- Cozy Bedroom (bg_cozy_bedroom) unique gradients -->
+    <linearGradient id="bg_bedroom_wall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff4f9"/>
+      <stop offset="55%" stop-color="#fdebf3"/>
+      <stop offset="100%" stop-color="#f7dce9"/>
+    </linearGradient>
+    <linearGradient id="bg_bedroom_window_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bfe2ff"/>
+      <stop offset="55%" stop-color="#e3f3ff"/>
+      <stop offset="100%" stop-color="#fff6e0"/>
+    </linearGradient>
+    <linearGradient id="bg_bedroom_sunbeam" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#fffbe6" stop-opacity="0.52"/>
+      <stop offset="60%" stop-color="#fff5d4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#fff5d4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bg_bedroom_curtain_l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f2b8d8" stop-opacity="0.92"/>
+      <stop offset="52%" stop-color="#ffd9ed" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#e59ec9" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="bg_bedroom_curtain_r" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e59ec9" stop-opacity="0.88"/>
+      <stop offset="48%" stop-color="#ffd9ed" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#f2b8d8" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="bg_bedroom_wainscot" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffafc"/>
+      <stop offset="100%" stop-color="#f2e4ec"/>
+    </linearGradient>
+    <linearGradient id="bg_bedroom_floor" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f2d3b1"/>
+      <stop offset="55%" stop-color="#e8c199"/>
+      <stop offset="100%" stop-color="#d8ab7e"/>
+    </linearGradient>
+    <radialGradient id="bg_bedroom_rug" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#fffbf7"/>
+      <stop offset="72%" stop-color="#fff0f6"/>
+      <stop offset="100%" stop-color="#f5cee0"/>
+    </radialGradient>
+    <radialGradient id="bg_bedroom_cushion" cx="44%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#ffcce2"/>
+      <stop offset="65%" stop-color="#f294be"/>
+      <stop offset="100%" stop-color="#d66d9d"/>
+    </radialGradient>
+    <radialGradient id="bg_bedroom_bulb_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffbe0" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#ffe082" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#ffe082" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Pastel Princess Bedroom Wallpaper -->
+  <rect x="0" y="0" width="1024" height="1264" fill="url(#bg_bedroom_wall)"/>
+  <!-- Subtle vertical satin wallpaper stripes -->
+  <g fill="#ffffff" opacity="0.34">
+    <rect x="32" y="0" width="32" height="940"/>
+    <rect x="96" y="0" width="32" height="940"/>
+    <rect x="160" y="0" width="32" height="940"/>
+    <rect x="224" y="0" width="32" height="940"/>
+    <rect x="768" y="0" width="32" height="940"/>
+    <rect x="832" y="0" width="32" height="940"/>
+    <rect x="896" y="0" width="32" height="940"/>
+    <rect x="960" y="0" width="32" height="940"/>
+  </g>
+
+  <!-- Wainscoting Lower Wall Panels (y=935..1262) -->
+  <g>
+    <rect x="0" y="936" width="1024" height="328" fill="url(#bg_bedroom_wainscot)"/>
+    <rect x="0" y="924" width="1024" height="20" fill="#ffffff" stroke="#e0c8d6" stroke-width="2"/>
+    <g fill="#fff8fb" stroke="#e3cddb" stroke-width="2.5">
+      <rect x="32" y="972" width="176" height="224" rx="8"/>
+      <rect x="242" y="972" width="176" height="224" rx="8"/>
+      <rect x="452" y="972" width="120" height="224" rx="8"/>
+      <rect x="606" y="972" width="176" height="224" rx="8"/>
+      <rect x="816" y="972" width="176" height="224" rx="8"/>
+    </g>
+    <!-- Baseboard trim -->
+    <rect x="0" y="1228" width="1024" height="36" fill="#ffffff" stroke="#dec4d4" stroke-width="2"/>
+  </g>
+
+  <!-- Large Sunlit Arched Window behind center (x=276..748, y=184..916) -->
+  <g>
+    <!-- Window outer arch molding -->
+    <path d="M262 924 L262 414 C262 254, 372 168, 512 168 C652 168, 762 254, 762 414 L762 924 Z"
+          fill="#ffffff" stroke="#dec2d4" stroke-width="4"/>
+    <!-- Sky vista inside window -->
+    <path d="M282 904 L282 418 C282 272, 384 190, 512 190 C640 190, 742 272, 742 418 L742 904 Z"
+          fill="url(#bg_bedroom_window_sky)"/>
+    <!-- Soft fluffy daytime clouds visible through window -->
+    <g fill="#ffffff" opacity="0.88">
+      <path d="M312 456 C318 430, 350 420, 376 432 C394 406, 434 406, 452 430 C474 426, 496 442, 492 464 C442 470, 352 470, 312 456 Z"/>
+      <path d="M532 544 C540 520, 570 512, 594 522 C614 498, 654 500, 670 524 C692 522, 712 536, 708 556 C658 562, 572 562, 532 544 Z"/>
+    </g>
+    <!-- Distant pastel garden treetops along window bottom -->
+    <path d="M282 862 Q350 818 424 852 Q512 810 604 854 Q678 820 742 860 L742 904 L282 904 Z" fill="#c7e8c9" opacity="0.85"/>
+    <!-- Window muntin mullions -->
+    <g stroke="#ffffff" stroke-width="10" fill="none">
+      <line x1="512" y1="190" x2="512" y2="904"/>
+      <line x1="282" y1="434" x2="742" y2="434"/>
+      <line x1="282" y1="670" x2="742" y2="670"/>
+      <path d="M364 252 Q512 316 660 252" stroke-width="7"/>
+    </g>
+    <!-- Window sill -->
+    <rect x="242" y="902" width="540" height="28" rx="8" fill="#ffffff" stroke="#dbc0d2" stroke-width="2.5"/>
+  </g>
+
+  <!-- Soft Diagonal Golden Morning Sunbeams -->
+  <polygon points="310,270 690,270 920,1440 240,1440" fill="url(#bg_bedroom_sunbeam)"/>
+
+  <!-- Sheer Pastel Princess Drapes Framing the Window -->
+  <g>
+    <!-- Golden curtain rod -->
+    <rect x="176" y="156" width="672" height="14" rx="7" fill="#f2c86b" stroke="#c29034" stroke-width="2"/>
+    <circle cx="172" cy="163" r="14" fill="#f7d683" stroke="#c29034" stroke-width="2"/>
+    <circle cx="852" cy="163" r="14" fill="#f7d683" stroke="#c29034" stroke-width="2"/>
+
+    <!-- Left sheer curtain -->
+    <path d="M192 170 C186 380, 198 560, 232 694 C194 846, 178 1060, 186 1236 L320 1236 C308 1054, 286 842, 266 694 C312 536, 336 346, 356 170 Z"
+          fill="url(#bg_bedroom_curtain_l)" stroke="#d994bc" stroke-width="2.2"/>
+    <path d="M238 170 C236 364, 240 532, 248 694 C236 870, 234 1060, 242 1236"
+          fill="none" stroke="#ffffff" stroke-width="3" opacity="0.55"/>
+    <!-- Left golden tieback ribbon -->
+    <path d="M222 686 Q252 706 276 688" fill="none" stroke="#f0be59" stroke-width="11" stroke-linecap="round"/>
+
+    <!-- Right sheer curtain -->
+    <path d="M832 170 C838 380, 826 560, 792 694 C830 846, 846 1060, 838 1236 L704 1236 C716 1054, 738 842, 758 694 C712 536, 688 346, 668 170 Z"
+          fill="url(#bg_bedroom_curtain_r)" stroke="#d994bc" stroke-width="2.2"/>
+    <path d="M786 170 C788 364, 784 532, 776 694 C788 870, 790 1060, 782 1236"
+          fill="none" stroke="#ffffff" stroke-width="3" opacity="0.55"/>
+    <!-- Right golden tieback ribbon -->
+    <path d="M802 686 Q772 706 748 688" fill="none" stroke="#f0be59" stroke-width="11" stroke-linecap="round"/>
+  </g>
+
+  <!-- Charming Side Wall Decor (outer left & right edges only) -->
+  <g>
+    <!-- Left framed storybook crown picture -->
+    <rect x="40" y="344" width="124" height="154" rx="12" fill="#f7d683" stroke="#c99a3e" stroke-width="3"/>
+    <rect x="52" y="356" width="100" height="130" rx="8" fill="#fff7fb"/>
+    <path d="M74 434 L70 404 L88 416 L102 396 L116 416 L134 404 L130 434 Z" fill="#f5b8d5" stroke="#d17ba6" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="102" cy="390" r="5" fill="#f7c948"/>
+
+    <!-- Left floating wooden shelf with books & blossom vase -->
+    <rect x="30" y="694" width="144" height="18" rx="6" fill="#f2d1b3" stroke="#cfa27a" stroke-width="2.2"/>
+    <rect x="44" y="632" width="22" height="62" rx="4" fill="#f59fc6" stroke="#c76d96" stroke-width="2"/>
+    <rect x="68" y="642" width="20" height="52" rx="4" fill="#a8d8ff" stroke="#6aa6d9" stroke-width="2"/>
+    <rect x="90" y="636" width="22" height="58" rx="4" fill="#d4b8ff" stroke="#9978cc" stroke-width="2"/>
+    <!-- Cute pink bud vase -->
+    <path d="M132 694 C124 684, 126 666, 134 656 L146 656 C154 666, 156 684, 148 694 Z" fill="#ffd9eb" stroke="#d489ad" stroke-width="2"/>
+    <circle cx="140" cy="642" r="10" fill="#ff9cc2"/>
+    <circle cx="140" cy="642" r="4" fill="#ffe17d"/>
+
+    <!-- Right framed heart picture -->
+    <rect x="860" y="344" width="124" height="154" rx="12" fill="#f7d683" stroke="#c99a3e" stroke-width="3"/>
+    <rect x="872" y="356" width="100" height="130" rx="8" fill="#f3f9ff"/>
+    <path d="M922 444 C896 424, 892 400, 908 394 C918 390, 922 402, 922 402 C922 402, 926 390, 936 394 C952 400, 948 424, 922 444 Z"
+          fill="#ff9cc2" stroke="#d66d98" stroke-width="2.5"/>
+
+    <!-- Right floating shelf with glowing star jar -->
+    <rect x="850" y="694" width="144" height="18" rx="6" fill="#f2d1b3" stroke="#cfa27a" stroke-width="2.2"/>
+    <rect x="886" y="634" width="46" height="60" rx="12" fill="#fffdf2" fill-opacity="0.88" stroke="#c9b5d9" stroke-width="2.5"/>
+    <rect x="892" y="624" width="34" height="12" rx="4" fill="#f2c86b" stroke="#c29034" stroke-width="2"/>
+    <path d="M909 652 L912 661 L921 664 L912 667 L909 676 L906 667 L897 664 L906 661 Z" fill="#ffd452"/>
+  </g>
+
+  <!-- Glowing String Fairy Lights Draped Across Top Ceiling/Wall (y=40..176) -->
+  <g>
+    <path d="M0 58 Q256 176 512 96 Q768 176 1024 58" fill="none" stroke="#d4b290" stroke-width="3"/>
+    <!-- Glowing warm fairy bulbs -->
+    <g>
+      <circle cx="96" cy="96" r="24" fill="url(#bg_bedroom_bulb_glow)"/>
+      <circle cx="96" cy="96" r="6" fill="#fffbe6"/>
+
+      <circle cx="206" cy="126" r="26" fill="url(#bg_bedroom_bulb_glow)"/>
+      <circle cx="206" cy="126" r="6.5" fill="#fffbe6"/>
+
+      <circle cx="322" cy="128" r="24" fill="url(#bg_bedroom_bulb_glow)"/>
+      <circle cx="322" cy="128" r="6" fill="#fffbe6"/>
+
+      <circle cx="430" cy="112" r="24" fill="url(#bg_bedroom_bulb_glow)"/>
+      <circle cx="430" cy="112" r="6" fill="#fffbe6"/>
+
+      <circle cx="512" cy="98" r="28" fill="url(#bg_bedroom_bulb_glow)"/>
+      <circle cx="512" cy="98" r="7" fill="#fffbe6"/>
+
+      <circle cx="594" cy="112" r="24" fill="url(#bg_bedroom_bulb_glow)"/>
+      <circle cx="594" cy="112" r="6" fill="#fffbe6"/>
+
+      <circle cx="702" cy="128" r="24" fill="url(#bg_bedroom_bulb_glow)"/>
+      <circle cx="702" cy="128" r="6" fill="#fffbe6"/>
+
+      <circle cx="818" cy="126" r="26" fill="url(#bg_bedroom_bulb_glow)"/>
+      <circle cx="818" cy="126" r="6.5" fill="#fffbe6"/>
+
+      <circle cx="928" cy="96" r="24" fill="url(#bg_bedroom_bulb_glow)"/>
+      <circle cx="928" cy="96" r="6" fill="#fffbe6"/>
+    </g>
+  </g>
+
+  <!-- Warm Honey-Oak Wood Bedroom Floor (y=1262..1536) -->
+  <g>
+    <rect x="0" y="1262" width="1024" height="274" fill="url(#bg_bedroom_floor)"/>
+    <!-- Perspective wooden floorboards -->
+    <g stroke="#cc9c6e" stroke-width="2" opacity="0.52">
+      <line x1="0" y1="1312" x2="1024" y2="1312"/>
+      <line x1="0" y1="1376" x2="1024" y2="1376"/>
+      <line x1="0" y1="1454" x2="1024" y2="1454"/>
+      <line x1="160" y1="1262" x2="40" y2="1536"/>
+      <line x1="336" y1="1262" x2="268" y2="1536"/>
+      <line x1="512" y1="1262" x2="512" y2="1536"/>
+      <line x1="688" y1="1262" x2="756" y2="1536"/>
+      <line x1="864" y1="1262" x2="984" y2="1536"/>
+    </g>
+    <!-- Soft baseboard floor shadow -->
+    <rect x="0" y="1262" width="1024" height="16" fill="#b8865c" opacity="0.22"/>
+  </g>
+
+  <!-- Plush Round Scalloped Princess Rug Centered Under Girl's Feet (y=1326..1494) -->
+  <g>
+    <ellipse cx="512" cy="1418" rx="334" ry="90" fill="#c7956c" opacity="0.24"/>
+    <ellipse cx="512" cy="1410" rx="328" ry="86" fill="#f7bdd8" stroke="#de8eb5" stroke-width="3"/>
+    <ellipse cx="512" cy="1410" rx="304" ry="76" fill="url(#bg_bedroom_rug)" stroke="#f0a8ca" stroke-width="2.5" stroke-dasharray="16 10"/>
+    <ellipse cx="512" cy="1410" rx="224" ry="52" fill="none" stroke="#f7d58b" stroke-width="2.5" opacity="0.68"/>
+  </g>
+
+  <!-- Cozy Velvet Cat Cushion & Yarn Ball in the Right Corner (for Snowbell!) -->
+  <g>
+    <!-- Cushion floor shadow -->
+    <ellipse cx="868" cy="1416" rx="116" ry="38" fill="#b8845a" opacity="0.28"/>
+    <!-- Scalloped pastel ruffle rim -->
+    <ellipse cx="866" cy="1398" rx="114" ry="44" fill="#ffe6f2" stroke="#d98db0" stroke-width="2.6"/>
+    <!-- Plush tufted velvet cushion center -->
+    <ellipse cx="866" cy="1392" rx="94" ry="34" fill="url(#bg_bedroom_cushion)" stroke="#c76b96" stroke-width="2.2"/>
+    <path d="M812 1384 Q866 1404 920 1384" fill="none" stroke="#ffd9eb" stroke-width="2.6" stroke-linecap="round" opacity="0.65"/>
+    <!-- Center velvet button tuft -->
+    <ellipse cx="866" cy="1392" rx="10" ry="5" fill="#fff0f6" stroke="#c76b96" stroke-width="1.8"/>
+    <!-- Cute mint-teal yarn ball beside the cushion -->
+    <circle cx="742" cy="1434" r="24" fill="#8ce0c4" stroke="#4da386" stroke-width="2.4"/>
+    <path d="M724 1424 Q744 1418 762 1432 M722 1438 Q744 1430 760 1446 M732 1414 Q748 1436 736 1456"
+          fill="none" stroke="#c7fff0" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M718 1446 C702 1454, 686 1446, 672 1456" fill="none" stroke="#6cc7a8" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+</svg>

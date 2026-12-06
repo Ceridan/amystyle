@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420">
+  <defs>
+    <!-- Satin Ear Bow (pet_acc_bow) unique translucent shading gradients -->
+    <linearGradient id="pet_acc_bow_sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#4a1d3a" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="pet_acc_bow_shadow" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#4a1d3a" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#4a1d3a" stop-opacity="0.28"/>
+    </linearGradient>
+    <radialGradient id="pet_acc_bow_gem_shine" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#5c3608" stop-opacity="0.25"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Positioned gracefully beside right ear around (268, 102) -->
+  <g transform="translate(268 102) rotate(24)">
+    <!-- Subtle soft drop shadow onto ear -->
+    <ellipse cx="0" cy="8" rx="36" ry="16" fill="#4f2d45" opacity="0.16"/>
+
+    <!-- Flowing notched ribbon tails -->
+    <path d="M-8 6 C-16 24, -22 38, -28 48 L-14 42 L-6 52 C-2 38, 0 22, 0 8 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#61344d" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M-8 6 C-16 24, -22 38, -28 48 L-14 42 L-6 52 C-2 38, 0 22, 0 8 Z"
+          fill="url(#pet_acc_bow_shadow)"/>
+
+    <path d="M8 6 C18 22, 24 36, 30 46 L16 41 L8 51 C4 37, 2 22, 0 8 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#61344d" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M8 6 C18 22, 24 36, 30 46 L16 41 L8 51 C4 37, 2 22, 0 8 Z"
+          fill="url(#pet_acc_bow_shadow)"/>
+
+    <!-- Secondary pastel inner tail stripes -->
+    <path d="M-12 18 L-18 39 M12 18 L18 38" stroke="var(--item-secondary, #ffd6ea)" stroke-width="3" stroke-linecap="round" opacity="0.82"/>
+
+    <!-- Left puffy satin bow loop -->
+    <path d="M-4 0 C-18 -26, -48 -24, -48 0 C-48 24, -18 26, -4 4 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#61344d" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M-4 0 C-18 -26, -48 -24, -48 0 C-48 24, -18 26, -4 4 Z"
+          fill="url(#pet_acc_bow_sheen)"/>
+    <!-- Inner secondary ribbon fold -->
+    <path d="M-8 1 C-18 -13, -36 -12, -36 1 C-36 12, -18 13, -8 3 Z"
+          fill="var(--item-secondary, #ffd6ea)" opacity="0.62"/>
+    <path d="M-10 1 Q-24 -2 -34 -1 M-10 3 Q-24 6 -33 6" fill="none" stroke="#61344d" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+
+    <!-- Right puffy satin bow loop -->
+    <path d="M4 0 C18 -26, 48 -24, 48 0 C48 24, 18 26, 4 4 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#61344d" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M4 0 C18 -26, 48 -24, 48 0 C48 24, 18 26, 4 4 Z"
+          fill="url(#pet_acc_bow_sheen)"/>
+    <!-- Inner secondary ribbon fold -->
+    <path d="M8 1 C18 -13, 36 -12, 36 1 C36 12, 18 13, 8 3 Z"
+          fill="var(--item-secondary, #ffd6ea)" opacity="0.62"/>
+    <path d="M10 1 Q24 -2 34 -1 M10 3 Q24 6 33 6" fill="none" stroke="#61344d" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+
+    <!-- Silky specular highlight arcs on loops -->
+    <path d="M-36 -10 C-28 -16, -18 -14, -12 -8" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+    <path d="M12 -8 C18 -14, 28 -16, 36 -10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+
+    <!-- Center pleated satin knot -->
+    <rect x="-11" y="-11" width="22" height="24" rx="9"
+          fill="var(--item-primary, #eb6ca8)" stroke="#61344d" stroke-width="2.6"/>
+    <rect x="-11" y="-11" width="22" height="24" rx="9" fill="url(#pet_acc_bow_sheen)"/>
+
+    <!-- Sparkling accent center gem -->
+    <path d="M0 -8 L7 1 L0 10 L-7 1 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#7a4c14" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M0 -8 L7 1 L0 10 L-7 1 Z" fill="url(#pet_acc_bow_gem_shine)"/>
+    <circle cx="-2" cy="-2" r="2" fill="#ffffff" opacity="0.95"/>
+
+    <!-- Cute fairy sparkle beside gem -->
+    <path d="M22 -22 L24 -16 L30 -14 L24 -12 L22 -6 L20 -12 L14 -14 L20 -16 Z"
+          fill="#ffffff" stroke="var(--item-accent, #f7c948)" stroke-width="0.9"/>
+  </g>
+</svg>

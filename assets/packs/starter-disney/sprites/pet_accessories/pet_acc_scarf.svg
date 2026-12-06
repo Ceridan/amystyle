@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420">
+  <defs>
+    <!-- Cozy Scarf (pet_acc_scarf) unique gradients -->
+    <linearGradient id="pet_acc_scarf_shade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#47233a" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="pet_acc_scarf_tail_shade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#47233a" stop-opacity="0.26"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft shadow cast onto pet chest -->
+  <path d="M144 276 C176 312, 244 312, 276 276 C278 292, 250 318, 210 318 C170 318, 142 292, 144 276 Z"
+        fill="#4f2d47" opacity="0.16"/>
+
+  <!-- Fluttering fringed scarf tail draped on left shoulder (x=140..192, y=282..352) -->
+  <g>
+    <!-- Delicate knitted fringe tassels -->
+    <g stroke="var(--item-secondary, #ffd6ea)" stroke-width="3.6" stroke-linecap="round">
+      <path d="M145 334 L140 350"/>
+      <path d="M153 336 L149 353"/>
+      <path d="M161 338 L158 355"/>
+      <path d="M169 339 L167 356"/>
+      <path d="M177 339 L176 355"/>
+    </g>
+    <g stroke="#5e344b" stroke-width="1.2" stroke-linecap="round" opacity="0.45">
+      <path d="M145 334 L140 350"/>
+      <path d="M153 336 L149 353"/>
+      <path d="M161 338 L158 355"/>
+      <path d="M169 339 L167 356"/>
+      <path d="M177 339 L176 355"/>
+    </g>
+
+    <!-- Main scarf tail cloth -->
+    <path d="M158 278 C151 298, 145 316, 142 334 C154 340, 168 342, 181 340 C184 322, 187 302, 192 284 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5e344b" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Contrasting knit stripes near tail hem -->
+    <path d="M144 318 C156 323, 170 325, 183 323 L182 332 C169 334, 155 332, 143 327 Z"
+          fill="var(--item-secondary, #ffd6ea)"/>
+    <path d="M146 310 C158 315, 172 316, 184 315 L184 319 C171 321, 157 319, 145 315 Z"
+          fill="var(--item-accent, #f7c948)" opacity="0.9"/>
+    <!-- Tail soft shading overlay -->
+    <path d="M158 278 C151 298, 145 316, 142 334 C154 340, 168 342, 181 340 C184 322, 187 302, 192 284 Z"
+          fill="url(#pet_acc_scarf_tail_shade)"/>
+    <!-- Subtle vertical rib knit lines on tail -->
+    <path d="M160 288 C156 302, 153 316, 150 330 M170 290 C167 304, 165 318, 162 333 M179 292 C177 306, 175 320, 173 334"
+          fill="none" stroke="#5e344b" stroke-width="1.3" stroke-linecap="round" opacity="0.24"/>
+  </g>
+
+  <!-- Main Cozy Knitted Cowl Band (gracefully dips under Snowbell's golden bell at y=274..304) -->
+  <path d="M143 248 C156 254, 178 274, 210 274 C242 274, 264 254, 277 248 C282 258, 281 273, 272 282 C254 298, 232 306, 210 306 C188 306, 166 298, 148 282 C139 273, 138 258, 143 248 Z"
+        fill="var(--item-primary, #eb6ca8)" stroke="#5e344b" stroke-width="2.8" stroke-linejoin="round"/>
+
+  <!-- Soft pastel contrast knit stripes woven along cowl -->
+  <path d="M143 266 C164 282, 186 290, 210 290 C234 290, 256 282, 277 266 C276 273, 273 278, 269 282 C251 296, 231 302, 210 302 C189 302, 169 296, 151 282 C147 278, 144 273, 143 266 Z"
+        fill="var(--item-secondary, #ffd6ea)" opacity="0.72"/>
+  <path d="M144 261 C164 276, 187 284, 210 284 C233 284, 256 276, 276 261"
+        fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="3.2" stroke-linecap="round" opacity="0.88"/>
+
+  <!-- Soft knitted shading & highlight sheen -->
+  <path d="M143 248 C156 254, 178 274, 210 274 C242 274, 264 254, 277 248 C282 258, 281 273, 272 282 C254 298, 232 306, 210 306 C188 306, 166 298, 148 282 C139 273, 138 258, 143 248 Z"
+        fill="url(#pet_acc_scarf_shade)"/>
+
+  <!-- Cozy ribbed stitch texture marks -->
+  <g stroke="#5e344b" stroke-width="1.6" stroke-linecap="round" opacity="0.26">
+    <path d="M164 264 L158 286"/>
+    <path d="M180 272 L176 296"/>
+    <path d="M196 276 L195 301"/>
+    <path d="M210 277 L210 303"/>
+    <path d="M224 276 L225 301"/>
+    <path d="M240 272 L244 296"/>
+    <path d="M256 264 L262 286"/>
+  </g>
+
+  <!-- Soft draped scarf knot tuck on left side -->
+  <path d="M158 266 C166 261, 184 267, 190 277 C193 285, 186 297, 174 297 C162 297, 152 286, 153 276 C153 271, 155 268, 158 266 Z"
+        fill="var(--item-primary, #eb6ca8)" stroke="#5e344b" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M158 266 C166 261, 184 267, 190 277 C193 285, 186 297, 174 297 C162 297, 152 286, 153 276 C153 271, 155 268, 158 266 Z"
+        fill="url(#pet_acc_scarf_shade)"/>
+  <path d="M163 272 Q173 274 182 282" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.58"/>
+</svg>

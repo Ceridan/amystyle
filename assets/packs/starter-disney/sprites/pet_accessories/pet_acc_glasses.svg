@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420">
+  <defs>
+    <!-- Star Shades (pet_acc_glasses) unique gradients -->
+    <linearGradient id="pet_acc_glasses_frame_sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#3d1e38" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="pet_acc_glasses_lens_gloss" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#2b1840" stop-opacity="0.28"/>
+    </linearGradient>
+    <clipPath id="pet_acc_glasses_clip_l">
+      <path d="M178 139 C182 139, 184 148, 189 150 C194 152, 203 150, 204 155 C206 159, 198 164, 197 170 C196 175, 201 183, 197 187 C193 190, 184 184, 178 184 C172 184, 163 190, 159 187 C155 183, 160 175, 159 170 C158 164, 150 159, 152 155 C153 150, 162 152, 167 150 C172 148, 174 139, 178 139 Z"/>
+    </clipPath>
+    <clipPath id="pet_acc_glasses_clip_r">
+      <path d="M242 139 C246 139, 248 148, 253 150 C258 152, 267 150, 268 155 C270 159, 262 164, 261 170 C260 175, 265 183, 261 187 C257 190, 248 184, 242 184 C236 184, 227 190, 223 187 C219 183, 224 175, 223 170 C222 164, 214 159, 216 155 C217 150, 226 152, 231 150 C236 148, 238 139, 242 139 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Subtle temple side arms hugging head sides -->
+  <path d="M148 156 C138 154, 134 158, 134 166" fill="none" stroke="var(--item-primary, #eb6ca8)" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M148 156 C138 154, 134 158, 134 166" fill="none" stroke="#5d324c" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M272 156 C282 154, 286 158, 286 166" fill="none" stroke="var(--item-primary, #eb6ca8)" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M272 156 C282 154, 286 158, 286 166" fill="none" stroke="#5d324c" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Cute curved golden nose bridge at (210, 160) -->
+  <path d="M201 162 Q210 154 219 162" fill="none" stroke="#5d324c" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M201 162 Q210 154 219 162" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="3.6" stroke-linecap="round"/>
+
+  <!-- Left Rounded-Star Frame & Lens centered on (178, 165) -->
+  <g>
+    <!-- Soft shadow below frame -->
+    <ellipse cx="178" cy="189" rx="22" ry="5" fill="#4f2c47" opacity="0.16"/>
+    <!-- Outer plump rounded-star rim -->
+    <path d="M178 133 C183 133, 187 143, 192 146 C198 148, 209 146, 211 152 C213 158, 203 164, 202 171 C201 177, 207 187, 202 192 C197 196, 186 189, 178 189 C170 189, 159 196, 154 192 C149 187, 155 177, 154 171 C153 164, 143 158, 145 152 C147 146, 158 148, 164 146 C169 143, 173 133, 178 133 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5d324c" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M178 133 C183 133, 187 143, 192 146 C198 148, 209 146, 211 152 C213 158, 203 164, 202 171 C201 177, 207 187, 202 192 C197 196, 186 189, 178 189 C170 189, 159 196, 154 192 C149 187, 155 177, 154 171 C153 164, 143 158, 145 152 C147 146, 158 148, 164 146 C169 143, 173 133, 178 133 Z"
+          fill="url(#pet_acc_glasses_frame_sheen)"/>
+    <!-- Inner secondary pastel bevel rim -->
+    <path d="M178 139 C182 139, 184 148, 189 150 C194 152, 203 150, 204 155 C206 159, 198 164, 197 170 C196 175, 201 183, 197 187 C193 190, 184 184, 178 184 C172 184, 163 190, 159 187 C155 183, 160 175, 159 170 C158 164, 150 159, 152 155 C153 150, 162 152, 167 150 C172 148, 174 139, 178 139 Z"
+          fill="var(--item-secondary, #ffd6ea)" fill-opacity="0.34" stroke="var(--item-secondary, #ffd6ea)" stroke-width="2.2"/>
+    <!-- Semi-transparent tinted lens -->
+    <path d="M178 139 C182 139, 184 148, 189 150 C194 152, 203 150, 204 155 C206 159, 198 164, 197 170 C196 175, 201 183, 197 187 C193 190, 184 184, 178 184 C172 184, 163 190, 159 187 C155 183, 160 175, 159 170 C158 164, 150 159, 152 155 C153 150, 162 152, 167 150 C172 148, 174 139, 178 139 Z"
+          fill="var(--item-primary, #eb6ca8)" fill-opacity="0.46"/>
+    <!-- Glossy diagonal specular stripes clipped to left lens -->
+    <g clip-path="url(#pet_acc_glasses_clip_l)">
+      <path d="M150 138 L206 138 L206 190 L150 190 Z" fill="url(#pet_acc_glasses_lens_gloss)"/>
+      <path d="M154 176 L184 140 L193 140 L163 176 Z" fill="#ffffff" opacity="0.58"/>
+      <path d="M167 184 L196 149 L201 149 L172 184 Z" fill="#ffffff" opacity="0.35"/>
+    </g>
+    <!-- Cute golden star accent at outer temple -->
+    <path d="M148 148 L150 153 L155 154 L151 157 L152 162 L148 159 L144 162 L145 157 L141 154 L146 153 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#7a4c14" stroke-width="1.2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Right Rounded-Star Frame & Lens centered on (242, 165) -->
+  <g>
+    <ellipse cx="242" cy="189" rx="22" ry="5" fill="#4f2c47" opacity="0.16"/>
+    <path d="M242 133 C247 133, 251 143, 256 146 C262 148, 273 146, 275 152 C277 158, 267 164, 266 171 C265 177, 271 187, 266 192 C261 196, 250 189, 242 189 C234 189, 223 196, 218 192 C213 187, 219 177, 218 171 C217 164, 207 158, 209 152 C211 146, 222 148, 228 146 C233 143, 237 133, 242 133 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5d324c" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M242 133 C247 133, 251 143, 256 146 C262 148, 273 146, 275 152 C277 158, 267 164, 266 171 C265 177, 271 187, 266 192 C261 196, 250 189, 242 189 C234 189, 223 196, 218 192 C213 187, 219 177, 218 171 C217 164, 207 158, 209 152 C211 146, 222 148, 228 146 C233 143, 237 133, 242 133 Z"
+          fill="url(#pet_acc_glasses_frame_sheen)"/>
+    <path d="M242 139 C246 139, 248 148, 253 150 C258 152, 267 150, 268 155 C270 159, 262 164, 261 170 C260 175, 265 183, 261 187 C257 190, 248 184, 242 184 C236 184, 227 190, 223 187 C219 183, 224 175, 223 170 C222 164, 214 159, 216 155 C217 150, 226 152, 231 150 C236 148, 238 139, 242 139 Z"
+          fill="var(--item-secondary, #ffd6ea)" fill-opacity="0.34" stroke="var(--item-secondary, #ffd6ea)" stroke-width="2.2"/>
+    <path d="M242 139 C246 139, 248 148, 253 150 C258 152, 267 150, 268 155 C270 159, 262 164, 261 170 C260 175, 265 183, 261 187 C257 190, 248 184, 242 184 C236 184, 227 190, 223 187 C219 183, 224 175, 223 170 C222 164, 214 159, 216 155 C217 150, 226 152, 231 150 C236 148, 238 139, 242 139 Z"
+          fill="var(--item-primary, #eb6ca8)" fill-opacity="0.46"/>
+    <g clip-path="url(#pet_acc_glasses_clip_r)">
+      <path d="M214 138 L270 138 L270 190 L214 190 Z" fill="url(#pet_acc_glasses_lens_gloss)"/>
+      <path d="M218 176 L248 140 L257 140 L227 176 Z" fill="#ffffff" opacity="0.58"/>
+      <path d="M231 184 L260 149 L265 149 L236 184 Z" fill="#ffffff" opacity="0.35"/>
+    </g>
+    <path d="M272 148 L274 153 L279 154 L275 157 L276 162 L272 159 L268 162 L269 157 L265 154 L270 153 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#7a4c14" stroke-width="1.2" stroke-linejoin="round"/>
+  </g>
+</svg>

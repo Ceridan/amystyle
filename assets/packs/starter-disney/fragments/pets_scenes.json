@@ -1,0 +1,128 @@
+{
+  "items": [
+    {
+      "id": "pet_white_cat",
+      "category": "pet",
+      "name": "Snowbell",
+      "layers": {
+        "pet": "sprites/pets/white_cat.svg"
+      },
+      "tintable": false,
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "pet_tuxedo_cat",
+      "category": "pet",
+      "name": "Mittens",
+      "layers": {
+        "pet": "sprites/pets/tuxedo_cat.svg"
+      },
+      "tintable": false,
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "pet_golden_puppy",
+      "category": "pet",
+      "name": "Sunny",
+      "layers": {
+        "pet": "sprites/pets/golden_puppy.svg"
+      },
+      "tintable": false,
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "pet_corgi_puppy",
+      "category": "pet",
+      "name": "Biscuit",
+      "layers": {
+        "pet": "sprites/pets/corgi_puppy.svg"
+      },
+      "tintable": false,
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "pet_acc_bow",
+      "category": "pet_accessory",
+      "name": "Satin Ear Bow",
+      "layers": {
+        "pet_accessory": "sprites/pet_accessories/pet_acc_bow.svg"
+      },
+      "tintable": true,
+      "colorKey": "pet_accessory",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "pet_acc_crown",
+      "category": "pet_accessory",
+      "name": "Mini Crown",
+      "layers": {
+        "pet_accessory": "sprites/pet_accessories/pet_acc_crown.svg"
+      },
+      "tintable": true,
+      "colorKey": "pet_accessory",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "pet_acc_glasses",
+      "category": "pet_accessory",
+      "name": "Star Shades",
+      "layers": {
+        "pet_accessory": "sprites/pet_accessories/pet_acc_glasses.svg"
+      },
+      "tintable": true,
+      "colorKey": "pet_accessory",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "pet_acc_scarf",
+      "category": "pet_accessory",
+      "name": "Cozy Scarf",
+      "layers": {
+        "pet_accessory": "sprites/pet_accessories/pet_acc_scarf.svg"
+      },
+      "tintable": true,
+      "colorKey": "pet_accessory",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "bg_castle_balcony",
+      "category": "background",
+      "name": "Castle Balcony",
+      "layers": {
+        "background": "sprites/backgrounds/castle_balcony.svg"
+      },
+      "tintable": false,
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "bg_cozy_bedroom",
+      "category": "background",
+      "name": "Cozy Bedroom",
+      "layers": {
+        "background": "sprites/backgrounds/cozy_bedroom.svg"
+      },
+      "tintable": false,
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "bg_flower_garden",
+      "category": "background",
+      "name": "Enchanted Garden",
+      "layers": {
+        "background": "sprites/backgrounds/flower_garden.svg"
+      },
+      "tintable": false,
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "bg_pet_cafe",
+      "category": "background",
+      "name": "Kitty Café",
+      "layers": {
+        "background": "sprites/backgrounds/pet_cafe.svg"
+      },
+      "tintable": false,
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    }
+  ]
+}
