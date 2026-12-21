@@ -1,4 +1,4 @@
-const APP_VERSION = '0.1.0';
+const APP_VERSION = '0.1.1';
 const CACHE_VERSION = `amystyle-${APP_VERSION}`;
 
 const CORE_ASSETS = [
