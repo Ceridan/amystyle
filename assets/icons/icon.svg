@@ -1,60 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffe5f3"/>
-      <stop offset="55%" stop-color="#f3e6ff"/>
-      <stop offset="100%" stop-color="#dff3ff"/>
-    </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffe78a"/>
-      <stop offset="100%" stop-color="#e5a928"/>
-    </linearGradient>
-    <radialGradient id="eyeBlue" cx="45%" cy="40%" r="55%">
-      <stop offset="0%" stop-color="#7cd4ff"/>
-      <stop offset="65%" stop-color="#2e86de"/>
-      <stop offset="100%" stop-color="#1b4f8c"/>
-    </radialGradient>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <!-- Subtle sparkles -->
-  <path d="M98 122 L106 144 L128 152 L106 160 L98 182 L90 160 L68 152 L90 144 Z" fill="#ffffff" opacity="0.9"/>
-  <path d="M412 104 L418 120 L434 126 L418 132 L412 148 L406 132 L390 126 L406 120 Z" fill="#ffd86b" opacity="0.95"/>
-  <circle cx="404" cy="396" r="10" fill="#ffffff" opacity="0.8"/>
-  <circle cx="110" cy="382" r="8" fill="#ffb8d9" opacity="0.85"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Full-bleed pastel boutique backdrop (solid + layered fills for crisp iOS & ImageMagick rasterization) -->
+  <rect width="512" height="512" fill="#ffe5f3"/>
+  <circle cx="430" cy="430" r="260" fill="#e8e2ff" opacity="0.75"/>
+  <circle cx="90" cy="440" r="220" fill="#dff3ff" opacity="0.65"/>
+  <circle cx="256" cy="240" r="195" fill="#fff7fc" opacity="0.55"/>
+
+  <!-- Boutique sparkles -->
+  <path d="M96 112 L105 138 L131 147 L105 156 L96 182 L87 156 L61 147 L87 138 Z" fill="#ffffff"/>
+  <path d="M416 96 L423 116 L443 123 L423 130 L416 150 L409 130 L389 123 L409 116 Z" fill="#ffd859"/>
+  <circle cx="412" cy="392" r="11" fill="#ffffff"/>
+  <circle cx="104" cy="378" r="9" fill="#ff9ec8"/>
+  <circle cx="434" cy="212" r="6" fill="#ff9ec8"/>
+  <circle cx="78" cy="236" r="6" fill="#ffd859"/>
 
   <!-- Princess crown -->
-  <path d="M180 156 L198 100 L234 134 L256 84 L278 134 L314 100 L332 156 Z" fill="url(#gold)" stroke="#c58618" stroke-width="6" stroke-linejoin="round"/>
-  <circle cx="256" cy="128" r="9" fill="#ff6ba9"/>
-  <circle cx="212" cy="138" r="6" fill="#67c7ff"/>
-  <circle cx="300" cy="138" r="6" fill="#67c7ff"/>
+  <path d="M178 164 L196 102 L234 138 L256 84 L278 138 L316 102 L334 164 Z" fill="#ffd24c" stroke="#c58618" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M196 156 L206 118 L236 146 L256 100 L276 146 L306 118 L316 156 Z" fill="#ffe98a"/>
+  <circle cx="256" cy="134" r="10" fill="#ff5ca1"/>
+  <circle cx="212" cy="144" r="7" fill="#57c0ff"/>
+  <circle cx="300" cy="144" r="7" fill="#57c0ff"/>
 
   <!-- White cat face emblem -->
-  <path d="M160 228 L146 144 L214 186 Z" fill="#ffffff" stroke="#d9d2e5" stroke-width="6" stroke-linejoin="round"/>
-  <path d="M164 214 L156 162 L202 189 Z" fill="#ffd2e4"/>
-  <path d="M352 228 L366 144 L298 186 Z" fill="#ffffff" stroke="#d9d2e5" stroke-width="6" stroke-linejoin="round"/>
-  <path d="M348 214 L356 162 L310 189 Z" fill="#ffd2e4"/>
-  <ellipse cx="256" cy="276" rx="126" ry="110" fill="#ffffff" stroke="#d9d2e5" stroke-width="6"/>
+  <path d="M158 232 L144 146 L214 190 Z" fill="#ffffff" stroke="#d5cce3" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M163 218 L155 166 L202 193 Z" fill="#ffc9df"/>
+  <path d="M354 232 L368 146 L298 190 Z" fill="#ffffff" stroke="#d5cce3" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M349 218 L357 166 L310 193 Z" fill="#ffc9df"/>
+  <ellipse cx="256" cy="280" rx="128" ry="112" fill="#ffffff" stroke="#d5cce3" stroke-width="6"/>
 
   <!-- Bright blue eyes -->
-  <ellipse cx="208" cy="268" rx="24" ry="28" fill="url(#eyeBlue)"/>
-  <ellipse cx="208" cy="272" rx="11" ry="15" fill="#162947"/>
-  <circle cx="199" cy="256" r="8" fill="#ffffff"/>
-  <circle cx="216" cy="280" r="4" fill="#ffffff"/>
+  <ellipse cx="206" cy="272" rx="26" ry="30" fill="#2c82db"/>
+  <ellipse cx="206" cy="278" rx="20" ry="20" fill="#5cc2ff"/>
+  <ellipse cx="206" cy="272" rx="12" ry="16" fill="#172c4d"/>
+  <circle cx="197" cy="259" r="8" fill="#ffffff"/>
+  <circle cx="215" cy="283" r="4" fill="#ffffff"/>
 
-  <ellipse cx="304" cy="268" rx="24" ry="28" fill="url(#eyeBlue)"/>
-  <ellipse cx="304" cy="272" rx="11" ry="15" fill="#162947"/>
-  <circle cx="295" cy="256" r="8" fill="#ffffff"/>
-  <circle cx="312" cy="280" r="4" fill="#ffffff"/>
+  <ellipse cx="306" cy="272" rx="26" ry="30" fill="#2c82db"/>
+  <ellipse cx="306" cy="278" rx="20" ry="20" fill="#5cc2ff"/>
+  <ellipse cx="306" cy="272" rx="12" ry="16" fill="#172c4d"/>
+  <circle cx="297" cy="259" r="8" fill="#ffffff"/>
+  <circle cx="315" cy="283" r="4" fill="#ffffff"/>
 
   <!-- Blush, nose, smile -->
-  <ellipse cx="164" cy="298" rx="20" ry="11" fill="#ffb8cf" opacity="0.65"/>
-  <ellipse cx="348" cy="298" rx="20" ry="11" fill="#ffb8cf" opacity="0.65"/>
-  <path d="M246 300 Q256 294 266 300 L256 312 Z" fill="#ff8db5"/>
-  <path d="M236 320 Q246 332 256 320 Q266 332 276 320" fill="none" stroke="#8a6c82" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="162" cy="302" rx="21" ry="11" fill="#ffb3cd" opacity="0.7"/>
+  <ellipse cx="350" cy="302" rx="21" ry="11" fill="#ffb3cd" opacity="0.7"/>
+  <path d="M245 303 Q256 297 267 303 L256 316 Z" fill="#ff7eab"/>
+  <path d="M235 324 Q246 336 256 324 Q266 336 277 324" fill="none" stroke="#85657d" stroke-width="5" stroke-linecap="round"/>
 
   <!-- Red collar + golden bell -->
-  <path d="M168 370 Q256 410 344 370 Q352 388 338 400 Q256 436 174 400 Q160 388 168 370 Z" fill="#e63946" stroke="#b32430" stroke-width="5"/>
-  <circle cx="256" cy="416" r="24" fill="url(#gold)" stroke="#b87b14" stroke-width="5"/>
-  <path d="M236 420 Q256 428 276 420" fill="none" stroke="#b87b14" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="256" cy="426" r="5" fill="#9c640c"/>
+  <path d="M166 374 Q256 414 346 374 Q354 392 340 404 Q256 440 172 404 Q158 392 166 374 Z" fill="#e63946" stroke="#b32430" stroke-width="5"/>
+  <circle cx="256" cy="420" r="25" fill="#ffd24c" stroke="#b87b14" stroke-width="5"/>
+  <circle cx="249" cy="412" r="8" fill="#fff0a6"/>
+  <path d="M235 424 Q256 432 277 424" fill="none" stroke="#b87b14" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="256" cy="430" r="5" fill="#9c640c"/>
 </svg>

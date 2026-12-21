@@ -1,5 +1,5 @@
 /**
- * AmyDoll Engine Unit Tests (ENG-01)
+ * AmyStyle Engine Unit Tests (ENG-01)
  * Pure ES Module test suite runnable via tests/runner.html in any modern browser.
  */
 
@@ -668,20 +668,20 @@ test('state: localStorage persistence, stale-ID resilience, and private-mode tol
   const pack = normalizePack(createRichFixtureCatalog());
   const storage = createMemoryStorage();
 
-  const store1 = createOutfitStore(pack, { storageKey: 'amydoll_test_v1', storage });
+  const store1 = createOutfitStore(pack, { storageKey: 'amystyle_test_v1', storage });
   store1.equipItem('dress_ballgown');
   store1.equipItem('acc_tiara');
   store1.setColor('hair', '#e678aa');
 
   // Re-hydrate from persisted storage
-  const store2 = createOutfitStore(pack, { storageKey: 'amydoll_test_v1', storage });
+  const store2 = createOutfitStore(pack, { storageKey: 'amystyle_test_v1', storage });
   assertEqual(store2.getState().equipped.dress, 'dress_ballgown');
   assertDeepEqual(store2.getState().multiEquipped.accessory, ['acc_tiara']);
   assertEqual(store2.getState().colors.hair, '#e678aa');
 
   // Inject stale/deleted IDs and conflicting slots into storage
   storage.setItem(
-    'amydoll_test_v1',
+    'amystyle_test_v1',
     JSON.stringify({
       packId: 'starter-disney',
       equipped: {
@@ -698,7 +698,7 @@ test('state: localStorage persistence, stale-ID resilience, and private-mode tol
     })
   );
 
-  const store3 = createOutfitStore(pack, { storageKey: 'amydoll_test_v1', storage });
+  const store3 = createOutfitStore(pack, { storageKey: 'amystyle_test_v1', storage });
   const st3 = store3.getState();
   assertEqual(st3.equipped.body, 'girl_body_classic', 'required stale ID falls back to default');
   assertEqual(st3.equipped.face, 'girl_face_wink');
@@ -717,7 +717,7 @@ test('state: localStorage persistence, stale-ID resilience, and private-mode tol
       throw new Error('QuotaExceededError');
     },
   };
-  const store4 = createOutfitStore(pack, { storageKey: 'amydoll_test_v1', storage: brokenStorage });
+  const store4 = createOutfitStore(pack, { storageKey: 'amystyle_test_v1', storage: brokenStorage });
   assertEqual(store4.equipItem('dress_sun'), true);
   assertEqual(store4.getState().equipped.dress, 'dress_sun');
 });
@@ -868,14 +868,14 @@ if (typeof document !== 'undefined') {
 // 6. Audio Engine tests
 test('audio: mute persistence and safe playback without throwing', () => {
   const storage = createMemoryStorage();
-  const audio1 = createAudioEngine({ storageKey: 'amydoll_audio_test', storage });
+  const audio1 = createAudioEngine({ storageKey: 'amystyle_audio_test', storage });
   assertEqual(audio1.isMuted(), false);
 
   // Mute and verify persistence
   assertEqual(audio1.toggleMute(), true);
   assertEqual(audio1.isMuted(), true);
 
-  const audio2 = createAudioEngine({ storageKey: 'amydoll_audio_test', storage });
+  const audio2 = createAudioEngine({ storageKey: 'amystyle_audio_test', storage });
   assertEqual(audio2.isMuted(), true);
 
   // Playback calls must never throw when muted or unmuted

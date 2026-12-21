@@ -2,10 +2,10 @@
  * Lookbook IndexedDB Gallery & Photo Mode Modal (UI-01)
  */
 
-const DB_NAME = 'amydoll_lookbook_v1';
+const DB_NAME = 'amystyle_lookbook_v1';
 const DB_VERSION = 1;
 const STORE_NAME = 'looks';
-const FALLBACK_STORAGE_KEY = 'amydoll_lookbook_fallback_v1';
+const FALLBACK_STORAGE_KEY = 'amystyle_lookbook_fallback_v1';
 
 const LOOK_EMOJIS = ['👑', '🐾', '🌸', '✨', '💖', '🎀'];
 const STICKER_TRAY_EMOJIS = ['🐾', '💖', '✨', '👑', '🌸', '⭐', '🦋', '🎀'];
@@ -165,7 +165,7 @@ async function deleteLookRecord(id) {
   }
 }
 
-async function shareOrDownloadPngBlob(blob, filename = 'amydoll.png') {
+async function shareOrDownloadPngBlob(blob, filename = 'amystyle.png') {
   if (!blob) return 'error';
 
   if (typeof navigator !== 'undefined' && typeof File !== 'undefined' && typeof navigator.share === 'function') {
@@ -176,7 +176,7 @@ async function shareOrDownloadPngBlob(blob, filename = 'amydoll.png') {
       try {
         await navigator.share({
           files: [file],
-          title: 'AmyDoll Outfit',
+          title: 'AmyStyle Outfit',
         });
         return 'shared';
       } catch (err) {
@@ -484,8 +484,8 @@ export function mountLookbookUI({
             if (!blob && look.thumbnailDataUrl) {
               blob = await dataUrlToBlob(look.thumbnailDataUrl);
             }
-            const safeSlug = (look.name || 'amydoll').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-            await shareOrDownloadPngBlob(blob, `${safeSlug || 'amydoll'}.png`);
+            const safeSlug = (look.name || 'amystyle').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+            await shareOrDownloadPngBlob(blob, `${safeSlug || 'amystyle'}.png`);
           });
 
           const delBtn = document.createElement('button');
@@ -582,7 +582,7 @@ export function mountLookbookUI({
     previewFrame.className = 'photo-preview-frame';
 
     const previewImg = document.createElement('img');
-    previewImg.alt = 'Current AmyDoll outfit preview';
+    previewImg.alt = 'Current AmyStyle outfit preview';
     previewFrame.appendChild(previewImg);
     previewWrap.appendChild(previewFrame);
 
@@ -685,11 +685,11 @@ export function mountLookbookUI({
           width: 1024,
           height: 1536,
         });
-        const result = await shareOrDownloadPngBlob(blob, 'amydoll.png');
+        const result = await shareOrDownloadPngBlob(blob, 'amystyle.png');
         if (result === 'shared') {
           statusMsg.textContent = 'Photo ready to save or share! ✨';
         } else if (result === 'downloaded') {
-          statusMsg.textContent = 'Downloaded amydoll.png! ✨';
+          statusMsg.textContent = 'Downloaded amystyle.png! ✨';
         }
       } finally {
         savePhotoBtn.disabled = false;

@@ -21,7 +21,7 @@ class BumpVersionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             sw = Path(tmp) / "sw.js"
             sw.write_text(
-                "const APP_VERSION = '0.1.0';\nconst CACHE_VERSION = `amydoll-${APP_VERSION}`;\n",
+                "const APP_VERSION = '0.1.0';\nconst CACHE_VERSION = `amystyle-${APP_VERSION}`;\n",
                 encoding="utf-8",
             )
             self.assertEqual(bump_version.bump_app_version(sw, part="patch"), ("0.1.0", "0.1.1"))
@@ -82,7 +82,7 @@ class DeployAuditTests(unittest.TestCase):
             )
             (root / "sw.js").write_text(
                 "const APP_VERSION = 'not-semver';\n"
-                "const CACHE_VERSION = `amydoll-${APP_VERSION}`;\n"
+                "const CACHE_VERSION = `amystyle-${APP_VERSION}`;\n"
                 "const CORE_ASSETS = ['./', './missing.js'];\n",
                 encoding="utf-8",
             )

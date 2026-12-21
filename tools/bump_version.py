@@ -104,7 +104,7 @@ def bump_app_version(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Bump or stamp AmyDoll's SemVer APP_VERSION (automatically renewing the offline PWA cache)."
+        description="Bump or stamp AmyStyle's SemVer APP_VERSION (automatically renewing the offline PWA cache)."
     )
     parser.add_argument(
         "--sw",
@@ -172,7 +172,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     action = "Would bump" if args.dry_run else "Bumped"
-    print(f"{action} AmyDoll version in {args.sw}: {current} -> {target}")
+    print(f"{action} AmyStyle version in {args.sw}: {current} -> {target}")
 
     if not args.dry_run and not args.skip_validate:
         validator = ROOT / "tools" / "validate_pack.py"

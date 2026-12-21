@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AmyDoll — Engine Unit Tests (ENG-01)</title>
+  <title>AmyStyle — Engine Unit Tests (ENG-01)</title>
   <style>
     :root {
       color-scheme: light;
@@ -85,7 +85,7 @@
 </head>
 <body>
   <main class="container">
-    <h1>AmyDoll Engine Unit Tests</h1>
+    <h1>AmyStyle Engine Unit Tests</h1>
     <div id="summary" class="summary">Running tests…</div>
     <ul id="results" class="results"></ul>
   </main>
@@ -106,8 +106,8 @@
         ? `PASS: ${report.passed}/${report.total} tests passed`
         : `FAIL: ${report.failed} failed, ${report.passed}/${report.total} passed`;
       document.title = allPassed
-        ? `PASS (${report.passed}/${report.total}) — AmyDoll Tests`
-        : `FAIL (${report.failed}) — AmyDoll Tests`;
+        ? `PASS (${report.passed}/${report.total}) — AmyStyle Tests`
+        : `FAIL (${report.failed}) — AmyStyle Tests`;
 
       for (const item of report.results) {
         const li = document.createElement('li');

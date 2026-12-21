@@ -1,5 +1,5 @@
 /**
- * AmyDoll Application Entry Point (INT-01)
+ * AmyStyle Application Entry Point (INT-01)
  */
 
 import { loadPack } from './engine/catalog.js';
@@ -78,13 +78,13 @@ function registerServiceWorker() {
         window.addEventListener('online', checkForUpdates);
       })
       .catch((err) => {
-        console.warn('AmyDoll: service worker registration skipped:', err);
+        console.warn('AmyStyle: service worker registration skipped:', err);
       });
   });
 }
 
 function showBootError(err) {
-  console.error('AmyDoll failed to start:', err);
+  console.error('AmyStyle failed to start:', err);
   const appEl = document.getElementById('app');
   if (!appEl) return;
   appEl.innerHTML = '';
@@ -92,7 +92,7 @@ function showBootError(err) {
   box.style.cssText =
     'margin:auto;max-width:420px;padding:24px;border-radius:20px;background:#fff;border:2px solid #f0b8d4;text-align:center;color:#432c44;box-shadow:0 12px 30px rgba(124,68,114,0.14);';
   const heading = document.createElement('h2');
-  heading.textContent = '✨ AmyDoll needs a quick reload';
+  heading.textContent = '✨ AmyStyle needs a quick reload';
   const msg = document.createElement('p');
   msg.textContent = err?.message || 'Could not load the wardrobe catalog.';
   const btn = document.createElement('button');
@@ -116,8 +116,8 @@ async function boot() {
   }
 
   const pack = await loadPack(DEFAULT_PACK_URL);
-  const store = createOutfitStore(pack, { storageKey: 'amydoll_state_v1' });
-  const audio = createAudioEngine({ storageKey: 'amydoll_muted_v1' });
+  const store = createOutfitStore(pack, { storageKey: 'amystyle_state_v1' });
+  const audio = createAudioEngine({ storageKey: 'amystyle_muted_v1' });
 
   // Create stage canvas container before binding renderer so mountStageUI preserves it
   const stageCanvasEl = document.createElement('div');

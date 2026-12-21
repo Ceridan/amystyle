@@ -1,5 +1,5 @@
 const APP_VERSION = '0.1.0';
-const CACHE_VERSION = `amydoll-${APP_VERSION}`;
+const CACHE_VERSION = `amystyle-${APP_VERSION}`;
 
 const CORE_ASSETS = [
   './',
@@ -78,7 +78,7 @@ async function precachePackSprites(cache, manifestUrl) {
     await Promise.all(
       batch.map((assetUrl) =>
         cacheFreshUrl(cache, assetUrl).catch((err) => {
-          console.warn('AmyDoll SW: optional sprite precache skipped:', assetUrl, err);
+          console.warn('AmyStyle SW: optional sprite precache skipped:', assetUrl, err);
         })
       )
     );
@@ -110,7 +110,11 @@ self.addEventListener('activate', (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key.startsWith('amydoll-') && key !== CACHE_VERSION)
+            .filter(
+              (key) =>
+                (key.startsWith('amystyle-') || key.startsWith('amydoll-')) &&
+                key !== CACHE_VERSION
+            )
             .map((key) => caches.delete(key))
         )
       )

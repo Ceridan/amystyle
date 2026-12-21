@@ -1,5 +1,5 @@
 /**
- * AmyDoll Pack Catalog Loader
+ * AmyStyle Pack Catalog Loader
  * Loads and normalizes asset pack manifests using strictly relative URLs.
  */
 

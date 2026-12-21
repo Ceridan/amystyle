@@ -1,5 +1,5 @@
 /**
- * AmyDoll Gentle Web Audio Synthesizer
+ * AmyStyle Gentle Web Audio Synthesizer
  * Synthesizes soft, kid-friendly boutique sound effects with zero external audio assets.
  * AudioContext is lazily initialized and resumed on user gestures for iPad Safari compatibility.
  */
@@ -35,9 +35,9 @@ function writeMutedFlag(storage, storageKey, muted) {
  * Creates the Web Audio sound effects engine.
  * @param {{ storageKey?: string | null, storage?: Storage | null }} [options]
  */
-export function createAudioEngine(options = { storageKey: 'amydoll_muted_v1' }) {
+export function createAudioEngine(options = { storageKey: 'amystyle_muted_v1' }) {
   const {
-    storageKey = 'amydoll_muted_v1',
+    storageKey = 'amystyle_muted_v1',
     storage: storageOverride = undefined,
   } = options || {};
 

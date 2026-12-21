@@ -1,4 +1,4 @@
-name: Deploy AmyDoll to GitHub Pages
+name: Deploy AmyStyle to GitHub Pages
 
 on:
   push:

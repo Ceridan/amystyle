@@ -1,4 +1,4 @@
-# AmyDoll
+# AmyStyle
 
 A private, ad-free, offline-capable iPad PWA dress-up game built for my daughter with a zero-build vanilla web stack (ES Modules, CSS, HTML5 Canvas).
 
@@ -30,4 +30,4 @@ python3 tools/bump_version.py --major   # major: 0.1.0 -> 1.0.0
 python3 tools/bump_version.py --set 1.0.0
 ```
 
-On the next iPad launch with Wi-Fi, AmyDoll detects the updated `sw.js`, caches the new files and sprites in the background, and displays **"✨ New clothes arrived! [Refresh]"**.
+On the next iPad launch with Wi-Fi, AmyStyle detects the updated `sw.js`, caches the new files and sprites in the background, and displays **"✨ New clothes arrived! [Refresh]"**.

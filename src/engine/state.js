@@ -1,5 +1,5 @@
 /**
- * AmyDoll Outfit State Store & Color Derivation Engine
+ * AmyStyle Outfit State Store & Color Derivation Engine
  * Manages equipped wardrobe items, mutual exclusions, multi-select accessories,
  * color palettes, pet placement, stickers, undo/redo history, and localStorage persistence.
  */
@@ -487,9 +487,9 @@ function sanitizeSnapshot(pack, rawSnapshot) {
  * @param {object} pack
  * @param {{ storageKey?: string | null, maxHistory?: number, storage?: Storage | null }} [options]
  */
-export function createOutfitStore(pack, options = { storageKey: 'amydoll_state_v1' }) {
+export function createOutfitStore(pack, options = { storageKey: 'amystyle_state_v1' }) {
   const {
-    storageKey = 'amydoll_state_v1',
+    storageKey = 'amystyle_state_v1',
     maxHistory = 40,
     storage: storageOverride = undefined,
   } = options || {};
@@ -509,7 +509,7 @@ export function createOutfitStore(pack, options = { storageKey: 'amydoll_state_v
       try {
         listener(snapshot);
       } catch (err) {
-        console.error('AmyDoll store subscriber error:', err);
+        console.error('AmyStyle store subscriber error:', err);
       }
     }
   }
