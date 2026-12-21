@@ -11,7 +11,7 @@ import { mountWardrobeUI } from './ui/wardrobe.js';
 import { mountLookbookUI } from './ui/lookbook.js';
 
 const DEFAULT_PACK_URL = './assets/packs/starter-disney/catalog.json';
-const MIN_SPLASH_MS = 380;
+const MIN_SPLASH_VISIBLE_MS = 340;
 
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -29,6 +29,75 @@ function nextAnimationFrame() {
 
 function withTimeout(promise, ms) {
   return Promise.race([Promise.resolve(promise).catch(() => {}), delay(ms)]);
+}
+
+/**
+ * Waits until iPadOS standalone WebKit finishes its initial cold-launch viewport
+ * scale/orientation snap before revealing centered splash artwork or the game.
+ */
+function waitForStableViewport(quietMs = 150, maxMs = 1100) {
+  return new Promise((resolve) => {
+    let settled = false;
+    let quietTimer = null;
+    const vv = window.visualViewport;
+    let lastW = window.innerWidth;
+    let lastH = window.innerHeight;
+
+    function isScaleNormal() {
+      if (!vv || !Number.isFinite(vv.scale)) return true;
+      return Math.abs(vv.scale - 1) < 0.05;
+    }
+
+    function finish() {
+      if (settled) return;
+      settled = true;
+      clearTimeout(quietTimer);
+      clearTimeout(maxTimer);
+      window.removeEventListener('resize', onViewportChange);
+      if (vv) {
+        vv.removeEventListener('resize', onViewportChange);
+      }
+      resolve();
+    }
+
+    const maxTimer = setTimeout(finish, maxMs);
+
+    function scheduleQuietCheck() {
+      clearTimeout(quietTimer);
+      lastW = window.innerWidth;
+      lastH = window.innerHeight;
+      if (!isScaleNormal()) return;
+      quietTimer = setTimeout(() => {
+        if (window.innerWidth !== lastW || window.innerHeight !== lastH || !isScaleNormal()) {
+          scheduleQuietCheck();
+          return;
+        }
+        finish();
+      }, quietMs);
+    }
+
+    function onViewportChange() {
+      scheduleQuietCheck();
+    }
+
+    window.addEventListener('resize', onViewportChange);
+    if (vv) {
+      vv.addEventListener('resize', onViewportChange);
+    }
+
+    nextAnimationFrame()
+      .then(() => nextAnimationFrame())
+      .then(() => {
+        if (!settled) scheduleQuietCheck();
+      });
+  });
+}
+
+function revealSplashContent() {
+  const splashEl = document.getElementById('splash-screen');
+  if (!splashEl || splashEl.dataset.dismissed === 'true') return 0;
+  splashEl.classList.add('is-ready');
+  return performance.now();
 }
 
 function waitForImages(containerEl, maxMs = 1200) {
@@ -170,7 +239,6 @@ function showBootError(err) {
 }
 
 async function boot() {
-  const bootStartMs = performance.now();
   const stagePanelEl = document.getElementById('stage-panel');
   const wardrobePanelEl = document.getElementById('wardrobe-panel');
   const lookbookModalEl = document.getElementById('lookbook-modal');
@@ -179,6 +247,12 @@ async function boot() {
   if (!stagePanelEl || !wardrobePanelEl) {
     throw new Error('Missing #stage-panel or #wardrobe-panel in index.html');
   }
+
+  // Reveal the centered splash emblem only after iPadOS finishes its cold-launch viewport snap
+  let splashShownAt = 0;
+  const viewportReadyPromise = waitForStableViewport().then(() => {
+    splashShownAt = revealSplashContent();
+  });
 
   const pack = await loadPack(DEFAULT_PACK_URL);
   const store = createOutfitStore(pack, { storageKey: 'amystyle_state_v1' });
@@ -220,20 +294,23 @@ async function boot() {
 
   registerServiceWorker();
 
-  // Wait for initial character SVGs, first wardrobe thumbnails, and layout frames to settle
+  // Wait for viewport stability, initial character SVGs, and visible wardrobe thumbnails
   await Promise.all([
+    viewportReadyPromise,
     withTimeout(stageUI.initialRenderPromise, 3500),
     waitForImages(wardrobePanelEl, 1200),
     document.fonts?.ready ? withTimeout(document.fonts.ready, 500) : Promise.resolve(),
   ]);
 
-  // Let CSS container queries and aspect-ratio sizing finish laying out before revealing the stage
+  // Let CSS container queries and aspect-ratio sizing finish laying out after viewport settles
   await nextAnimationFrame();
   await nextAnimationFrame();
 
-  const elapsedMs = performance.now() - bootStartMs;
-  if (elapsedMs < MIN_SPLASH_MS) {
-    await delay(MIN_SPLASH_MS - elapsedMs);
+  if (splashShownAt > 0) {
+    const visibleMs = performance.now() - splashShownAt;
+    if (visibleMs < MIN_SPLASH_VISIBLE_MS) {
+      await delay(MIN_SPLASH_VISIBLE_MS - visibleMs);
+    }
   }
 
   dismissSplashScreen();
