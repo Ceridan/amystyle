@@ -45,7 +45,8 @@ body {
   margin: 0;
   padding: 0;
   width: 100%;
-  height: 100dvh;
+  height: 100%;
+  max-width: 100%;
   overflow: hidden;
   overscroll-behavior: none;
   background: var(--bg-app);
@@ -91,7 +92,7 @@ button:disabled {
   display: flex;
   flex-direction: row;
   width: 100%;
-  height: 100dvh;
+  height: 100%;
   overflow: hidden;
   gap: 14px;
   padding:
