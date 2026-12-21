@@ -2,6 +2,7 @@
  * AmyStyle Application Entry Point (INT-01)
  */
 
+import { APP_VERSION } from './version.js';
 import { loadPack } from './engine/catalog.js';
 import { createOutfitStore } from './engine/state.js';
 import { createStageRenderer } from './engine/renderer.js';
@@ -146,12 +147,13 @@ function dismissSplashScreen() {
 
 function registerServiceWorker() {
   if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) {
-    return;
+    return { checkNow: async () => 'unsupported' };
   }
 
   const toastEl = document.getElementById('update-toast');
   const toastBtn = document.getElementById('update-toast-btn');
   let waitingWorker = null;
+  let activeRegistration = null;
   let reloading = false;
 
   function showUpdateToast(worker) {
@@ -176,10 +178,11 @@ function registerServiceWorker() {
     window.location.reload();
   });
 
-  window.addEventListener('load', () => {
+  const startRegistration = () => {
     navigator.serviceWorker
-      .register('./sw.js', { scope: './' })
+      .register('./sw.js', { scope: './', updateViaCache: 'none' })
       .then((registration) => {
+        activeRegistration = registration;
         if (registration.waiting) {
           showUpdateToast(registration.waiting);
         }
@@ -202,6 +205,9 @@ function registerServiceWorker() {
           registration.update().catch(() => {});
         };
 
+        // Check immediately on startup so freshly deployed updates appear without waiting
+        registration.update().catch(() => {});
+
         document.addEventListener('visibilitychange', () => {
           if (document.visibilityState === 'visible') {
             checkForUpdates();
@@ -212,7 +218,163 @@ function registerServiceWorker() {
       .catch((err) => {
         console.warn('AmyStyle: service worker registration skipped:', err);
       });
+  };
+
+  if (document.readyState === 'complete') {
+    startRegistration();
+  } else {
+    window.addEventListener('load', startRegistration, { once: true });
+  }
+
+  return {
+    async checkNow() {
+      if (!activeRegistration) {
+        const reg = await navigator.serviceWorker.getRegistration('./').catch(() => null);
+        if (reg) activeRegistration = reg;
+      }
+      if (!activeRegistration) return 'unsupported';
+      await activeRegistration.update();
+      if (activeRegistration.waiting) {
+        showUpdateToast(activeRegistration.waiting);
+        return 'update-ready';
+      }
+      if (activeRegistration.installing) {
+        return 'downloading';
+      }
+      return 'up-to-date';
+    },
+  };
+}
+
+function mountAboutModal({ modalEl, audio, swController }) {
+  if (!modalEl) {
+    return { openAbout() {}, closeAbout() {} };
+  }
+
+  const [baseVer, buildMeta] = String(APP_VERSION || '0.1.0').split('+');
+
+  function closeAbout() {
+    modalEl.hidden = true;
+    modalEl.setAttribute('aria-hidden', 'true');
+  }
+
+  function renderAbout() {
+    modalEl.innerHTML = '';
+
+    const card = document.createElement('div');
+    card.className = 'modal-card modal-card--about';
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-modal', 'true');
+    card.setAttribute('aria-label', 'About AmyStyle');
+
+    const header = document.createElement('div');
+    header.className = 'modal-header';
+
+    const title = document.createElement('h2');
+    title.className = 'modal-title';
+    title.textContent = '✨ About AmyStyle';
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'modal-close-btn';
+    closeBtn.setAttribute('aria-label', 'Close About');
+    closeBtn.textContent = '✕';
+    closeBtn.addEventListener('click', () => {
+      audio?.playPop?.();
+      closeAbout();
+    });
+
+    header.append(title, closeBtn);
+
+    const body = document.createElement('div');
+    body.className = 'about-body';
+
+    const emblem = document.createElement('div');
+    emblem.className = 'about-emblem';
+    const icon = document.createElement('img');
+    icon.src = './assets/icons/icon-192.png';
+    icon.alt = 'AmyStyle icon';
+    icon.width = 88;
+    icon.height = 88;
+    emblem.appendChild(icon);
+
+    const appName = document.createElement('h3');
+    appName.className = 'about-app-name';
+    appName.textContent = 'AmyStyle — Enchanted Boutique';
+
+    const versionPill = document.createElement('div');
+    versionPill.className = 'about-version-pill';
+    versionPill.textContent = `Version ${baseVer}`;
+
+    const buildEl = buildMeta ? document.createElement('p') : null;
+    if (buildEl) {
+      buildEl.className = 'about-build';
+      buildEl.textContent = `Build ${buildMeta}`;
+    }
+
+    const copyright = document.createElement('p');
+    copyright.className = 'about-copyright';
+    copyright.textContent = '© Ceridan';
+
+    const statusEl = document.createElement('p');
+    statusEl.className = 'about-update-status';
+    statusEl.setAttribute('aria-live', 'polite');
+
+    const checkBtn = document.createElement('button');
+    checkBtn.type = 'button';
+    checkBtn.className = 'about-check-btn';
+    checkBtn.textContent = 'Check for Updates';
+    checkBtn.addEventListener('click', async () => {
+      audio?.playPop?.();
+      checkBtn.disabled = true;
+      statusEl.textContent = 'Checking…';
+      try {
+        const res = await swController?.checkNow?.();
+        if (res === 'update-ready') {
+          statusEl.textContent = '✨ New version ready — tap Refresh below!';
+        } else if (res === 'downloading') {
+          statusEl.textContent = '✨ Downloading new clothes…';
+        } else if (res === 'up-to-date') {
+          statusEl.textContent = 'You have the latest version! ✨';
+        } else {
+          statusEl.textContent = 'Updates check available on HTTPS/PWA.';
+        }
+      } catch {
+        statusEl.textContent = 'Offline — connect to Wi-Fi to check.';
+      } finally {
+        checkBtn.disabled = false;
+      }
+    });
+
+    body.append(emblem, appName, versionPill);
+    if (buildEl) body.appendChild(buildEl);
+    body.append(copyright, checkBtn, statusEl);
+
+    card.append(header, body);
+    modalEl.appendChild(card);
+  }
+
+  modalEl.addEventListener('click', (e) => {
+    if (e.target === modalEl) {
+      audio?.playPop?.();
+      closeAbout();
+    }
   });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modalEl.hidden) {
+      closeAbout();
+    }
+  });
+
+  return {
+    openAbout() {
+      renderAbout();
+      modalEl.hidden = false;
+      modalEl.setAttribute('aria-hidden', 'false');
+    },
+    closeAbout,
+  };
 }
 
 function showBootError(err) {
@@ -243,10 +405,13 @@ async function boot() {
   const wardrobePanelEl = document.getElementById('wardrobe-panel');
   const lookbookModalEl = document.getElementById('lookbook-modal');
   const photoModalEl = document.getElementById('photo-modal');
+  const aboutModalEl = document.getElementById('about-modal');
 
   if (!stagePanelEl || !wardrobePanelEl) {
     throw new Error('Missing #stage-panel or #wardrobe-panel in index.html');
   }
+
+  const swController = registerServiceWorker();
 
   // Reveal the centered splash emblem only after iPadOS finishes its cold-launch viewport snap
   let splashShownAt = 0;
@@ -274,6 +439,12 @@ async function boot() {
     audio,
   });
 
+  const aboutUI = mountAboutModal({
+    modalEl: aboutModalEl,
+    audio,
+    swController,
+  });
+
   const stageUI = mountStageUI({
     rootEl: stagePanelEl,
     stageCanvasEl,
@@ -283,6 +454,7 @@ async function boot() {
     audio,
     onOpenLookbook: () => lookbookUI.openLookbook(),
     onOpenPhoto: () => lookbookUI.openPhotoMode(),
+    onOpenAbout: () => aboutUI.openAbout(),
   });
 
   mountWardrobeUI({
@@ -291,8 +463,6 @@ async function boot() {
     store,
     audio,
   });
-
-  registerServiceWorker();
 
   // Wait for viewport stability, initial character SVGs, and visible wardrobe thumbnails
   await Promise.all([

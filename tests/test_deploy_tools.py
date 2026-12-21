@@ -66,6 +66,25 @@ class BumpVersionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 bump_version.bump_app_version(sw, build_meta="bad meta/slash")
 
+    def test_syncs_src_version_js_when_present(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            sw = root / "sw.js"
+            src_dir = root / "src"
+            src_dir.mkdir()
+            version_js = src_dir / "version.js"
+            sw.write_text("const APP_VERSION = '0.1.0';\n", encoding="utf-8")
+            version_js.write_text("export const APP_VERSION = '0.1.0';\n", encoding="utf-8")
+
+            bump_version.bump_app_version(sw, part="patch")
+            self.assertIn("export const APP_VERSION = '0.1.1';", version_js.read_text(encoding="utf-8"))
+
+            bump_version.bump_app_version(sw, build_meta="deadbeef01")
+            self.assertIn(
+                "export const APP_VERSION = '0.1.1+deadbeef01';",
+                version_js.read_text(encoding="utf-8"),
+            )
+
 
 class DeployAuditTests(unittest.TestCase):
     def test_repo_passes_relative_path_and_deploy_audit(self) -> None:

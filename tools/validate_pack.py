@@ -253,6 +253,20 @@ def audit_relative_paths(errors: list[str], root: Path = ROOT) -> None:
             errors.append(
                 f"sw.js: APP_VERSION '{app_ver_match.group(1)}' must be valid SemVer (e.g. 0.1.0)"
             )
+        else:
+            version_js_path = root / "src" / "version.js"
+            if version_js_path.exists():
+                ver_text = version_js_path.read_text(encoding="utf-8")
+                ver_match = re.search(
+                    r"""export\s+const\s+APP_VERSION\s*=\s*['"]([^'"]+)['"]\s*;""",
+                    ver_text,
+                )
+                if not ver_match:
+                    errors.append("src/version.js: missing exported APP_VERSION constant")
+                elif ver_match.group(1) != app_ver_match.group(1):
+                    errors.append(
+                        f"src/version.js: APP_VERSION '{ver_match.group(1)}' does not match sw.js '{app_ver_match.group(1)}'"
+                    )
         if not re.search(r"""const\s+CACHE_VERSION\s*=""", sw_text):
             errors.append("sw.js: missing CACHE_VERSION constant")
         for match in re.finditer(

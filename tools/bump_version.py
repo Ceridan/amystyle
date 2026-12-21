@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SW = ROOT / "sw.js"
 
 APP_VERSION_RE = re.compile(
-    r"""(const\s+APP_VERSION\s*=\s*['"])([^'"]+)(['"]\s*;)"""
+    r"""((?:export\s+)?const\s+APP_VERSION\s*=\s*['"])([^'"]+)(['"]\s*;)"""
 )
 SEMVER_RE = re.compile(
     r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
@@ -98,6 +98,16 @@ def bump_app_version(
 
     if not dry_run:
         sw_path.write_text(updated, encoding="utf-8")
+        version_js = sw_path.parent / "src" / "version.js"
+        if version_js.exists():
+            ver_content = version_js.read_text(encoding="utf-8")
+            if APP_VERSION_RE.search(ver_content):
+                ver_updated = APP_VERSION_RE.sub(
+                    lambda m: f"{m.group(1)}{target}{m.group(3)}",
+                    ver_content,
+                    count=1,
+                )
+                version_js.write_text(ver_updated, encoding="utf-8")
 
     return current, target
 
