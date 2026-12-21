@@ -294,13 +294,15 @@ export function mountWardrobeUI({ rootEl, pack, store, audio }) {
         cardBtn.appendChild(badgeEl);
       }
       cardBtn.addEventListener('click', () => {
-        store.equipItem(item.id);
-        if (item.category === 'pet') {
-          audio?.playMeow?.();
-        } else if (item.category === 'dress' || item.category === 'background') {
-          audio?.playSparkle?.();
-        } else {
+        const changed = store.equipItem(item.id);
+        if (!changed) {
           audio?.playPop?.();
+        } else if (isEquipped) {
+          audio?.playUndo?.();
+        } else if (item.category === 'pet') {
+          audio?.playMeow?.();
+        } else {
+          audio?.playSparkle?.();
         }
       });
 
