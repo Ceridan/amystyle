@@ -1,6 +1,6 @@
 # AmyDoll
 
-A private, ad-free, offline-capable iPad PWA dress-up game built with a zero-build vanilla web stack (ES Modules, CSS, HTML5 Canvas).
+A private, ad-free, offline-capable iPad PWA dress-up game built for my daughter with a zero-build vanilla web stack (ES Modules, CSS, HTML5 Canvas).
 
 ## Quick Start (Local Preview)
 
