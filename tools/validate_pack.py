@@ -209,14 +209,16 @@ def validate_catalog(catalog_path: Path, check_fragments: bool, errors: list[str
                 )
 
 
-def audit_relative_paths(errors: list[str]) -> None:
-    index_path = ROOT / "index.html"
+def audit_relative_paths(errors: list[str], root: Path = ROOT) -> None:
+    index_path = root / "index.html"
     if index_path.exists():
         text = index_path.read_text(encoding="utf-8")
         for match in re.finditer(r'(?:href|src)=["\'](/[^"\']*)["\']', text):
             errors.append(f"index.html: root-anchored path '{match.group(1)}' must be relative './...'")
+        if not re.search(r'<meta\s+name=["\']robots["\']\s+content=["\'][^"\']*noindex', text, re.IGNORECASE):
+            errors.append("index.html: missing <meta name=\"robots\" content=\"noindex...\"> privacy tag")
 
-    manifest_path = ROOT / "manifest.webmanifest"
+    manifest_path = root / "manifest.webmanifest"
     if manifest_path.exists():
         try:
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -232,15 +234,73 @@ def audit_relative_paths(errors: list[str]) -> None:
             if src.startswith("/"):
                 errors.append(f"manifest.webmanifest: icon src '{src}' must be relative")
             else:
-                icon_file = (ROOT / src).resolve()
+                icon_file = (root / src).resolve()
                 if not icon_file.exists():
                     errors.append(f"manifest.webmanifest: missing icon file '{src}'")
 
-    sw_path = ROOT / "sw.js"
+    sw_path = root / "sw.js"
     if sw_path.exists():
         sw_text = sw_path.read_text(encoding="utf-8")
-        for match in re.finditer(r'["\'](/(?:assets|src|index\.html|manifest\.webmanifest)[^"\']*)["\']', sw_text):
+        app_ver_match = re.search(r"""const\s+APP_VERSION\s*=\s*['"]([^'"]+)['"]\s*;""", sw_text)
+        semver_re = re.compile(
+            r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
+            r"(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?"
+            r"(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$"
+        )
+        if not app_ver_match:
+            errors.append("sw.js: missing SemVer APP_VERSION constant")
+        elif not semver_re.match(app_ver_match.group(1)):
+            errors.append(
+                f"sw.js: APP_VERSION '{app_ver_match.group(1)}' must be valid SemVer (e.g. 0.1.0)"
+            )
+        if not re.search(r"""const\s+CACHE_VERSION\s*=""", sw_text):
+            errors.append("sw.js: missing CACHE_VERSION constant")
+        for match in re.finditer(
+            r'["\'](/(?:assets|src|sw\.js|index\.html|manifest\.webmanifest)[^"\']*)["\']',
+            sw_text,
+        ):
             errors.append(f"sw.js: root-anchored path '{match.group(1)}' must be relative './...'")
+
+        core_match = re.search(r"const\s+CORE_ASSETS\s*=\s*\[(.*?)\];", sw_text, re.DOTALL)
+        if core_match:
+            for entry in re.findall(r"""['"]([^'"]+)['"]""", core_match.group(1)):
+                if entry.startswith("/"):
+                    errors.append(f"sw.js: CORE_ASSETS entry '{entry}' must be relative './...'")
+                elif entry != "./":
+                    asset_file = (root / entry).resolve()
+                    if not asset_file.exists():
+                        errors.append(f"sw.js: CORE_ASSETS entry '{entry}' does not exist")
+
+    src_dir = root / "src"
+    if src_dir.exists():
+        root_asset_re = re.compile(
+            r"""['"](/(?:assets|src|sw\.js|index\.html|manifest\.webmanifest)[^'"]*)['"]"""
+        )
+        css_url_re = re.compile(r"""url\(\s*['"]?(/[^'")\s]+)['"]?\s*\)""")
+        for file_path in sorted(src_dir.rglob("*")):
+            if not file_path.is_file():
+                continue
+            rel = file_path.relative_to(root)
+            if file_path.suffix == ".js":
+                content = file_path.read_text(encoding="utf-8")
+                for match in root_asset_re.finditer(content):
+                    errors.append(f"{rel}: root-anchored path '{match.group(1)}' must be relative './...'")
+            elif file_path.suffix == ".css":
+                content = file_path.read_text(encoding="utf-8")
+                for match in css_url_re.finditer(content):
+                    errors.append(f"{rel}: root-anchored CSS url '{match.group(1)}' must be relative './...'")
+
+    nojekyll_path = root / ".nojekyll"
+    if not nojekyll_path.exists():
+        errors.append("Missing .nojekyll file required for GitHub Pages static serving")
+
+    robots_path = root / "robots.txt"
+    if not robots_path.exists():
+        errors.append("Missing robots.txt privacy file")
+    else:
+        robots_text = robots_path.read_text(encoding="utf-8")
+        if "Disallow: /" not in robots_text:
+            errors.append("robots.txt: expected 'Disallow: /' rule")
 
 
 def main() -> int:
