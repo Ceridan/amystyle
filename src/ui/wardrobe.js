@@ -2,6 +2,8 @@
  * Wardrobe Category Tabs, Palette Swatches, and Item Grid (UI-01)
  */
 
+import { createScrollRail } from './scroll-hints.js';
+
 const OPTIONAL_SINGLE_CATEGORIES = new Set([
   'hair',
   'dress',
@@ -87,12 +89,17 @@ export function mountWardrobeUI({ rootEl, pack, store, audio }) {
   tabsEl.setAttribute('role', 'tablist');
   tabsEl.setAttribute('aria-label', 'Wardrobe Categories');
 
+  const tabsRail = createScrollRail(tabsEl, {
+    className: 'scroll-rail--tabs',
+    label: 'wardrobe categories',
+  });
+
   const paletteBarEl = document.createElement('div');
   paletteBarEl.className = 'wardrobe-palette-bar';
   paletteBarEl.setAttribute('aria-label', 'Color Swatches');
   paletteBarEl.hidden = true;
 
-  headerEl.append(tabsEl, paletteBarEl);
+  headerEl.append(tabsRail.railEl, paletteBarEl);
 
   const gridWrapEl = document.createElement('div');
   gridWrapEl.className = 'wardrobe-grid-wrap';
@@ -105,6 +112,7 @@ export function mountWardrobeUI({ rootEl, pack, store, audio }) {
   rootEl.append(headerEl, gridWrapEl);
 
   function renderTabs() {
+    const prevScrollLeft = tabsEl.scrollLeft;
     tabsEl.innerHTML = '';
     for (const cat of pack.categories || []) {
       const btn = document.createElement('button');
@@ -131,11 +139,14 @@ export function mountWardrobeUI({ rootEl, pack, store, audio }) {
         activeCategoryId = cat.id;
         audio?.playPop?.();
         renderAll(store.getState());
-        btn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+        const activeBtn = tabsEl.querySelector(`.cat-tab[data-category-id="${cat.id}"]`);
+        activeBtn?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
         gridWrapEl.scrollTop = 0;
       });
       tabsEl.appendChild(btn);
     }
+    tabsEl.scrollLeft = prevScrollLeft;
+    tabsRail.update();
   }
 
   function renderPaletteBar(state) {
@@ -327,6 +338,7 @@ export function mountWardrobeUI({ rootEl, pack, store, audio }) {
       }
     },
     destroy() {
+      tabsRail.destroy();
       if (typeof unsubscribe === 'function') unsubscribe();
     },
   };
