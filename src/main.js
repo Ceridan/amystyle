@@ -61,6 +61,21 @@ function registerServiceWorker() {
             }
           });
         });
+
+        let lastUpdateCheck = Date.now();
+        const checkForUpdates = () => {
+          const now = Date.now();
+          if (now - lastUpdateCheck < 30_000) return;
+          lastUpdateCheck = now;
+          registration.update().catch(() => {});
+        };
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            checkForUpdates();
+          }
+        });
+        window.addEventListener('online', checkForUpdates);
       })
       .catch((err) => {
         console.warn('AmyDoll: service worker registration skipped:', err);
