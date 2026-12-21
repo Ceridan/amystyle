@@ -244,25 +244,23 @@ button:disabled {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
+  justify-content: flex-start;
   gap: 6px;
   width: 100%;
   padding: 6px 8px;
   overflow-x: auto;
   overflow-y: hidden;
+  overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
 
+.scroll-rail--toolbar:not(.is-overflowing) .stage-toolbar {
+  justify-content: center;
+}
+
 .stage-toolbar::-webkit-scrollbar {
   display: none;
-}
-
-.stage-toolbar > :first-child {
-  margin-left: auto;
-}
-
-.stage-toolbar > :last-child {
-  margin-right: auto;
 }
 
 .toolbar-btn {
@@ -502,10 +500,12 @@ button:disabled {
 .wardrobe-tabs {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 8px;
   width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
+  overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   padding: 2px 4px 4px;

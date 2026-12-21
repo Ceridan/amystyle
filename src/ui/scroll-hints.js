@@ -24,8 +24,11 @@ export function createScrollRail(scrollerEl, { className = '', label = 'menu' } 
 
   function update() {
     const maxScroll = Math.max(0, scrollerEl.scrollWidth - scrollerEl.clientWidth);
-    const hasLeft = scrollerEl.scrollLeft > 2;
-    const hasRight = maxScroll - scrollerEl.scrollLeft > 2;
+    const isOverflowing = maxScroll > 2;
+    const hasLeft = isOverflowing && scrollerEl.scrollLeft > 2;
+    const hasRight = isOverflowing && maxScroll - scrollerEl.scrollLeft > 2;
+
+    railEl.classList.toggle('is-overflowing', isOverflowing);
 
     leftBtn.classList.toggle('is-visible', hasLeft);
     leftBtn.tabIndex = hasLeft ? 0 : -1;
@@ -37,8 +40,11 @@ export function createScrollRail(scrollerEl, { className = '', label = 'menu' } 
   }
 
   function nudge(direction) {
+    const maxScroll = Math.max(0, scrollerEl.scrollWidth - scrollerEl.clientWidth);
+    if (maxScroll <= 0) return;
     const step = Math.max(120, Math.round(scrollerEl.clientWidth * 0.65));
-    scrollerEl.scrollBy({ left: direction * step, behavior: 'smooth' });
+    const target = Math.max(0, Math.min(maxScroll, scrollerEl.scrollLeft + direction * step));
+    scrollerEl.scrollTo({ left: target, behavior: 'smooth' });
   }
 
   leftBtn.addEventListener('click', () => nudge(-1));

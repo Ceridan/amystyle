@@ -32,71 +32,111 @@ function withTimeout(promise, ms) {
   return Promise.race([Promise.resolve(promise).catch(() => {}), delay(ms)]);
 }
 
+function waitForWindowLoad(maxMs = 1500) {
+  if (document.readyState === 'complete') return Promise.resolve();
+  return withTimeout(
+    new Promise((resolve) => window.addEventListener('load', resolve, { once: true })),
+    maxMs
+  );
+}
+
 /**
- * Waits until iPadOS standalone WebKit finishes its initial cold-launch viewport
- * scale/orientation snap before revealing centered splash artwork or the game.
+ * Pins the splash overlay directly to the current visualViewport rectangle so
+ * centered splash content can never appear off-center during iPadOS layout-viewport snaps.
  */
-function waitForStableViewport(quietMs = 150, maxMs = 1100) {
-  return new Promise((resolve) => {
-    let settled = false;
-    let quietTimer = null;
-    const vv = window.visualViewport;
-    let lastW = window.innerWidth;
-    let lastH = window.innerHeight;
+function syncSplashToVisualViewport() {
+  const splashEl = document.getElementById('splash-screen');
+  if (!splashEl || splashEl.dataset.dismissed === 'true') return;
+  const vv = window.visualViewport;
+  if (!vv || !vv.width || !vv.height) return;
+  splashEl.style.left = `${vv.offsetLeft}px`;
+  splashEl.style.top = `${vv.offsetTop}px`;
+  splashEl.style.width = `${vv.width}px`;
+  splashEl.style.height = `${vv.height}px`;
+  splashEl.style.right = 'auto';
+  splashEl.style.bottom = 'auto';
+}
 
-    function isScaleNormal() {
-      if (!vv || !Number.isFinite(vv.scale)) return true;
-      return Math.abs(vv.scale - 1) < 0.05;
-    }
+/**
+ * Waits until window.load and iPadOS standalone WebKit's cold-launch viewport
+ * scale/orientation snap finish before revealing centered splash artwork or the game.
+ */
+function waitForStableViewport(quietMs = 260, maxMs = 1600) {
+  return waitForWindowLoad(800).then(
+    () =>
+      new Promise((resolve) => {
+        let settled = false;
+        let quietTimer = null;
+        const vv = window.visualViewport;
+        let lastW = window.innerWidth;
+        let lastH = window.innerHeight;
+        const screenMax = Math.max(window.screen?.width || 0, window.screen?.height || 0);
 
-    function finish() {
-      if (settled) return;
-      settled = true;
-      clearTimeout(quietTimer);
-      clearTimeout(maxTimer);
-      window.removeEventListener('resize', onViewportChange);
-      if (vv) {
-        vv.removeEventListener('resize', onViewportChange);
-      }
-      resolve();
-    }
-
-    const maxTimer = setTimeout(finish, maxMs);
-
-    function scheduleQuietCheck() {
-      clearTimeout(quietTimer);
-      lastW = window.innerWidth;
-      lastH = window.innerHeight;
-      if (!isScaleNormal()) return;
-      quietTimer = setTimeout(() => {
-        if (window.innerWidth !== lastW || window.innerHeight !== lastH || !isScaleNormal()) {
-          scheduleQuietCheck();
-          return;
+        function isViewportNormal() {
+          if (vv && Number.isFinite(vv.scale) && Math.abs(vv.scale - 1) >= 0.05) {
+            return false;
+          }
+          if (vv && Number.isFinite(vv.width) && Math.abs(vv.width - window.innerWidth) > 24) {
+            return false;
+          }
+          if (screenMax > 0 && (window.innerWidth > screenMax + 24 || window.innerHeight > screenMax + 24)) {
+            return false;
+          }
+          return true;
         }
-        finish();
-      }, quietMs);
-    }
 
-    function onViewportChange() {
-      scheduleQuietCheck();
-    }
+        function finish() {
+          if (settled) return;
+          settled = true;
+          clearTimeout(quietTimer);
+          clearTimeout(maxTimer);
+          window.removeEventListener('resize', onViewportChange);
+          if (vv) {
+            vv.removeEventListener('resize', onViewportChange);
+          }
+          syncSplashToVisualViewport();
+          resolve();
+        }
 
-    window.addEventListener('resize', onViewportChange);
-    if (vv) {
-      vv.addEventListener('resize', onViewportChange);
-    }
+        const maxTimer = setTimeout(finish, maxMs);
 
-    nextAnimationFrame()
-      .then(() => nextAnimationFrame())
-      .then(() => {
-        if (!settled) scheduleQuietCheck();
-      });
-  });
+        function scheduleQuietCheck() {
+          clearTimeout(quietTimer);
+          lastW = window.innerWidth;
+          lastH = window.innerHeight;
+          syncSplashToVisualViewport();
+          if (!isViewportNormal()) return;
+          quietTimer = setTimeout(() => {
+            if (window.innerWidth !== lastW || window.innerHeight !== lastH || !isViewportNormal()) {
+              scheduleQuietCheck();
+              return;
+            }
+            finish();
+          }, quietMs);
+        }
+
+        function onViewportChange() {
+          scheduleQuietCheck();
+        }
+
+        window.addEventListener('resize', onViewportChange);
+        if (vv) {
+          vv.addEventListener('resize', onViewportChange);
+        }
+
+        nextAnimationFrame()
+          .then(() => nextAnimationFrame())
+          .then(() => {
+            if (!settled) scheduleQuietCheck();
+          });
+      })
+  );
 }
 
 function revealSplashContent() {
   const splashEl = document.getElementById('splash-screen');
   if (!splashEl || splashEl.dataset.dismissed === 'true') return 0;
+  syncSplashToVisualViewport();
   splashEl.classList.add('is-ready');
   return performance.now();
 }
@@ -379,6 +419,8 @@ function mountAboutModal({ modalEl, audio, swController }) {
 
 function showBootError(err) {
   console.error('AmyStyle failed to start:', err);
+  window.removeEventListener('resize', onSplashViewportResize);
+  if (vv) vv.removeEventListener('resize', onSplashViewportResize);
   dismissSplashScreen();
   const appEl = document.getElementById('app');
   if (!appEl) return;
@@ -412,6 +454,12 @@ async function boot() {
   }
 
   const swController = registerServiceWorker();
+
+  // Keep splash centered against visualViewport if iPadOS resizes while splash is visible
+  const vv = window.visualViewport;
+  const onSplashViewportResize = () => syncSplashToVisualViewport();
+  window.addEventListener('resize', onSplashViewportResize);
+  if (vv) vv.addEventListener('resize', onSplashViewportResize);
 
   // Reveal the centered splash emblem only after iPadOS finishes its cold-launch viewport snap
   let splashShownAt = 0;
@@ -483,6 +531,8 @@ async function boot() {
     }
   }
 
+  window.removeEventListener('resize', onSplashViewportResize);
+  if (vv) vv.removeEventListener('resize', onSplashViewportResize);
   dismissSplashScreen();
 }
 

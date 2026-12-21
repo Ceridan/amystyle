@@ -140,7 +140,14 @@ export function mountWardrobeUI({ rootEl, pack, store, audio }) {
         audio?.playPop?.();
         renderAll(store.getState());
         const activeBtn = tabsEl.querySelector(`.cat-tab[data-category-id="${cat.id}"]`);
-        activeBtn?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+        if (activeBtn) {
+          const maxScroll = Math.max(0, tabsEl.scrollWidth - tabsEl.clientWidth);
+          const centeredLeft = activeBtn.offsetLeft - (tabsEl.clientWidth - activeBtn.offsetWidth) / 2;
+          tabsEl.scrollTo({
+            left: Math.max(0, Math.min(maxScroll, centeredLeft)),
+            behavior: 'smooth',
+          });
+        }
         gridWrapEl.scrollTop = 0;
       });
       tabsEl.appendChild(btn);
