@@ -88,7 +88,7 @@ export function createAudioEngine(options = { storageKey: 'amystyle_muted_v1' })
   }
 
   /**
-   * Soft warm bubble pop for clothes & color swatches.
+   * Soft warm bubble pop for tabs, color swatches, and UI buttons.
    */
   function playPop() {
     const ctx = ensureContext();
@@ -114,7 +114,7 @@ export function createAudioEngine(options = { storageKey: 'amystyle_muted_v1' })
   }
 
   /**
-   * Twinkling ascending fairy-tale arpeggio chime for dresses, randomize, and saving looks.
+   * Twinkling ascending fairy-tale arpeggio chime for equipping wardrobe items, randomize, and saving looks.
    */
   function playSparkle() {
     const ctx = ensureContext();
