@@ -1,8 +1,8 @@
-# AmyDoll — Repository Code Rules & Contracts
+# AmyStyle — Repository Code Rules & Contracts
 
 ## Stack & Portability Rules
 - **Zero-build vanilla web stack:** Native ES Modules (`<script type="module">`), modern CSS, and HTML5 Canvas. No Node.js, npm, or bundlers.
-- **Strictly relative `./` paths everywhere:** Never use root-anchored `/` paths in `index.html`, `manifest.webmanifest`, `sw.js`, `catalog.json`, or JS `fetch()` calls. The app must run identically at `http://localhost:8080/`, `https://<user>.github.io/amydoll/`, and `https://amydoll.pages.dev/`.
+- **Strictly relative `./` paths everywhere:** Never use root-anchored `/` paths in `index.html`, `manifest.webmanifest`, `sw.js`, `catalog.json`, or JS `fetch()` calls. The app must run identically at `http://localhost:8080/`, `https://<user>.github.io/amystyle/`, and `https://amystyle.pages.dev/`.
 - **Validation:** Every task must pass `python3 tools/validate_pack.py` (and `python3 tools/validate_pack.py --fragments` for `ART-*` tasks) before reporting done.
 - **No AI attribution:** Never add `Co-Authored-By` or "Generated with ..." trailers to commits.
 
@@ -62,7 +62,7 @@ export async function loadPack(packManifestUrl = './assets/packs/starter-disney/
 
 ### `src/engine/state.js`
 ```js
-export function createOutfitStore(pack, options = { storageKey: 'amydoll_state_v1' })
+export function createOutfitStore(pack, options = { storageKey: 'amystyle_state_v1' })
 // State shape:
 // {
 //   packId: string,
@@ -97,7 +97,7 @@ export function createStageRenderer(stageContainerEl, pack)
 
 ### `src/engine/audio.js`
 ```js
-export function createAudioEngine(options = { storageKey: 'amydoll_muted_v1' })
+export function createAudioEngine(options = { storageKey: 'amystyle_muted_v1' })
 // Returns:
 // { playPop(), playSparkle(), playMeow(), playShutter(), playUndo(), isMuted(), toggleMute() }
 ```

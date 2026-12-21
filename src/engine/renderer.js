@@ -1,5 +1,5 @@
 /**
- * AmyDoll Stage Renderer & PNG Compositor
+ * AmyStyle Stage Renderer & PNG Compositor
  * Renders layered inline SVGs (with scoped IDs and reactive CSS custom properties)
  * plus raster sprites, draggable pet container, stickers, and iPad-safe Canvas PNG export.
  */
@@ -454,7 +454,7 @@ export function createStageRenderer(stageContainerEl, pack, options = {}) {
             svgEl.setAttribute('aria-hidden', 'true');
           }
         } catch (err) {
-          console.warn(`AmyDoll renderer: failed to load SVG "${url}"`, err);
+          console.warn(`AmyStyle renderer: failed to load SVG "${url}"`, err);
           continue;
         }
       } else {
@@ -639,7 +639,7 @@ export function createStageRenderer(stageContainerEl, pack, options = {}) {
         ctx.drawImage(img, -boxW / 2, -boxH / 2, boxW, boxH);
         ctx.restore();
       } catch (err) {
-        console.warn(`AmyDoll export: skipping failed sprite "${url}"`, err);
+        console.warn(`AmyStyle export: skipping failed sprite "${url}"`, err);
       } finally {
         if (objectUrl) {
           URL.revokeObjectURL(objectUrl);

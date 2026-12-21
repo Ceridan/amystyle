@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate AmyDoll asset packs, sprite files, and relative-path portability."""
+"""Validate AmyStyle asset packs, sprite files, and relative-path portability."""
 
 from __future__ import annotations
 
@@ -304,7 +304,7 @@ def audit_relative_paths(errors: list[str], root: Path = ROOT) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Validate AmyDoll asset packs and PWA paths.")
+    parser = argparse.ArgumentParser(description="Validate AmyStyle asset packs and PWA paths.")
     parser.add_argument("--fragments", action="store_true", help="Also validate pack fragments/*.json")
     args = parser.parse_args()
 
