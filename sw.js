@@ -1,4 +1,4 @@
-const APP_VERSION = '0.1.5';
+const APP_VERSION = '0.1.6';
 const CACHE_VERSION = `amystyle-${APP_VERSION}`;
 
 const CORE_ASSETS = [
@@ -12,6 +12,7 @@ const CORE_ASSETS = [
   './src/engine/state.js',
   './src/engine/renderer.js',
   './src/engine/audio.js',
+  './src/ui/scroll-hints.js',
   './src/ui/stage.js',
   './src/ui/wardrobe.js',
   './src/ui/lookbook.js',

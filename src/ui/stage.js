@@ -2,6 +2,8 @@
  * Stage UI & Pointer Interaction Controller (UI-01)
  */
 
+import { createScrollRail } from './scroll-hints.js';
+
 const SPARKLE_GLYPHS = ['✨', '⭐', '💖', '🌸', '💫'];
 
 function clamp(val, min, max) {
@@ -176,6 +178,11 @@ export function mountStageUI({
     aboutCtrl.btn
   );
 
+  const toolbarRail = createScrollRail(toolbarEl, {
+    className: 'scroll-rail--toolbar',
+    label: 'stage actions',
+  });
+
   // Build stage frame + sparkle overlay
   const stageFrameEl = document.createElement('div');
   stageFrameEl.className = 'stage-frame';
@@ -185,7 +192,7 @@ export function mountStageUI({
   sparklesEl.setAttribute('aria-hidden', 'true');
 
   stageFrameEl.append(canvasWrap, sparklesEl);
-  rootEl.append(toolbarEl, stageFrameEl);
+  rootEl.append(toolbarRail.railEl, stageFrameEl);
 
   function triggerSparkleBurst(centerXPct = 50, centerYPct = 46, count = 8) {
     const wrapRect = canvasWrap.getBoundingClientRect();
@@ -419,6 +426,7 @@ export function mountStageUI({
     initialRenderPromise,
     triggerSparkleBurst,
     destroy() {
+      toolbarRail.destroy();
       if (typeof unsubscribe === 'function') unsubscribe();
     },
   };

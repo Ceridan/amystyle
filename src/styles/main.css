@@ -157,23 +157,112 @@ button:disabled {
 }
 
 /* ==========================================================================
+   Horizontal Scroll Rail & Edge Arrow Hints
+   ========================================================================== */
+
+.scroll-rail {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.scroll-rail--toolbar {
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border-rose);
+  box-shadow: 0 4px 14px rgba(124, 68, 114, 0.08);
+  overflow: hidden;
+  z-index: 20;
+  flex-shrink: 0;
+}
+
+.scroll-rail--tabs {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.scroll-hint {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.scroll-hint.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.scroll-hint--left {
+  left: 0;
+  justify-content: flex-start;
+  padding-left: 3px;
+  background: linear-gradient(to right, rgba(255, 248, 252, 0.96) 52%, rgba(255, 248, 252, 0));
+}
+
+.scroll-hint--right {
+  right: 0;
+  justify-content: flex-end;
+  padding-right: 3px;
+  background: linear-gradient(to left, rgba(255, 248, 252, 0.96) 52%, rgba(255, 248, 252, 0));
+}
+
+.scroll-hint-chevron {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(232, 93, 159, 0.35);
+  box-shadow: 0 2px 6px rgba(124, 68, 114, 0.16);
+  color: var(--accent-rose-deep);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scroll-hint:active .scroll-hint-chevron {
+  transform: scale(0.9);
+  background: var(--accent-rose-soft);
+}
+
+/* ==========================================================================
    Stage Toolbar & Canvas Frame
    ========================================================================== */
 
 .stage-toolbar {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  justify-content: center;
   gap: 6px;
   width: 100%;
   padding: 6px 8px;
-  border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid var(--border-rose);
-  box-shadow: 0 4px 14px rgba(124, 68, 114, 0.08);
-  z-index: 20;
-  flex-shrink: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.stage-toolbar::-webkit-scrollbar {
+  display: none;
+}
+
+.stage-toolbar > :first-child {
+  margin-left: auto;
+}
+
+.stage-toolbar > :last-child {
+  margin-right: auto;
 }
 
 .toolbar-btn {
@@ -189,6 +278,7 @@ button:disabled {
   align-items: center;
   justify-content: center;
   gap: 2px;
+  flex-shrink: 0;
   transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease, border-color 0.16s ease;
 }
 
@@ -413,11 +503,12 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 8px;
+  width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  padding: 2px 2px 4px;
+  padding: 2px 4px 4px;
 }
 
 .wardrobe-tabs::-webkit-scrollbar {
