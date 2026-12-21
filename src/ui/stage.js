@@ -385,7 +385,7 @@ export function mountStageUI({
     const outfitChanged = lastOutfitSig !== null && nextSig !== lastOutfitSig;
     lastOutfitSig = nextSig;
 
-    renderer?.render?.(state);
+    const renderPromise = Promise.resolve(renderer?.render?.(state));
     decorateStickers();
     syncDragVisuals();
 
@@ -395,13 +395,16 @@ export function mountStageUI({
     if (outfitChanged) {
       triggerSparkleBurst(50, 48, 7);
     }
+
+    return renderPromise;
   }
 
-  renderFromStore(store.getState());
+  const initialRenderPromise = renderFromStore(store.getState());
   const unsubscribe = store.subscribe(renderFromStore);
 
   return {
     stageCanvasEl: canvasWrap,
+    initialRenderPromise,
     triggerSparkleBurst,
     destroy() {
       if (typeof unsubscribe === 'function') unsubscribe();
