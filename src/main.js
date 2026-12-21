@@ -11,6 +11,69 @@ import { mountWardrobeUI } from './ui/wardrobe.js';
 import { mountLookbookUI } from './ui/lookbook.js';
 
 const DEFAULT_PACK_URL = './assets/packs/starter-disney/catalog.json';
+const MIN_SPLASH_MS = 380;
+
+function delay(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function nextAnimationFrame() {
+  return new Promise((resolve) => {
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => resolve());
+    } else {
+      setTimeout(resolve, 16);
+    }
+  });
+}
+
+function withTimeout(promise, ms) {
+  return Promise.race([Promise.resolve(promise).catch(() => {}), delay(ms)]);
+}
+
+function waitForImages(containerEl, maxMs = 1200) {
+  if (!containerEl) return Promise.resolve();
+  const viewportH = window.innerHeight || 900;
+  const imgs = Array.from(containerEl.querySelectorAll('img')).filter((img) => {
+    const rect = img.getBoundingClientRect();
+    return rect.bottom > 0 && rect.top < viewportH;
+  });
+  if (imgs.length === 0) return Promise.resolve();
+
+  const tasks = imgs.map((img) => {
+    if (img.complete && img.naturalWidth > 0) {
+      return typeof img.decode === 'function' ? img.decode().catch(() => {}) : Promise.resolve();
+    }
+    return new Promise((resolve) => {
+      const done = () => {
+        img.removeEventListener('load', done);
+        img.removeEventListener('error', done);
+        resolve();
+      };
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+    });
+  });
+
+  return withTimeout(Promise.all(tasks), maxMs);
+}
+
+function dismissSplashScreen() {
+  const splashEl = document.getElementById('splash-screen');
+  if (!splashEl || splashEl.dataset.dismissed === 'true') return;
+  splashEl.dataset.dismissed = 'true';
+  splashEl.setAttribute('aria-busy', 'false');
+  splashEl.classList.add('is-hiding');
+
+  const cleanup = () => {
+    if (splashEl.parentNode) {
+      splashEl.parentNode.removeChild(splashEl);
+    }
+  };
+
+  splashEl.addEventListener('transitionend', cleanup, { once: true });
+  setTimeout(cleanup, 450);
+}
 
 function registerServiceWorker() {
   if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) {
@@ -85,6 +148,7 @@ function registerServiceWorker() {
 
 function showBootError(err) {
   console.error('AmyStyle failed to start:', err);
+  dismissSplashScreen();
   const appEl = document.getElementById('app');
   if (!appEl) return;
   appEl.innerHTML = '';
@@ -106,6 +170,7 @@ function showBootError(err) {
 }
 
 async function boot() {
+  const bootStartMs = performance.now();
   const stagePanelEl = document.getElementById('stage-panel');
   const wardrobePanelEl = document.getElementById('wardrobe-panel');
   const lookbookModalEl = document.getElementById('lookbook-modal');
@@ -135,7 +200,7 @@ async function boot() {
     audio,
   });
 
-  mountStageUI({
+  const stageUI = mountStageUI({
     rootEl: stagePanelEl,
     stageCanvasEl,
     pack,
@@ -154,6 +219,24 @@ async function boot() {
   });
 
   registerServiceWorker();
+
+  // Wait for initial character SVGs, first wardrobe thumbnails, and layout frames to settle
+  await Promise.all([
+    withTimeout(stageUI.initialRenderPromise, 3500),
+    waitForImages(wardrobePanelEl, 1200),
+    document.fonts?.ready ? withTimeout(document.fonts.ready, 500) : Promise.resolve(),
+  ]);
+
+  // Let CSS container queries and aspect-ratio sizing finish laying out before revealing the stage
+  await nextAnimationFrame();
+  await nextAnimationFrame();
+
+  const elapsedMs = performance.now() - bootStartMs;
+  if (elapsedMs < MIN_SPLASH_MS) {
+    await delay(MIN_SPLASH_MS - elapsedMs);
+  }
+
+  dismissSplashScreen();
 }
 
 boot().catch(showBootError);
