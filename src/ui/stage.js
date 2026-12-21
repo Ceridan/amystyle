@@ -46,6 +46,7 @@ export function mountStageUI({
   audio,
   onOpenLookbook,
   onOpenPhoto,
+  onOpenAbout,
   stageCanvasEl,
 }) {
   if (!rootEl) throw new Error('mountStageUI requires rootEl');
@@ -154,6 +155,16 @@ export function mountStageUI({
   }
   syncSoundButton();
 
+  const aboutCtrl = createToolbarButton({
+    icon: 'ℹ️',
+    label: 'About',
+    title: 'About AmyStyle',
+    onClick: () => {
+      audio?.playPop?.();
+      onOpenAbout?.();
+    },
+  });
+
   toolbarEl.append(
     undoCtrl.btn,
     redoCtrl.btn,
@@ -161,7 +172,8 @@ export function mountStageUI({
     resetCtrl.btn,
     lookbookCtrl.btn,
     photoCtrl.btn,
-    soundCtrl.btn
+    soundCtrl.btn,
+    aboutCtrl.btn
   );
 
   // Build stage frame + sparkle overlay
