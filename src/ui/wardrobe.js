@@ -265,14 +265,6 @@ export function mountWardrobeUI({ rootEl, pack, store, audio }) {
       cardBtn.dataset.itemId = item.id;
       cardBtn.setAttribute('aria-pressed', String(isEquipped));
 
-      if (isEquipped) {
-        const badgeEl = document.createElement('span');
-        badgeEl.className = 'item-card-badge';
-        badgeEl.setAttribute('aria-hidden', 'true');
-        badgeEl.textContent = '✓';
-        cardBtn.appendChild(badgeEl);
-      }
-
       const thumbEl = document.createElement('div');
       thumbEl.className = `item-card-thumb${item.category === 'background' ? ' item-card-thumb--scene' : ''}`;
       thumbEl.dataset.category = item.category;
@@ -293,6 +285,14 @@ export function mountWardrobeUI({ rootEl, pack, store, audio }) {
       nameEl.textContent = item.name;
 
       cardBtn.append(thumbEl, nameEl);
+
+      if (isEquipped) {
+        const badgeEl = document.createElement('span');
+        badgeEl.className = 'item-card-badge';
+        badgeEl.setAttribute('aria-hidden', 'true');
+        badgeEl.textContent = '✓';
+        cardBtn.appendChild(badgeEl);
+      }
       cardBtn.addEventListener('click', () => {
         store.equipItem(item.id);
         if (item.category === 'pet') {

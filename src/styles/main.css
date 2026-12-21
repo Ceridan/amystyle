@@ -590,6 +590,7 @@ button:disabled {
   position: absolute;
   top: 7px;
   right: 7px;
+  z-index: 3;
   width: 24px;
   height: 24px;
   border-radius: 50%;
@@ -601,6 +602,7 @@ button:disabled {
   align-items: center;
   justify-content: center;
   box-shadow: 0 3px 8px rgba(232, 93, 159, 0.35);
+  pointer-events: none;
 }
 
 .item-card-thumb {
@@ -618,50 +620,87 @@ button:disabled {
 
 .item-card-thumb img {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
   pointer-events: none;
 }
 
-/* Category-aware framing so small items (shoes, tiaras, faces) fill their thumbnails cleanly */
+/* Category-aware framing using layout sizing (not transform: scale) so iPad Safari rasterizes SVGs at full Retina resolution */
 .item-card-thumb[data-category="face"] img {
-  transform: scale(4.2) translateY(29%);
+  width: 420%;
+  height: 420%;
+  left: -160%;
+  top: -38.2%;
 }
 .item-card-thumb[data-category="hair"] img {
-  transform: scale(2.15) translateY(20%);
+  width: 215%;
+  height: 215%;
+  left: -57.5%;
+  top: -14.5%;
 }
 .item-card-thumb[data-category="top"] img {
-  transform: scale(2.8) translateY(6%);
+  width: 280%;
+  height: 280%;
+  left: -90%;
+  top: -73.2%;
 }
 .item-card-thumb[data-category="bottom"] img {
-  transform: scale(2.2) translateY(-16%);
+  width: 220%;
+  height: 220%;
+  left: -60%;
+  top: -95.2%;
 }
 .item-card-thumb[data-category="dress"] img {
-  transform: scale(1.65) translateY(-11%);
+  width: 165%;
+  height: 165%;
+  left: -32.5%;
+  top: -50.65%;
 }
 .item-card-thumb[data-category="shoes"] img {
-  transform: scale(4.8) translateY(-38%);
+  width: 480%;
+  height: 480%;
+  left: -190%;
+  top: -372.4%;
 }
 .item-card-thumb[data-item-id="acc_tiara"] img,
 .item-card-thumb[data-item-id="acc_cat_ears"] img {
-  transform: scale(4.4) translateY(34%);
+  width: 440%;
+  height: 440%;
+  left: -170%;
+  top: -20.4%;
 }
 .item-card-thumb[data-item-id="acc_heart_glasses"] img {
-  transform: scale(4.8) translateY(29%);
+  width: 480%;
+  height: 480%;
+  left: -190%;
+  top: -50.8%;
 }
 .item-card-thumb[data-item-id="acc_fairy_wings"] img {
-  transform: scale(1.8) translateY(5%);
+  width: 180%;
+  height: 180%;
+  left: -40%;
+  top: -31%;
 }
 .item-card-thumb[data-item-id="acc_cat_purse"] img {
-  transform: scale(3.4) translate(-6%, -2%);
+  width: 340%;
+  height: 340%;
+  left: -140.4%;
+  top: -126.8%;
 }
 .item-card-thumb[data-category="pet_accessory"] img {
-  transform: scale(1.5) translateY(10%);
+  width: 150%;
+  height: 150%;
+  left: -25%;
+  top: -10%;
 }
 .item-card-thumb[data-item-id="pet_acc_scarf"] img {
-  transform: scale(1.7) translateY(-12%);
+  width: 170%;
+  height: 170%;
+  left: -35%;
+  top: -55.4%;
 }
 
 .item-card-thumb--scene {
