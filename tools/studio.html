@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>AmyStyle Alignment Studio</title>
+  <style>
+    :root {
+      --bg-page: #18141f;
+      --bg-panel: #221c2c;
+      --bg-card: #2a2336;
+      --bg-input: #17131e;
+      --border: #3d334f;
+      --border-strong: #5c4b75;
+      --accent: #eb6ca8;
+      --accent-hover: #f486ba;
+      --accent-soft: rgba(235, 108, 168, 0.16);
+      --mint: #5fd0a8;
+      --gold: #f5c443;
+      --text: #f7f1fa;
+      --text-muted: #b4a5c7;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-ui: "Quicksand", "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-page);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .studio-shell {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      min-height: 100vh;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+      padding: 12px 18px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: 6px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid rgba(235, 108, 168, 0.35);
+    }
+
+    .pack-loader {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 320px;
+      min-width: 240px;
+    }
+
+    .pack-loader input {
+      flex: 1;
+      min-width: 180px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .pack-loader input:focus,
+    select:focus,
+    input[type="number"]:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+
+    .segmented button {
+      padding: 6px 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .segmented button.is-active {
+      background: var(--accent);
+      color: #1a0f18;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #362d47;
+      border-color: var(--accent);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #1c0f19;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-subtle {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+
+    .pack-status {
+      font-size: 12px;
+      color: var(--mint);
+      white-space: nowrap;
+    }
+
+    .pack-status.is-error {
+      color: #ff7e97;
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(320px, 1fr) 410px;
+      min-height: 0;
+    }
+
+    /* Stage Pane */
+    .stage-pane {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 22px;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 7px 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .stage-frame-wrap {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 360px;
+    }
+
+    .stage-canvas {
+      position: relative;
+      height: min(74vh, 760px);
+      max-width: 100%;
+      aspect-ratio: 1024 / 1536;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      background: #fff7fb;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .stage-canvas.is-pet-mode {
+      height: min(64vh, 540px);
+      aspect-ratio: 420 / 420;
+    }
+
+    .stage-canvas.is-dragging {
+      cursor: grabbing;
+    }
+
+    .stage-canvas.has-checkerboard {
+      background-color: #f4eef8;
+      background-image:
+        linear-gradient(45deg, #e2d8ea 25%, transparent 25%),
+        linear-gradient(-45deg, #e2d8ea 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2d8ea 75%),
+        linear-gradient(-45deg, transparent 75%, #e2d8ea 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+
+    .stage-layers {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .studio-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .studio-sprite {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .studio-sprite svg,
+    .studio-sprite img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .guide-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .guide-overlay[hidden] {
+      display: none;
+    }
+
+    .stage-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stage-hud code {
+      font-family: var(--font-mono);
+      color: var(--gold);
+      background: var(--bg-panel);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    /* Inspector Pane */
+    .inspector {
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border);
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field.is-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    select,
+    input[type="number"] {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 12px;
+      font-family: inherit;
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 52px 1fr 74px;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slider-row label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .slider-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .slider-row input[type="number"] {
+      font-family: var(--font-mono);
+      text-align: right;
+      padding: 5px 7px;
+    }
+
+    .slider-readout {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-align: right;
+      color: var(--text-muted);
+    }
+
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .meta-pill {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+    }
+
+    .meta-pill.is-dirty {
+      color: var(--gold);
+      border-color: rgba(245, 196, 67, 0.45);
+    }
+
+    /* Local Sprite Dropzone */
+    .dropzone {
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: rgba(23, 19, 30, 0.65);
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .dropzone.is-dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .dropzone-actions {
+      margin-top: 6px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dropzone input[type="file"] {
+      display: none;
+    }
+
+    /* JSON Export */
+    .json-preview {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #e9ddfa;
+      max-height: 220px;
+      overflow: auto;
+      white-space: pre;
+    }
+
+    .export-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .export-actions .btn {
+      flex: 1 1 auto;
+    }
+
+    .feedback {
+      min-height: 18px;
+      font-size: 12px;
+      color: var(--mint);
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .inspector {
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+
+      .stage-canvas {
+        height: min(62vh, 580px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1 class="brand-title">AmyStyle Alignment Studio</h1>
+        <span class="badge">Parent Tool · Local Only</span>
+      </div>
+
+      <form id="pack-form" class="pack-loader">
+        <input
+          id="pack-url-input"
+          type="text"
+          value="../assets/packs/starter-disney/catalog.json"
+          aria-label="Relative pack catalog.json path"
+          spellcheck="false"
+        />
+        <button id="load-pack-btn" type="submit" class="btn btn-primary">Load Pack</button>
+      </form>
+
+      <div class="segmented" role="group" aria-label="Canvas mode">
+        <button id="mode-character-btn" type="button" class="is-active">Character (1024×1536)</button>
+        <button id="mode-pet-btn" type="button">Pet (420×420)</button>
+      </div>
+
+      <span id="pack-status" class="pack-status" role="status">Loading…</span>
+    </header>
+
+    <main class="workspace">
+      <section class="stage-pane" aria-label="Alignment Stage">
+        <div class="stage-toolbar">
+          <label class="toggle-label">
+            <input id="toggle-guides" type="checkbox" checked />
+            <span>Anatomical Guides</span>
+          </label>
+          <label class="toggle-label">
+            <input id="toggle-checker" type="checkbox" checked />
+            <span>Checkerboard</span>
+          </label>
+          <label class="toggle-label">
+            <input id="toggle-tint-preview" type="checkbox" checked />
+            <span>Default Palette Tint</span>
+          </label>
+          <button id="download-catalog-top-btn" type="button" class="btn">Download catalog.json</button>
+        </div>
+
+        <div class="stage-frame-wrap">
+          <div id="stage-canvas" class="stage-canvas has-checkerboard" tabindex="0" aria-label="Draggable alignment canvas">
+            <div id="stage-layers" class="stage-layers"></div>
+            <svg id="guide-overlay" class="guide-overlay" aria-hidden="true"></svg>
+          </div>
+        </div>
+
+        <div class="stage-hud">
+          <span>Drag stage or press <strong>Arrow</strong> keys (±1px) / <strong>Shift+Arrow</strong> (±10px)</span>
+          <code id="hud-coords">x: 0 · y: 0 · scale: 1.00</code>
+        </div>
+      </section>
+
+      <aside class="inspector" aria-label="Sprite Alignment Inspector">
+        <!-- Reference Base Layers -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Reference Base Layers</h2>
+          </div>
+
+          <div id="ref-character-controls" class="field-grid">
+            <div class="field">
+              <label for="ref-body">Base Body</label>
+              <select id="ref-body"></select>
+            </div>
+            <div class="field">
+              <label for="ref-face">Base Face</label>
+              <select id="ref-face"></select>
+            </div>
+            <div class="field">
+              <label for="ref-hair">Base Hair</label>
+              <select id="ref-hair"></select>
+            </div>
+            <div class="field">
+              <label for="ref-garment">Ref Garment</label>
+              <select id="ref-garment"></select>
+            </div>
+            <div class="field is-full">
+              <label for="ref-background">Ref Background</label>
+              <select id="ref-background"></select>
+            </div>
+          </div>
+
+          <div id="ref-pet-controls" class="field-grid" hidden>
+            <div class="field is-full">
+              <label for="ref-pet">Reference Pet</label>
+              <select id="ref-pet"></select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Active Item & Local Test File -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Item Being Aligned</h2>
+            <span id="modified-count-pill" class="meta-pill" hidden>0 modified</span>
+          </div>
+
+          <div class="field">
+            <label for="item-select">Pack Item</label>
+            <select id="item-select"></select>
+          </div>
+
+          <div id="item-meta" class="item-meta"></div>
+
+          <div id="local-dropzone" class="dropzone">
+            <div id="local-dropzone-text">Drop a local PNG / SVG / WebP sprite here to test-fit before adding to catalog.json</div>
+            <div class="dropzone-actions">
+              <label class="btn" for="local-file-input">Choose Local Sprite…</label>
+              <input id="local-file-input" type="file" accept=".png,.svg,.webp,image/png,image/svg+xml,image/webp" />
+              <button id="clear-local-btn" type="button" class="btn btn-subtle" hidden>Return to Pack Item</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Transform & Layer Inspector -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Transform &amp; Layer</h2>
+            <button id="reset-item-btn" type="button" class="btn btn-subtle">Reset Item</button>
+          </div>
+
+          <div class="slider-row">
+            <label for="range-x">X (px)</label>
+            <input id="range-x" type="range" min="-400" max="400" step="1" value="0" />
+            <input id="num-x" type="number" min="-400" max="400" step="1" value="0" />
+          </div>
+
+          <div class="slider-row">
+            <label for="range-y">Y (px)</label>
+            <input id="range-y" type="range" min="-400" max="400" step="1" value="0" />
+            <input id="num-y" type="number" min="-400" max="400" step="1" value="0" />
+          </div>
+
+          <div class="slider-row">
+            <label for="range-scale">Scale</label>
+            <input id="range-scale" type="range" min="0.25" max="2.50" step="0.01" value="1" />
+            <input id="num-scale" type="number" min="0.25" max="2.50" step="0.01" value="1" />
+          </div>
+
+          <div class="field">
+            <label for="layer-select">Z-Order Layer</label>
+            <select id="layer-select"></select>
+          </div>
+
+          <div class="slider-row">
+            <label for="range-opacity">Onion</label>
+            <input id="range-opacity" type="range" min="0.15" max="1" step="0.05" value="1" />
+            <span id="opacity-readout" class="slider-readout">100%</span>
+          </div>
+        </section>
+
+        <!-- JSON Export -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">JSON Export</h2>
+          </div>
+
+          <pre id="json-preview" class="json-preview">{}</pre>
+
+          <div class="export-actions">
+            <button id="copy-offset-btn" type="button" class="btn">Copy Offset JSON</button>
+            <button id="copy-item-btn" type="button" class="btn btn-primary">Copy Full Item JSON</button>
+            <button id="download-catalog-btn" type="button" class="btn">Download catalog.json</button>
+          </div>
+
+          <div id="export-feedback" class="feedback" role="status" aria-live="polite"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module">
+    import { loadPack } from '../src/engine/catalog.js';
+    import {
+      isSvgUrl,
+      scopeSvgIds,
+      getGlobalCssVars,
+      getSpriteCssVars,
+    } from '../src/engine/renderer.js';
+
+    const PET_LAYERS = new Set(['pet', 'pet_accessory']);
+    const SPLIT_LAYER_OPTION = '__keep_split__';
+
+    const el = {
+      packForm: document.getElementById('pack-form'),
+      packUrlInput: document.getElementById('pack-url-input'),
+      packStatus: document.getElementById('pack-status'),
+      modeCharBtn: document.getElementById('mode-character-btn'),
+      modePetBtn: document.getElementById('mode-pet-btn'),
+      toggleGuides: document.getElementById('toggle-guides'),
+      toggleChecker: document.getElementById('toggle-checker'),
+      toggleTint: document.getElementById('toggle-tint-preview'),
+      stageCanvas: document.getElementById('stage-canvas'),
+      stageLayers: document.getElementById('stage-layers'),
+      guideOverlay: document.getElementById('guide-overlay'),
+      hudCoords: document.getElementById('hud-coords'),
+      refCharControls: document.getElementById('ref-character-controls'),
+      refPetControls: document.getElementById('ref-pet-controls'),
+      refBody: document.getElementById('ref-body'),
+      refFace: document.getElementById('ref-face'),
+      refHair: document.getElementById('ref-hair'),
+      refGarment: document.getElementById('ref-garment'),
+      refBackground: document.getElementById('ref-background'),
+      refPet: document.getElementById('ref-pet'),
+      itemSelect: document.getElementById('item-select'),
+      itemMeta: document.getElementById('item-meta'),
+      modifiedCountPill: document.getElementById('modified-count-pill'),
+      localDropzone: document.getElementById('local-dropzone'),
+      localDropzoneText: document.getElementById('local-dropzone-text'),
+      localFileInput: document.getElementById('local-file-input'),
+      clearLocalBtn: document.getElementById('clear-local-btn'),
+      resetItemBtn: document.getElementById('reset-item-btn'),
+      rangeX: document.getElementById('range-x'),
+      numX: document.getElementById('num-x'),
+      rangeY: document.getElementById('range-y'),
+      numY: document.getElementById('num-y'),
+      rangeScale: document.getElementById('range-scale'),
+      numScale: document.getElementById('num-scale'),
+      layerSelect: document.getElementById('layer-select'),
+      rangeOpacity: document.getElementById('range-opacity'),
+      opacityReadout: document.getElementById('opacity-readout'),
+      jsonPreview: document.getElementById('json-preview'),
+      copyOffsetBtn: document.getElementById('copy-offset-btn'),
+      copyItemBtn: document.getElementById('copy-item-btn'),
+      downloadCatalogBtn: document.getElementById('download-catalog-btn'),
+      downloadCatalogTopBtn: document.getElementById('download-catalog-top-btn'),
+      exportFeedback: document.getElementById('export-feedback'),
+    };
+
+    const studio = {
+      pack: null,
+      rawCatalog: null,
+      mode: 'character', // 'character' | 'pet'
+      activeItemId: null,
+      originalItems: new Map(), // itemId -> deep clone of original raw item
+      editedItems: new Map(), // itemId -> deep clone of modified raw item
+      refs: {
+        body: '',
+        face: '',
+        hair: '',
+        garment: '',
+        background: '',
+        pet: '',
+      },
+      localSprite: null, // { name, url, isSvg, svgText, layer, offset }
+      onionOpacity: 1,
+      svgCache: new Map(),
+      renderSeq: 0,
+      drag: null,
+    };
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function clamp(val, min, max) {
+      return Math.min(max, Math.max(min, val));
+    }
+
+    function round2(val) {
+      return Math.round(val * 100) / 100;
+    }
+
+    function showFeedback(message) {
+      el.exportFeedback.textContent = message;
+      clearTimeout(showFeedback._timer);
+      showFeedback._timer = setTimeout(() => {
+        el.exportFeedback.textContent = '';
+      }, 2600);
+    }
+
+    function isPetItem(item) {
+      if (!item) return false;
+      if (item.category === 'pet' || item.category === 'pet_accessory') return true;
+      return Object.keys(item.layers || {}).some((l) => PET_LAYERS.has(l));
+    }
+
+    function getCanvasDims() {
+      if (studio.mode === 'pet') {
+        return {
+          w: studio.pack?.petCanvas?.width || 420,
+          h: studio.pack?.petCanvas?.height || 420,
+        };
+      }
+      return {
+        w: studio.pack?.canvas?.width || 1024,
+        h: studio.pack?.canvas?.height || 1536,
+      };
+    }
+
+    function getPreviewState() {
+      const colors = el.toggleTint.checked
+        ? { ...(studio.pack?.defaultOutfit?.colors || {}) }
+        : {};
+      return { colors };
+    }
+
+    function getEffectiveItem(itemId) {
+      if (!itemId) return null;
+      return studio.editedItems.get(itemId) || studio.originalItems.get(itemId) || null;
+    }
+
+    function isItemModified(itemId) {
+      const orig = studio.originalItems.get(itemId);
+      const edited = studio.editedItems.get(itemId);
+      if (!orig || !edited) return false;
+      return JSON.stringify(orig) !== JSON.stringify(edited);
+    }
+
+    function getOrStartEdit(itemId) {
+      if (!studio.editedItems.has(itemId)) {
+        const orig = studio.originalItems.get(itemId);
+        if (!orig) return null;
+        studio.editedItems.set(itemId, deepClone(orig));
+      }
+      return studio.editedItems.get(itemId);
+    }
+
+    function cleanupIfUnchanged(itemId) {
+      if (!isItemModified(itemId)) {
+        studio.editedItems.delete(itemId);
+      }
+    }
+
+    function getActiveWorkingObject() {
+      if (studio.localSprite) {
+        return {
+          id: `custom_${studio.localSprite.name.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '').toLowerCase() || 'sprite'}`,
+          category: studio.mode === 'pet' ? 'pet_accessory' : 'accessory',
+          name: studio.localSprite.name,
+          layers: { [studio.localSprite.layer]: `sprites/custom/${studio.localSprite.name}` },
+          tintable: false,
+          offset: { ...studio.localSprite.offset },
+        };
+      }
+      return getEffectiveItem(studio.activeItemId);
+    }
+
+    /* ---------- Anatomical Guide Overlay (exact AGENTS.md coordinates) ---------- */
+    function renderGuideOverlay() {
+      const svg = el.guideOverlay;
+      svg.hidden = !el.toggleGuides.checked;
+      if (svg.hidden) return;
+
+      if (studio.mode === 'pet') {
+        svg.setAttribute('viewBox', '0 0 420 420');
+        svg.innerHTML = `
+          <g fill="none" font-family="ui-monospace, monospace" font-size="10">
+            <line x1="210" y1="0" x2="210" y2="420" stroke="#eb6ca8" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.85" />
+            <ellipse cx="210" cy="165" rx="75" ry="65" stroke="#00b4d8" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.85" />
+            <line x1="0" y1="100" x2="420" y2="100" stroke="#00b4d8" stroke-width="1" stroke-dasharray="4 4" opacity="0.65" />
+            <text x="8" y="96" fill="#0077b6" font-weight="700">Head Top y=100</text>
+            <line x1="0" y1="165" x2="420" y2="165" stroke="#00b4d8" stroke-width="1" stroke-dasharray="4 4" opacity="0.7" />
+            <text x="8" y="161" fill="#0077b6" font-weight="700">Eyes y=165</text>
+            <circle cx="178" cy="165" r="4" fill="#00b4d8" opacity="0.85" />
+            <circle cx="242" cy="165" r="4" fill="#00b4d8" opacity="0.85" />
+            <circle cx="148" cy="88" r="6" stroke="#9b72ea" stroke-width="1.5" />
+            <circle cx="272" cy="88" r="6" stroke="#9b72ea" stroke-width="1.5" />
+            <circle cx="265" cy="96" r="4" fill="#eb6ca8" />
+            <text x="278" y="99" fill="#b5176c" font-weight="700">Bow (265,96)</text>
+            <circle cx="210" cy="86" r="4" fill="#e6a800" />
+            <text x="158" y="76" fill="#9a6b00" font-weight="700">Crown (210,86)</text>
+            <line x1="0" y1="236" x2="420" y2="236" stroke="#e0485a" stroke-width="1.2" stroke-dasharray="5 3" opacity="0.8" />
+            <text x="8" y="232" fill="#b32437" font-weight="700">Collar y=236</text>
+            <line x1="0" y1="246" x2="420" y2="246" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3" opacity="0.7" />
+            <text x="320" y="260" fill="#b45309" font-weight="700">Scarf y=246</text>
+            <line x1="0" y1="385" x2="420" y2="385" stroke="#10b981" stroke-width="1.5" opacity="0.9" />
+            <text x="8" y="379" fill="#047857" font-weight="700">Paws Floor y=385</text>
+          </g>
+        `;
+        return;
+      }
+
+      svg.setAttribute('viewBox', '0 0 1024 1536');
+      const hLines = [
+        { y: 185, label: 'Crown y=185', color: '#0096c7' },
+        { y: 320, label: 'Eyes y=320', color: '#0096c7' },
+        { y: 388, label: 'Mouth y=388', color: '#6b7280' },
+        { y: 440, label: 'Chin y=440', color: '#0096c7' },
+        { y: 505, label: 'Shoulders y=505', color: '#9b72ea' },
+        { y: 708, label: 'Waist y=708', color: '#eb6ca8' },
+        { y: 825, label: 'Hips y=825', color: '#eb6ca8' },
+        { y: 1110, label: 'Knees y=1110', color: '#d97706' },
+        { y: 1348, label: 'Ankles y=1348', color: '#d97706' },
+        { y: 1425, label: 'Floor y=1425', color: '#10b981' },
+      ];
+
+      const linesMarkup = hLines
+        .map(
+          (g) => `
+          <line x1="0" y1="${g.y}" x2="1024" y2="${g.y}" stroke="${g.color}" stroke-width="2" stroke-dasharray="10 8" opacity="0.72" />
+          <rect x="14" y="${g.y - 26}" width="196" height="22" rx="5" fill="rgba(24,20,31,0.72)" />
+          <text x="22" y="${g.y - 10}" fill="#ffffff" font-size="16" font-weight="700">${g.label}</text>
+        `
+        )
+        .join('');
+
+      svg.innerHTML = `
+        <g fill="none" font-family="ui-monospace, monospace">
+          <line x1="512" y1="0" x2="512" y2="1536" stroke="#eb6ca8" stroke-width="2.2" stroke-dasharray="12 8" opacity="0.82" />
+          ${linesMarkup}
+          <!-- Head oval & eye centers -->
+          <ellipse cx="512" cy="315" rx="107.5" ry="127" stroke="#00b4d8" stroke-width="2.5" stroke-dasharray="8 6" opacity="0.85" />
+          <circle cx="466" cy="320" r="8" fill="#00b4d8" opacity="0.85" />
+          <circle cx="558" cy="320" r="8" fill="#00b4d8" opacity="0.85" />
+          <!-- Torso reference brackets (shoulders, waist, hips) -->
+          <line x1="404" y1="505" x2="620" y2="505" stroke="#9b72ea" stroke-width="4" opacity="0.9" />
+          <line x1="442" y1="708" x2="582" y2="708" stroke="#eb6ca8" stroke-width="4" opacity="0.9" />
+          <line x1="414" y1="825" x2="610" y2="825" stroke="#eb6ca8" stroke-width="4" opacity="0.9" />
+          <!-- A-pose arms -->
+          <polyline points="408,515 354,688 318,845 304,912" stroke="#f59e0b" stroke-width="3.5" opacity="0.9" />
+          <polyline points="616,515 670,688 706,845 720,912" stroke="#f59e0b" stroke-width="3.5" opacity="0.9" />
+          <circle cx="408" cy="515" r="7" fill="#f59e0b" />
+          <circle cx="354" cy="688" r="7" fill="#f59e0b" />
+          <circle cx="318" cy="845" r="7" fill="#f59e0b" />
+          <circle cx="304" cy="912" r="7" fill="#f59e0b" />
+          <circle cx="616" cy="515" r="7" fill="#f59e0b" />
+          <circle cx="670" cy="688" r="7" fill="#f59e0b" />
+          <circle cx="706" cy="845" r="7" fill="#f59e0b" />
+          <circle cx="720" cy="912" r="7" fill="#f59e0b" />
+          <!-- Knees & ankles -->
+          <circle cx="456" cy="1110" r="8" fill="#d97706" />
+          <circle cx="568" cy="1110" r="8" fill="#d97706" />
+          <circle cx="458" cy="1348" r="8" fill="#10b981" />
+          <circle cx="566" cy="1348" r="8" fill="#10b981" />
+        </g>
+      `;
+    }
+
+    /* ---------- SVG Fetch Cache ---------- */
+    function fetchSvgText(url) {
+      if (studio.svgCache.has(url)) {
+        return studio.svgCache.get(url);
+      }
+      const promise = fetch(url)
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+          return res.text();
+        })
+        .catch((err) => {
+          studio.svgCache.delete(url);
+          throw err;
+        });
+      studio.svgCache.set(url, promise);
+      return promise;
+    }
+
+    /* ---------- Stage Rendering (100% parity with src/engine/renderer.js) ---------- */
+    function applyTransform(node, offset, refW, refH) {
+      const x = Number.isFinite(offset?.x) ? offset.x : 0;
+      const y = Number.isFinite(offset?.y) ? offset.y : 0;
+      const scale = Number.isFinite(offset?.scale) && offset.scale > 0 ? offset.scale : 1;
+      if (x === 0 && y === 0 && scale === 1) {
+        node.style.transform = '';
+        node.style.transformOrigin = '';
+      } else {
+        const xPct = (x / refW) * 100;
+        const yPct = (y / refH) * 100;
+        node.style.transform = `translate(${xPct}%, ${yPct}%) scale(${scale})`;
+        node.style.transformOrigin = 'center center';
+      }
+    }
+
+    function applyCssVars(node, vars) {
+      for (const [prop, val] of Object.entries(vars)) {
+        node.style.setProperty(prop, val);
+      }
+    }
+
+    function buildRenderList() {
+      const pack = studio.pack;
+      if (!pack) return [];
+
+      const activeItem = studio.localSprite ? null : getEffectiveItem(studio.activeItemId);
+      const activeCategory = activeItem?.category || null;
+      const entries = [];
+
+      if (studio.mode === 'pet') {
+        const refPet = studio.refs.pet ? getEffectiveItem(studio.refs.pet) : null;
+        if (refPet && (!activeItem || refPet.id !== activeItem.id) && activeCategory !== 'pet') {
+          entries.push({ item: refPet, isActive: false });
+        }
+      } else {
+        const refIds = [
+          { cat: 'background', id: studio.refs.background },
+          { cat: 'body', id: studio.refs.body },
+          { cat: 'face', id: studio.refs.face },
+          { cat: 'hair', id: studio.refs.hair },
+          { cat: 'garment', id: studio.refs.garment },
+        ];
+        for (const ref of refIds) {
+          if (!ref.id) continue;
+          const item = getEffectiveItem(ref.id);
+          if (!item) continue;
+          if (activeItem && item.id === activeItem.id) continue;
+          // Avoid stacking a reference item of the same exclusive slot as the active item
+          if (activeCategory && ref.cat === activeCategory) continue;
+          if (
+            ref.cat === 'garment' &&
+            activeCategory &&
+            ['dress', 'top', 'bottom', 'my_designs'].includes(activeCategory) &&
+            item.category === activeCategory
+          ) {
+            continue;
+          }
+          entries.push({ item, isActive: false });
+        }
+      }
+
+      if (studio.localSprite) {
+        entries.push({
+          localSprite: studio.localSprite,
+          isActive: true,
+        });
+      } else if (activeItem) {
+        entries.push({ item: activeItem, isActive: true });
+      }
+
+      return entries;
+    }
+
+    async function renderStage() {
+      const pack = studio.pack;
+      if (!pack) return;
+
+      studio.renderSeq += 1;
+      const seq = studio.renderSeq;
+      const { w: refW, h: refH } = getCanvasDims();
+      const previewState = getPreviewState();
+      const allowedLayers =
+        studio.mode === 'pet'
+          ? pack.layers.filter((l) => PET_LAYERS.has(l))
+          : pack.layers.filter((l) => !PET_LAYERS.has(l) && l !== 'stickers');
+
+      const byLayer = new Map(allowedLayers.map((l) => [l, []]));
+
+      for (const entry of buildRenderList()) {
+        if (entry.localSprite) {
+          const ls = entry.localSprite;
+          if (byLayer.has(ls.layer)) {
+            byLayer.get(ls.layer).push({
+              isActive: true,
+              isLocal: true,
+              id: 'local_sprite',
+              layerName: ls.layer,
+              url: ls.url,
+              isSvg: ls.isSvg,
+              svgText: ls.svgText,
+              offset: ls.offset,
+              cssVars: getGlobalCssVars(previewState),
+            });
+          }
+          continue;
+        }
+
+        const item = entry.item;
+        for (const [layerName, relPath] of Object.entries(item.layers || {})) {
+          if (!byLayer.has(layerName) || !relPath) continue;
+          const url = pack.resolveAssetUrl(relPath);
+          if (!url) continue;
+          byLayer.get(layerName).push({
+            isActive: entry.isActive,
+            isLocal: false,
+            id: item.id,
+            name: item.name,
+            layerName,
+            url,
+            isSvg: isSvgUrl(url),
+            offset: item.offset,
+            cssVars: getSpriteCssVars(item, previewState),
+          });
+        }
+      }
+
+      // Preload any needed SVG texts in parallel before updating DOM to avoid flicker
+      const svgJobs = [];
+      for (const list of byLayer.values()) {
+        for (const sp of list) {
+          if (sp.isSvg && !sp.isLocal) {
+            svgJobs.push(
+              fetchSvgText(sp.url)
+                .then((txt) => {
+                  sp.svgText = txt;
+                })
+                .catch((err) => {
+                  console.warn('Studio failed to load SVG:', sp.url, err);
+                  sp.svgText = null;
+                })
+            );
+          }
+        }
+      }
+      await Promise.all(svgJobs);
+      if (seq !== studio.renderSeq) return;
+
+      const frag = document.createDocumentFragment();
+      applyCssVars(el.stageLayers, getGlobalCssVars(previewState));
+
+      for (const layerName of allowedLayers) {
+        const layerEl = document.createElement('div');
+        layerEl.className = `studio-layer studio-layer--${layerName}`;
+        layerEl.dataset.layer = layerName;
+
+        for (const sp of byLayer.get(layerName) || []) {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'studio-sprite';
+          wrapper.dataset.itemId = sp.id;
+          wrapper.dataset.layer = layerName;
+          applyCssVars(wrapper, sp.cssVars);
+          applyTransform(wrapper, sp.offset, refW, refH);
+          if (sp.isActive) {
+            wrapper.style.opacity = String(studio.onionOpacity);
+          }
+
+          if (sp.isSvg && sp.svgText) {
+            wrapper.innerHTML = scopeSvgIds(sp.svgText, `studio_${sp.id}_${layerName}`);
+            const svgEl = wrapper.querySelector('svg');
+            if (svgEl) {
+              svgEl.style.width = '100%';
+              svgEl.style.height = '100%';
+              svgEl.style.display = 'block';
+            }
+          } else if (!sp.isSvg) {
+            const img = document.createElement('img');
+            img.src = sp.url;
+            img.alt = sp.name || sp.id;
+            img.draggable = false;
+            wrapper.appendChild(img);
+          }
+
+          layerEl.appendChild(wrapper);
+        }
+
+        frag.appendChild(layerEl);
+      }
+
+      el.stageLayers.innerHTML = '';
+      el.stageLayers.appendChild(frag);
+    }
+
+    /* ---------- Inspector Sync ---------- */
+    function populateSelect(selectEl, items, { allowNone = true, noneLabel = '— None —' } = {}) {
+      selectEl.innerHTML = '';
+      if (allowNone) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = noneLabel;
+        selectEl.appendChild(opt);
+      }
+      for (const item of items) {
+        const opt = document.createElement('option');
+        opt.value = item.id;
+        opt.textContent = `${item.name} (${item.id})`;
+        selectEl.appendChild(opt);
+      }
+    }
+
+    function populateReferenceControls() {
+      const pack = studio.pack;
+      if (!pack) return;
+      const byCat = (cat) => pack.itemsByCategory.get(cat) || [];
+
+      populateSelect(el.refBody, byCat('body'));
+      populateSelect(el.refFace, byCat('face'));
+      populateSelect(el.refHair, byCat('hair'));
+      populateSelect(el.refGarment, [
+        ...byCat('dress'),
+        ...byCat('top'),
+        ...byCat('bottom'),
+      ]);
+      populateSelect(el.refBackground, byCat('background'));
+      populateSelect(el.refPet, byCat('pet'));
+
+      const defEq = pack.defaultOutfit?.equipped || {};
+      studio.refs.body = defEq.body || byCat('body')[0]?.id || '';
+      studio.refs.face = defEq.face || byCat('face')[0]?.id || '';
+      studio.refs.hair = defEq.hair || byCat('hair')[0]?.id || '';
+      studio.refs.garment = '';
+      studio.refs.background = '';
+      studio.refs.pet = defEq.pet || byCat('pet')[0]?.id || '';
+
+      el.refBody.value = studio.refs.body;
+      el.refFace.value = studio.refs.face;
+      el.refHair.value = studio.refs.hair;
+      el.refGarment.value = studio.refs.garment;
+      el.refBackground.value = studio.refs.background;
+      el.refPet.value = studio.refs.pet;
+    }
+
+    function populateItemDropdown() {
+      const pack = studio.pack;
+      if (!pack) return;
+      const prevValue = studio.activeItemId;
+      el.itemSelect.innerHTML = '';
+
+      const filteredCats = pack.categories.filter((cat) => {
+        const list = pack.itemsByCategory.get(cat.id) || [];
+        if (list.length === 0) return false;
+        const catIsPet = cat.id === 'pet' || cat.id === 'pet_accessory';
+        return studio.mode === 'pet' ? catIsPet : !catIsPet;
+      });
+
+      let firstId = null;
+      for (const cat of filteredCats) {
+        const group = document.createElement('optgroup');
+        group.label = `${cat.icon ? `${cat.icon} ` : ''}${cat.label}`;
+        for (const item of pack.itemsByCategory.get(cat.id) || []) {
+          if (!firstId) firstId = item.id;
+          const opt = document.createElement('option');
+          opt.value = item.id;
+          const dirtyPrefix = isItemModified(item.id) ? '● ' : '';
+          opt.textContent = `${dirtyPrefix}${item.name} (${item.id})`;
+          group.appendChild(opt);
+        }
+        el.itemSelect.appendChild(group);
+      }
+
+      const validIds = new Set(
+        Array.from(el.itemSelect.options).map((o) => o.value)
+      );
+      studio.activeItemId = validIds.has(prevValue) ? prevValue : firstId;
+      if (studio.activeItemId) {
+        el.itemSelect.value = studio.activeItemId;
+      }
+
+      updateModifiedBadge();
+    }
+
+    function updateModifiedBadge() {
+      let count = 0;
+      for (const id of studio.editedItems.keys()) {
+        if (isItemModified(id)) count += 1;
+      }
+      el.modifiedCountPill.hidden = count === 0;
+      el.modifiedCountPill.textContent = `${count} modified`;
+      el.modifiedCountPill.classList.toggle('is-dirty', count > 0);
+
+      // Update modified dots in dropdown labels without rebuilding DOM
+      for (const opt of el.itemSelect.options) {
+        const item = studio.pack?.itemsById.get(opt.value);
+        if (!item) continue;
+        const dirtyPrefix = isItemModified(item.id) ? '● ' : '';
+        opt.textContent = `${dirtyPrefix}${item.name} (${item.id})`;
+      }
+    }
+
+    function populateLayerDropdown(activeObj) {
+      const pack = studio.pack;
+      if (!pack) return;
+      el.layerSelect.innerHTML = '';
+
+      const availableLayers = pack.layers.filter((l) => l !== 'stickers');
+      const layerKeys = Object.keys(activeObj?.layers || {});
+      const isSplit = !studio.localSprite && layerKeys.length > 1;
+
+      if (isSplit) {
+        const splitOpt = document.createElement('option');
+        splitOpt.value = SPLIT_LAYER_OPTION;
+        splitOpt.textContent = `Split layers (${layerKeys.join(' + ')})`;
+        el.layerSelect.appendChild(splitOpt);
+      }
+
+      for (const layerName of availableLayers) {
+        const opt = document.createElement('option');
+        opt.value = layerName;
+        opt.textContent = layerName;
+        el.layerSelect.appendChild(opt);
+      }
+
+      if (studio.localSprite) {
+        el.layerSelect.value = studio.localSprite.layer;
+      } else if (isSplit) {
+        el.layerSelect.value = SPLIT_LAYER_OPTION;
+      } else if (layerKeys[0]) {
+        el.layerSelect.value = layerKeys[0];
+      }
+    }
+
+    function syncInspectorUI() {
+      const activeObj = getActiveWorkingObject();
+      const off = activeObj?.offset || { x: 0, y: 0, scale: 1 };
+      const x = Math.round(Number(off.x) || 0);
+      const y = Math.round(Number(off.y) || 0);
+      const scale = round2(Number(off.scale) || 1);
+
+      el.rangeX.value = String(clamp(x, -400, 400));
+      el.numX.value = String(x);
+      el.rangeY.value = String(clamp(y, -400, 400));
+      el.numY.value = String(y);
+      el.rangeScale.value = String(clamp(scale, 0.25, 2.5));
+      el.numScale.value = scale.toFixed(2);
+      el.hudCoords.textContent = `x: ${x} · y: ${y} · scale: ${scale.toFixed(2)}`;
+
+      populateLayerDropdown(activeObj);
+
+      el.itemMeta.innerHTML = '';
+      if (studio.localSprite) {
+        el.itemMeta.innerHTML = `
+          <span class="meta-pill is-dirty">Local Preview</span>
+          <span class="meta-pill">${studio.localSprite.name}</span>
+          <span class="meta-pill">layer: ${studio.localSprite.layer}</span>
+        `;
+      } else if (activeObj) {
+        const layersList = Object.keys(activeObj.layers || {}).join(', ');
+        const dirtyTag = isItemModified(activeObj.id)
+          ? '<span class="meta-pill is-dirty">Modified</span>'
+          : '';
+        el.itemMeta.innerHTML = `
+          ${dirtyTag}
+          <span class="meta-pill">${activeObj.id}</span>
+          <span class="meta-pill">cat: ${activeObj.category}</span>
+          <span class="meta-pill">layer: ${layersList}</span>
+        `;
+      }
+
+      el.jsonPreview.textContent = activeObj ? JSON.stringify(activeObj, null, 2) : '{}';
+      updateModifiedBadge();
+    }
+
+    function applyOffsetUpdate(nextX, nextY, nextScale) {
+      const x = Math.round(clamp(Number(nextX) || 0, -400, 400));
+      const y = Math.round(clamp(Number(nextY) || 0, -400, 400));
+      const scale = round2(clamp(Number(nextScale) || 1, 0.25, 2.5));
+
+      if (studio.localSprite) {
+        studio.localSprite.offset = { x, y, scale };
+      } else if (studio.activeItemId) {
+        const editable = getOrStartEdit(studio.activeItemId);
+        if (!editable) return;
+        editable.offset = { x, y, scale };
+        cleanupIfUnchanged(studio.activeItemId);
+      }
+
+      syncInspectorUI();
+      renderStage();
+    }
+
+    function applyLayerChange(targetLayer) {
+      if (!targetLayer) return;
+
+      if (studio.localSprite) {
+        studio.localSprite.layer = targetLayer;
+        syncInspectorUI();
+        renderStage();
+        return;
+      }
+
+      if (!studio.activeItemId) return;
+      const orig = studio.originalItems.get(studio.activeItemId);
+      if (!orig) return;
+
+      const editable = getOrStartEdit(studio.activeItemId);
+      if (targetLayer === SPLIT_LAYER_OPTION) {
+        editable.layers = deepClone(orig.layers);
+      } else {
+        const existingPaths = Object.values(editable.layers || {});
+        const primaryPath = existingPaths[0] || Object.values(orig.layers || {})[0];
+        if (primaryPath) {
+          editable.layers = { [targetLayer]: primaryPath };
+        }
+      }
+
+      cleanupIfUnchanged(studio.activeItemId);
+      syncInspectorUI();
+      renderStage();
+    }
+
+    function resetActiveItem() {
+      if (studio.localSprite) {
+        studio.localSprite.offset = { x: 0, y: 0, scale: 1 };
+        syncInspectorUI();
+        renderStage();
+        showFeedback('Reset local sprite offset.');
+        return;
+      }
+      if (!studio.activeItemId) return;
+      studio.editedItems.delete(studio.activeItemId);
+      syncInspectorUI();
+      renderStage();
+      showFeedback(`Reset ${studio.activeItemId} to loaded catalog values.`);
+    }
+
+    function setMode(nextMode) {
+      studio.mode = nextMode === 'pet' ? 'pet' : 'character';
+      el.modeCharBtn.classList.toggle('is-active', studio.mode === 'character');
+      el.modePetBtn.classList.toggle('is-active', studio.mode === 'pet');
+      el.stageCanvas.classList.toggle('is-pet-mode', studio.mode === 'pet');
+      el.refCharControls.hidden = studio.mode === 'pet';
+      el.refPetControls.hidden = studio.mode !== 'pet';
+
+      if (studio.localSprite) {
+        const validForMode = studio.mode === 'pet' ? PET_LAYERS.has(studio.localSprite.layer) : !PET_LAYERS.has(studio.localSprite.layer);
+        if (!validForMode) {
+          studio.localSprite.layer = studio.mode === 'pet' ? 'pet_accessory' : 'accessory';
+        }
+      }
+
+      populateItemDropdown();
+      renderGuideOverlay();
+      syncInspectorUI();
+      renderStage();
+    }
+
+    /* ---------- Pack Loading ---------- */
+    async function handleLoadPack(manifestUrl) {
+      const trimmed = String(manifestUrl || '').trim();
+      if (!trimmed) return;
+      el.packStatus.textContent = 'Loading pack…';
+      el.packStatus.classList.remove('is-error');
+
+      let capturedRaw = null;
+      const wrappedFetch = async (url, init) => {
+        const res = await fetch(url, init);
+        if (!res.ok) return res;
+        const text = await res.text();
+        capturedRaw = JSON.parse(text);
+        return new Response(text, {
+          status: res.status,
+          statusText: res.statusText,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      };
+
+      try {
+        const pack = await loadPack(trimmed, { fetchImpl: wrappedFetch });
+        studio.pack = pack;
+        studio.rawCatalog = capturedRaw;
+        studio.originalItems.clear();
+        studio.editedItems.clear();
+        studio.svgCache.clear();
+
+        for (const rawItem of capturedRaw.items || []) {
+          if (rawItem && rawItem.id) {
+            const normalizedRaw = deepClone(rawItem);
+            if (!normalizedRaw.offset) {
+              normalizedRaw.offset = { x: 0, y: 0, scale: 1 };
+            }
+            studio.originalItems.set(rawItem.id, normalizedRaw);
+          }
+        }
+
+        el.packStatus.textContent = `${pack.name} (${pack.items.length} items)`;
+        populateReferenceControls();
+        populateItemDropdown();
+        renderGuideOverlay();
+        syncInspectorUI();
+        await renderStage();
+      } catch (err) {
+        console.error(err);
+        el.packStatus.textContent = `Load error: ${err.message}`;
+        el.packStatus.classList.add('is-error');
+      }
+    }
+
+    /* ---------- Local Sprite Upload / Drop ---------- */
+    async function loadLocalSpriteFile(file) {
+      if (!file) return;
+      if (studio.localSprite?.url?.startsWith('blob:')) {
+        URL.revokeObjectURL(studio.localSprite.url);
+      }
+
+      const isSvg = file.type === 'image/svg+xml' || /\.svg$/i.test(file.name);
+      const url = URL.createObjectURL(file);
+      const svgText = isSvg ? await file.text() : null;
+      const defaultLayer = studio.mode === 'pet' ? 'pet_accessory' : 'accessory';
+
+      studio.localSprite = {
+        name: file.name,
+        url,
+        isSvg,
+        svgText,
+        layer: defaultLayer,
+        offset: { x: 0, y: 0, scale: 1 },
+      };
+
+      el.localDropzoneText.textContent = `Testing local sprite: ${file.name}`;
+      el.clearLocalBtn.hidden = false;
+      syncInspectorUI();
+      renderStage();
+      showFeedback(`Loaded local test sprite "${file.name}".`);
+    }
+
+    function clearLocalSprite() {
+      if (studio.localSprite?.url?.startsWith('blob:')) {
+        URL.revokeObjectURL(studio.localSprite.url);
+      }
+      studio.localSprite = null;
+      el.localFileInput.value = '';
+      el.localDropzoneText.textContent =
+        'Drop a local PNG / SVG / WebP sprite here to test-fit before adding to catalog.json';
+      el.clearLocalBtn.hidden = true;
+      syncInspectorUI();
+      renderStage();
+    }
+
+    /* ---------- Export & Clipboard ---------- */
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showFeedback(`Copied ${label} to clipboard.`);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showFeedback(`Copied ${label} to clipboard.`);
+      }
+    }
+
+    function downloadUpdatedCatalog() {
+      if (!studio.rawCatalog) return;
+      const exported = deepClone(studio.rawCatalog);
+      exported.items = (exported.items || []).map((item) => {
+        const edited = studio.editedItems.get(item.id);
+        return edited ? deepClone(edited) : item;
+      });
+
+      const blob = new Blob([`${JSON.stringify(exported, null, 2)}\n`], {
+        type: 'application/json;charset=utf-8',
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'catalog.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showFeedback('Downloaded updated catalog.json with all session edits.');
+    }
+
+    /* ---------- Direct Pointer Drag & Keyboard Nudge ---------- */
+    el.stageCanvas.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      const activeObj = getActiveWorkingObject();
+      if (!activeObj) return;
+      el.stageCanvas.focus();
+      el.stageCanvas.setPointerCapture(e.pointerId);
+      el.stageCanvas.classList.add('is-dragging');
+      studio.drag = {
+        pointerId: e.pointerId,
+        startClientX: e.clientX,
+        startClientY: e.clientY,
+        startX: Number(activeObj.offset?.x) || 0,
+        startY: Number(activeObj.offset?.y) || 0,
+        scale: Number(activeObj.offset?.scale) || 1,
+      };
+    });
+
+    el.stageCanvas.addEventListener('pointermove', (e) => {
+      if (!studio.drag || e.pointerId !== studio.drag.pointerId) return;
+      const rect = el.stageCanvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const { w: refW, h: refH } = getCanvasDims();
+      const dx = (e.clientX - studio.drag.startClientX) * (refW / rect.width);
+      const dy = (e.clientY - studio.drag.startClientY) * (refH / rect.height);
+      applyOffsetUpdate(studio.drag.startX + dx, studio.drag.startY + dy, studio.drag.scale);
+    });
+
+    function endDrag(e) {
+      if (!studio.drag || e.pointerId !== studio.drag.pointerId) return;
+      el.stageCanvas.classList.remove('is-dragging');
+      if (el.stageCanvas.hasPointerCapture(e.pointerId)) {
+        el.stageCanvas.releasePointerCapture(e.pointerId);
+      }
+      studio.drag = null;
+    }
+
+    el.stageCanvas.addEventListener('pointerup', endDrag);
+    el.stageCanvas.addEventListener('pointercancel', endDrag);
+
+    window.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+
+      const activeObj = getActiveWorkingObject();
+      if (!activeObj) return;
+      e.preventDefault();
+
+      const step = e.shiftKey ? 10 : 1;
+      let x = Number(activeObj.offset?.x) || 0;
+      let y = Number(activeObj.offset?.y) || 0;
+      const scale = Number(activeObj.offset?.scale) || 1;
+
+      if (e.key === 'ArrowLeft') x -= step;
+      if (e.key === 'ArrowRight') x += step;
+      if (e.key === 'ArrowUp') y -= step;
+      if (e.key === 'ArrowDown') y += step;
+
+      applyOffsetUpdate(x, y, scale);
+    });
+
+    /* ---------- Wire DOM Listeners ---------- */
+    el.packForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      handleLoadPack(el.packUrlInput.value);
+    });
+
+    el.modeCharBtn.addEventListener('click', () => setMode('character'));
+    el.modePetBtn.addEventListener('click', () => setMode('pet'));
+
+    el.toggleGuides.addEventListener('change', renderGuideOverlay);
+    el.toggleChecker.addEventListener('change', () => {
+      el.stageCanvas.classList.toggle('has-checkerboard', el.toggleChecker.checked);
+    });
+    el.toggleTint.addEventListener('change', renderStage);
+
+    for (const [key, selectNode] of [
+      ['body', el.refBody],
+      ['face', el.refFace],
+      ['hair', el.refHair],
+      ['garment', el.refGarment],
+      ['background', el.refBackground],
+      ['pet', el.refPet],
+    ]) {
+      selectNode.addEventListener('change', () => {
+        studio.refs[key] = selectNode.value;
+        renderStage();
+      });
+    }
+
+    el.itemSelect.addEventListener('change', () => {
+      if (studio.localSprite) clearLocalSprite();
+      studio.activeItemId = el.itemSelect.value;
+      const item = getEffectiveItem(studio.activeItemId);
+      if (item) {
+        const wantMode = isPetItem(item) ? 'pet' : 'character';
+        if (wantMode !== studio.mode) {
+          setMode(wantMode);
+          return;
+        }
+      }
+      syncInspectorUI();
+      renderStage();
+    });
+
+    el.rangeX.addEventListener('input', () => applyOffsetUpdate(el.rangeX.value, el.numY.value, el.numScale.value));
+    el.numX.addEventListener('input', () => applyOffsetUpdate(el.numX.value, el.numY.value, el.numScale.value));
+    el.rangeY.addEventListener('input', () => applyOffsetUpdate(el.numX.value, el.rangeY.value, el.numScale.value));
+    el.numY.addEventListener('input', () => applyOffsetUpdate(el.numX.value, el.numY.value, el.numScale.value));
+    el.rangeScale.addEventListener('input', () => applyOffsetUpdate(el.numX.value, el.numY.value, el.rangeScale.value));
+    el.numScale.addEventListener('input', () => applyOffsetUpdate(el.numX.value, el.numY.value, el.numScale.value));
+
+    el.layerSelect.addEventListener('change', () => applyLayerChange(el.layerSelect.value));
+
+    el.rangeOpacity.addEventListener('input', () => {
+      studio.onionOpacity = Number(el.rangeOpacity.value) || 1;
+      el.opacityReadout.textContent = `${Math.round(studio.onionOpacity * 100)}%`;
+      renderStage();
+    });
+
+    el.resetItemBtn.addEventListener('click', resetActiveItem);
+
+    el.localFileInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (file) loadLocalSpriteFile(file);
+    });
+
+    el.clearLocalBtn.addEventListener('click', clearLocalSprite);
+
+    el.localDropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      el.localDropzone.classList.add('is-dragover');
+    });
+    el.localDropzone.addEventListener('dragleave', () => {
+      el.localDropzone.classList.remove('is-dragover');
+    });
+    el.localDropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      el.localDropzone.classList.remove('is-dragover');
+      const file = e.dataTransfer?.files?.[0];
+      if (file) loadLocalSpriteFile(file);
+    });
+
+    el.copyOffsetBtn.addEventListener('click', () => {
+      const activeObj = getActiveWorkingObject();
+      if (!activeObj) return;
+      const snippet = `"offset": ${JSON.stringify(activeObj.offset, null, 2)}`;
+      copyText(snippet, 'offset JSON');
+    });
+
+    el.copyItemBtn.addEventListener('click', () => {
+      const activeObj = getActiveWorkingObject();
+      if (!activeObj) return;
+      copyText(JSON.stringify(activeObj, null, 2), 'full item JSON');
+    });
+
+    el.downloadCatalogBtn.addEventListener('click', downloadUpdatedCatalog);
+    el.downloadCatalogTopBtn.addEventListener('click', downloadUpdatedCatalog);
+
+    // Boot with starter pack
+    handleLoadPack(el.packUrlInput.value);
+  </script>
+</body>
+</html>
