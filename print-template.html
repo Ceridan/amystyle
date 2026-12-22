@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#fff5fa" />
+  <title>AmyStyle — Printable Fashion Designer Sheet</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <style id="page-size-style">
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+  </style>
+  <style>
+    /* =========================================================================
+       AmyStyle Fashion Designer Sheet — Screen & Print Styles
+       Shared Geometry Contract (mirrored identically in tools/import_drawing.py):
+         SHEET_WIDTH   = 1224
+         SHEET_HEIGHT  = 1736
+         CANVAS_X      = 100
+         CANVAS_Y      = 100
+         CANVAS_WIDTH  = 1024
+         CANVAS_HEIGHT = 1536
+         MARKER_SIZE   = 56
+         TARGET_MARKERS (centroids):
+           TL = (50, 50)     -> rect(22, 22, 56, 56)
+           TR = (1174, 50)   -> rect(1146, 22, 56, 56)
+           BR = (1174, 1686) -> rect(1146, 1658, 56, 56)
+           BL = (50, 1686)   -> rect(22, 1658, 56, 56)
+       ========================================================================= */
+
+    :root {
+      --bg-page: #fff5fa;
+      --card-bg: #ffffff;
+      --ink-main: #4a2e46;
+      --ink-muted: #7c5b75;
+      --accent-pink: #eb6ca8;
+      --accent-pink-dark: #cf4e8b;
+      --accent-lavender: #a78bfa;
+      --border-soft: #f2d9e8;
+
+      /* Non-photo blue guide tokens (Light default) */
+      --npb-stroke: #85caff;
+      --npb-fill: #bce2ff;
+      --npb-fill-opacity: 0.16;
+      --npb-stroke-opacity: 0.68;
+      --npb-guide-opacity: 0.62;
+      --npb-face-opacity: 0.56;
+      --npb-header: #72beff;
+      --npb-header-line: #a8d8ff;
+    }
+
+    body[data-guide-intensity="medium"] {
+      --npb-stroke: #6cbcff;
+      --npb-fill: #a5d6ff;
+      --npb-fill-opacity: 0.28;
+      --npb-stroke-opacity: 0.92;
+      --npb-guide-opacity: 0.85;
+      --npb-face-opacity: 0.80;
+      --npb-header: #5ab0ff;
+      --npb-header-line: #89c9ff;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--ink-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ---------------- Screen-only Studio Toolbar ---------------- */
+    .studio-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--border-soft);
+      padding: 14px 20px;
+      box-shadow: 0 4px 18px rgba(130, 62, 110, 0.08);
+    }
+
+    .toolbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #fff1f8;
+      color: var(--accent-pink-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1px solid #f5cbe0;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: #ffe3f1;
+      transform: translateY(-1px);
+    }
+
+    .toolbar-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--ink-main);
+    }
+
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-pink), #d865c8);
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(235, 108, 168, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .print-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(235, 108, 168, 0.45);
+    }
+
+    .print-btn:active {
+      transform: translateY(0);
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 20px;
+      padding: 10px 14px;
+      background: #fff9fc;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      font-size: 0.9rem;
+    }
+
+    .control-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: #f8e8f2;
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .segmented button[aria-pressed="true"] {
+      background: #ffffff;
+      color: var(--accent-pink-dark);
+      box-shadow: 0 1px 4px rgba(100, 40, 80, 0.12);
+    }
+
+    .toggle-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--ink-main);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-check input {
+      accent-color: var(--accent-pink);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .tips-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px 14px;
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      background: #fef8ff;
+      border: 1px dashed #e2c5f4;
+      border-radius: 12px;
+      padding: 9px 13px;
+    }
+
+    .tip-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      line-height: 1.35;
+    }
+
+    .tip-item strong {
+      color: var(--ink-main);
+    }
+
+    /* ---------------- Screen Sheet Preview Wrapper ---------------- */
+    .preview-stage {
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 40px;
+    }
+
+    .sheet-page {
+      width: 210mm;
+      height: 297mm;
+      max-width: calc(100vw - 32px);
+      background: #ffffff;
+      padding: 8mm;
+      border-radius: 10px;
+      box-shadow: 0 14px 40px rgba(90, 42, 76, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3mm;
+      overflow: hidden;
+    }
+
+    body[data-paper-size="letter"] .sheet-page {
+      width: 215.9mm;
+      height: 279.4mm;
+    }
+
+    /* Sweet Non-Photo Blue Header (outside the 4-corner marker frame) */
+    .sheet-header {
+      width: 100%;
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.2mm;
+      color: var(--npb-header);
+      padding: 0 4mm 1mm;
+    }
+
+    .sheet-header-title {
+      margin: 0;
+      font-size: 13.5pt;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--npb-header);
+    }
+
+    .sheet-header-fields {
+      width: 100%;
+      max-width: 176mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10mm;
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: var(--npb-header);
+    }
+
+    .sheet-field {
+      flex: 1 1 50%;
+      display: flex;
+      align-items: baseline;
+      gap: 2mm;
+      white-space: nowrap;
+    }
+
+    .sheet-field-line {
+      flex: 1 1 auto;
+      border-bottom: 1.4px solid var(--npb-header-line);
+      height: 1em;
+    }
+
+    /* Printable SVG container */
+    .sheet-svg-wrap {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #designer-sheet-svg {
+      display: block;
+      width: auto;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    .sheet-footer-note {
+      flex: 0 0 auto;
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: var(--npb-header-line);
+      letter-spacing: 0.02em;
+      text-align: center;
+    }
+
+    /* SVG Non-Photo Blue Classes */
+    .npb-body-fill {
+      fill: var(--npb-fill);
+      fill-opacity: var(--npb-fill-opacity);
+      stroke: var(--npb-stroke);
+      stroke-opacity: var(--npb-stroke-opacity);
+      stroke-width: 3.2;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    .npb-detail-stroke {
+      fill: none;
+      stroke: var(--npb-stroke);
+      stroke-opacity: var(--npb-stroke-opacity);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .npb-under-stroke {
+      fill: none;
+      stroke: var(--npb-stroke);
+      stroke-opacity: calc(var(--npb-guide-opacity) * 0.65);
+      stroke-width: 2;
+      stroke-dasharray: 8 7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .npb-canvas-frame {
+      fill: none;
+      stroke: var(--npb-header-line);
+      stroke-opacity: 0.72;
+      stroke-width: 2.2;
+      stroke-dasharray: 12 10;
+    }
+
+    .npb-guide-line {
+      fill: none;
+      stroke: var(--npb-stroke);
+      stroke-opacity: var(--npb-guide-opacity);
+      stroke-width: 1.8;
+      stroke-dasharray: 9 9;
+    }
+
+    .npb-guide-label {
+      fill: var(--npb-stroke);
+      fill-opacity: var(--npb-guide-opacity);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .npb-face-stroke {
+      fill: none;
+      stroke: var(--npb-stroke);
+      stroke-opacity: var(--npb-face-opacity);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .npb-face-fill {
+      fill: var(--npb-fill);
+      fill-opacity: calc(var(--npb-face-opacity) * 0.45);
+      stroke: var(--npb-stroke);
+      stroke-opacity: var(--npb-face-opacity);
+    }
+
+    body[data-show-face="false"] #guide-face {
+      display: none;
+    }
+
+    body[data-show-metrics="false"] #guide-metrics {
+      display: none;
+    }
+
+    /* ---------------- Strict Single-Page Print Layout ---------------- */
+    @media print {
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+        overflow: hidden;
+      }
+
+      .studio-toolbar {
+        display: none !important;
+      }
+
+      .preview-stage {
+        display: block;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .sheet-page {
+        width: 100% !important;
+        height: 279mm !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        page-break-after: avoid;
+        break-after: avoid;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      body[data-paper-size="letter"] .sheet-page {
+        height: 261mm !important;
+      }
+
+      .sheet-svg-wrap {
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+
+      #designer-sheet-svg {
+        max-height: 100%;
+        max-width: 100%;
+      }
+    }
+
+    @media screen and (max-width: 820px) {
+      .sheet-page {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 210 / 297;
+        padding: 14px;
+      }
+
+      body[data-paper-size="letter"] .sheet-page {
+        aspect-ratio: 8.5 / 11;
+      }
+
+      .sheet-header-title {
+        font-size: 1rem;
+      }
+
+      .sheet-header-fields {
+        font-size: 0.78rem;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body data-paper-size="a4" data-guide-intensity="light" data-show-face="true" data-show-metrics="true">
+
+  <!-- Screen-only Studio Toolbar (hidden during printing) -->
+  <header class="studio-toolbar" aria-label="Print settings and drawing tips">
+    <div class="toolbar-inner">
+      <div class="toolbar-top">
+        <div class="brand-group">
+          <a class="back-link" href="./index.html">← Back to AmyStyle</a>
+          <h1 class="toolbar-title">✏️ Fashion Designer Sheet</h1>
+        </div>
+        <button id="print-sheet-btn" class="print-btn" type="button">
+          🖨️ Print Fashion Sheet
+        </button>
+      </div>
+
+      <div class="toolbar-controls">
+        <div class="control-group">
+          <span class="control-label">Paper</span>
+          <div class="segmented" role="group" aria-label="Paper size">
+            <button type="button" data-paper-btn="a4" aria-pressed="true">A4</button>
+            <button type="button" data-paper-btn="letter" aria-pressed="false">US Letter</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Blue Guide</span>
+          <div class="segmented" role="group" aria-label="Guide intensity">
+            <button type="button" data-guide-btn="light" aria-pressed="true">Light</button>
+            <button type="button" data-guide-btn="medium" aria-pressed="false">Medium</button>
+          </div>
+        </div>
+
+        <label class="toggle-check">
+          <input id="toggle-face" type="checkbox" checked />
+          <span>Face guide</span>
+        </label>
+
+        <label class="toggle-check">
+          <input id="toggle-metrics" type="checkbox" checked />
+          <span>Fit lines (shoulder / waist / hip / knee / floor)</span>
+        </label>
+      </div>
+
+      <div class="tips-strip" aria-label="Drawing and photo tips">
+        <div class="tip-item">
+          <span>🖍️</span>
+          <span><strong>Bold colors pop best:</strong> Use markers, dark outlines, or firmly colored pencils.</span>
+        </div>
+        <div class="tip-item">
+          <span>⬛</span>
+          <span><strong>Keep the 4 black squares clear:</strong> Draw inside the dashed box so import aligns perfectly.</span>
+        </div>
+        <div class="tip-item">
+          <span>📸</span>
+          <span><strong>Snap straight-on:</strong> Photograph flat in bright, even light with all 4 black corners visible.</span>
+        </div>
+        <div class="tip-item">
+          <span>✨</span>
+          <span><strong>Magic blue lines:</strong> The light-blue doll outline vanishes automatically on import!</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Printable Single-Page Fashion Designer Sheet -->
+  <main class="preview-stage">
+    <section class="sheet-page" aria-label="Printable AmyStyle Fashion Designer Sheet">
+      <!-- Non-photo blue header sits OUTSIDE the 4-corner registration frame -->
+      <div class="sheet-header">
+        <h2 class="sheet-header-title">AmyStyle Fashion Designer Sheet ✨</h2>
+        <div class="sheet-header-fields">
+          <span class="sheet-field">Outfit Name: <span class="sheet-field-line"></span></span>
+          <span class="sheet-field">Designer: <span class="sheet-field-line"></span></span>
+        </div>
+      </div>
+
+      <!--
+        SHARED GEOMETRY CONTRACT (mirrored in tools/import_drawing.py):
+        - Sheet viewBox: 0 0 1224 1736
+        - Inner AmyStyle 1024x1536 character canvas: x=100..1124, y=100..1636
+        - 4 solid black 56x56 registration squares with white quiet zones:
+            TL centroid (50, 50)     -> rect x=22,   y=22,   w=56, h=56
+            TR centroid (1174, 50)   -> rect x=1146, y=22,   w=56, h=56
+            BR centroid (1174, 1686) -> rect x=1146, y=1658, w=56, h=56
+            BL centroid (50, 1686)   -> rect x=22,   y=1658, w=56, h=56
+      -->
+      <div class="sheet-svg-wrap">
+        <svg id="designer-sheet-svg"
+             xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 1224 1736"
+             role="img"
+             aria-label="AmyStyle Fashion Designer Sheet template with four black corner registration squares and a light-blue character silhouette"
+             data-sheet-width="1224"
+             data-sheet-height="1736"
+             data-canvas-x="100"
+             data-canvas-y="100"
+             data-canvas-width="1024"
+             data-canvas-height="1536"
+             data-marker-size="56"
+             data-marker-tl="50,50"
+             data-marker-tr="1174,50"
+             data-marker-br="1174,1686"
+             data-marker-bl="50,1686">
+
+          <!-- Clean white sheet background -->
+          <rect x="0" y="0" width="1224" height="1736" fill="#ffffff" />
+
+          <!-- Inner 1024x1536 AmyStyle Character Canvas at (100, 100) -->
+          <g id="amystyle-canvas" transform="translate(100 100)">
+            <!-- Subtle non-photo blue safe drawing boundary -->
+            <rect x="0" y="0" width="1024" height="1536" rx="14" class="npb-canvas-frame" />
+
+            <!-- Optional anatomical measurement ticks & center line (AGENTS.md exact anchors) -->
+            <g id="guide-metrics">
+              <!-- Center vertical axis x = 512 -->
+              <line x1="512" y1="120" x2="512" y2="1465" class="npb-guide-line" stroke-dasharray="6 10" />
+
+              <!-- Shoulders y = 505 -->
+              <line x1="28" y1="505" x2="996" y2="505" class="npb-guide-line" />
+              <text x="34" y="497" class="npb-guide-label">SHOULDER</text>
+
+              <!-- Waist y = 708 -->
+              <line x1="28" y1="708" x2="996" y2="708" class="npb-guide-line" />
+              <text x="34" y="700" class="npb-guide-label">WAIST</text>
+
+              <!-- Hips y = 825 -->
+              <line x1="28" y1="825" x2="996" y2="825" class="npb-guide-line" />
+              <text x="34" y="817" class="npb-guide-label">HIP</text>
+
+              <!-- Knees y = 1110 -->
+              <line x1="28" y1="1110" x2="996" y2="1110" class="npb-guide-line" />
+              <text x="34" y="1102" class="npb-guide-label">KNEE</text>
+
+              <!-- Floor line y = 1425 -->
+              <line x1="28" y1="1425" x2="996" y2="1425" class="npb-guide-line" />
+              <text x="34" y="1417" class="npb-guide-label">FLOOR</text>
+            </g>
+
+            <!-- Exact AmyStyle girl silhouette from assets/packs/starter-disney/sprites/girl/body_classic.svg -->
+            <g id="guide-body-silhouette">
+              <!-- Left Arm -->
+              <path class="npb-body-fill"
+                    d="M408 505
+                       C388 516 376 544 366 588
+                       C355 636 346 664 337 686
+                       C326 714 316 776 306 842
+                       C300 854 293 874 291 891
+                       C290 899 295 903 300 899
+                       C301 898 302 895 304 890
+                       C301 903 298 910 303 913
+                       C308 916 312 910 315 898
+                       C314 910 314 915 319 915
+                       C324 915 326 905 327 892
+                       C328 885 329 881 331 878
+                       C335 883 340 885 343 880
+                       C346 875 342 866 336 857
+                       C333 853 331 849 331 846
+                       C348 794 362 730 372 692
+                       C388 652 409 612 432 576
+                       Z" />
+
+              <!-- Right Arm -->
+              <path class="npb-body-fill"
+                    d="M616 505
+                       C636 516 648 544 658 588
+                       C669 636 678 664 687 686
+                       C698 714 708 776 718 842
+                       C724 854 731 874 733 891
+                       C734 899 729 903 724 899
+                       C723 898 722 895 720 890
+                       C723 903 726 910 721 913
+                       C716 916 712 910 709 898
+                       C710 910 710 915 705 915
+                       C700 915 698 905 697 892
+                       C696 885 695 881 693 878
+                       C689 883 684 885 681 880
+                       C678 875 682 866 688 857
+                       C691 853 693 849 693 846
+                       C676 794 662 730 652 692
+                       C636 652 615 612 592 576
+                       Z" />
+
+              <!-- Torso, Hips, Legs & Feet -->
+              <path class="npb-body-fill"
+                    d="M482 465
+                       L482 486
+                       C468 494 432 496 408 505
+                       C418 525 426 552 432 576
+                       C436 616 443 668 442 708
+                       C440 744 416 780 414 825
+                       C411 886 416 968 424 1072
+                       C425 1094 426 1110 426 1122
+                       C422 1168 420 1212 428 1265
+                       C434 1304 440 1328 441 1348
+                       C441 1364 430 1384 428 1404
+                       C426 1418 434 1425 454 1425
+                       C474 1425 484 1419 483 1405
+                       C482 1390 476 1366 476 1348
+                       C477 1326 484 1296 488 1256
+                       C492 1210 490 1166 486 1122
+                       C486 1106 489 1084 493 1052
+                       C500 990 506 936 509 896
+                       C510 886 514 886 515 896
+                       C518 936 524 990 531 1052
+                       C535 1084 538 1106 538 1122
+                       C534 1166 532 1210 536 1256
+                       C540 1296 547 1326 548 1348
+                       C548 1366 542 1390 541 1405
+                       C540 1419 550 1425 570 1425
+                       C590 1425 598 1418 596 1404
+                       C594 1384 583 1364 583 1348
+                       C584 1328 590 1304 596 1265
+                       C604 1212 602 1168 598 1122
+                       C598 1110 599 1094 600 1072
+                       C608 968 613 886 610 825
+                       C608 780 584 744 582 708
+                       C581 668 588 616 592 576
+                       C598 552 606 525 616 505
+                       C592 496 556 494 542 486
+                       L542 465 Z" />
+
+              <!-- Neck -->
+              <path class="npb-body-fill"
+                    d="M482 486 C495 496 529 496 542 486 L542 434 L482 434 Z" />
+
+              <!-- Delicate collarbone & knee hints -->
+              <path class="npb-detail-stroke" stroke-width="2.4" d="M452 514 Q478 524 500 518" />
+              <path class="npb-detail-stroke" stroke-width="2.4" d="M572 514 Q546 524 524 518" />
+              <path class="npb-detail-stroke" stroke-width="2.2" d="M444 1114 Q456 1122 468 1114" />
+              <path class="npb-detail-stroke" stroke-width="2.2" d="M556 1114 Q568 1122 580 1114" />
+
+              <!-- Subtle dashed neckline & shorts reference from body_classic.svg -->
+              <path class="npb-under-stroke"
+                    d="M435 574
+                       C446 560 456 558 468 563
+                       C486 572 538 572 556 563
+                       C568 558 578 560 589 574
+                       C590 618 584 672 583 726
+                       C556 734 468 734 441 726
+                       C440 672 434 618 435 574 Z" />
+              <path class="npb-under-stroke"
+                    d="M441 724
+                       C468 730 556 730 583 724
+                       C591 756 609 788 611 826
+                       C612 856 610 878 606 898
+                       C580 906 544 906 517 898
+                       L512 874
+                       L507 898
+                       C480 906 444 906 418 898
+                       C414 878 412 856 413 826
+                       C415 788 433 756 441 724 Z" />
+
+              <!-- Ears -->
+              <path class="npb-body-fill"
+                    d="M412 312 C394 310 388 334 394 356 C399 372 411 376 418 366 Z" />
+              <path class="npb-body-fill"
+                    d="M612 312 C630 310 636 334 630 356 C625 372 613 376 606 366 Z" />
+
+              <!-- Head Silhouette -->
+              <path class="npb-body-fill"
+                    d="M512 185
+                       C446 185 404 226 404 294
+                       C404 334 408 366 426 394
+                       C446 424 484 440 512 440
+                       C540 440 578 424 598 394
+                       C616 366 620 334 620 294
+                       C620 226 578 185 512 185 Z" />
+
+              <!-- Delicate nose curve -->
+              <path class="npb-detail-stroke" stroke-width="2.6" d="M505 352 Q512 359 519 352" />
+            </g>
+
+            <!-- Optional Facial Expression Hint (from face_smile.svg, styled in faint non-photo blue) -->
+            <g id="guide-face">
+              <!-- Eyebrows -->
+              <path class="npb-face-stroke" stroke-width="3.6" d="M434 282 C448 270 472 269 492 278" />
+              <path class="npb-face-stroke" stroke-width="3.6" d="M590 282 C576 270 552 269 532 278" />
+              <!-- Left Eye -->
+              <path class="npb-face-stroke" stroke-width="3"
+                    d="M437 322 C440 296 462 292 478 296 C490 299 495 312 494 326 C491 344 475 350 458 349 C443 348 436 336 437 322 Z" />
+              <ellipse class="npb-face-fill" stroke-width="2.2" cx="468" cy="322" rx="18" ry="20" />
+              <circle class="npb-face-stroke" stroke-width="2" cx="460" cy="312" r="5" />
+              <!-- Right Eye -->
+              <path class="npb-face-stroke" stroke-width="3"
+                    d="M587 322 C584 296 562 292 546 296 C534 299 529 312 530 326 C533 344 549 350 566 349 C581 348 588 336 587 322 Z" />
+              <ellipse class="npb-face-fill" stroke-width="2.2" cx="556" cy="322" rx="18" ry="20" />
+              <circle class="npb-face-stroke" stroke-width="2" cx="548" cy="312" r="5" />
+              <!-- Warm Smile -->
+              <path class="npb-face-stroke" stroke-width="3" d="M477 381 C492 389 532 389 547 381" />
+              <path class="npb-face-stroke" stroke-width="2.4" d="M481 384 C490 405 501 410 512 410 C523 410 534 405 543 384" />
+            </g>
+          </g>
+
+          <!-- 4 Solid Black Corner Registration Markers (56x56) with Crisp White Quiet Zones -->
+          <g id="registration-markers">
+            <!-- Top-Left Marker: centroid (50, 50) -->
+            <rect x="6" y="6" width="88" height="88" fill="#ffffff" />
+            <rect id="marker-tl" x="22" y="22" width="56" height="56" fill="#000000" />
+
+            <!-- Top-Right Marker: centroid (1174, 50) -->
+            <rect x="1130" y="6" width="88" height="88" fill="#ffffff" />
+            <rect id="marker-tr" x="1146" y="22" width="56" height="56" fill="#000000" />
+
+            <!-- Bottom-Right Marker: centroid (1174, 1686) -->
+            <rect x="1130" y="1642" width="88" height="88" fill="#ffffff" />
+            <rect id="marker-br" x="1146" y="1658" width="56" height="56" fill="#000000" />
+
+            <!-- Bottom-Left Marker: centroid (50, 1686) -->
+            <rect x="6" y="1642" width="88" height="88" fill="#ffffff" />
+            <rect id="marker-bl" x="22" y="1658" width="56" height="56" fill="#000000" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="sheet-footer-note">
+        Keep all 4 black corner squares visible when taking a photo · AmyStyle 1024×1536 Template
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const body = document.body;
+      const pageSizeStyle = document.getElementById('page-size-style');
+      const paperBtns = document.querySelectorAll('[data-paper-btn]');
+      const guideBtns = document.querySelectorAll('[data-guide-btn]');
+      const toggleFace = document.getElementById('toggle-face');
+      const toggleMetrics = document.getElementById('toggle-metrics');
+      const printBtn = document.getElementById('print-sheet-btn');
+
+      function setPaperSize(size) {
+        const normalized = size === 'letter' ? 'letter' : 'a4';
+        body.dataset.paperSize = normalized;
+        paperBtns.forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.paperBtn === normalized));
+        });
+        if (pageSizeStyle) {
+          pageSizeStyle.textContent =
+            normalized === 'letter'
+              ? '@page { size: letter portrait; margin: 8mm; }'
+              : '@page { size: A4 portrait; margin: 8mm; }';
+        }
+      }
+
+      function setGuideIntensity(level) {
+        const normalized = level === 'medium' ? 'medium' : 'light';
+        body.dataset.guideIntensity = normalized;
+        guideBtns.forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.guideBtn === normalized));
+        });
+      }
+
+      paperBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setPaperSize(btn.dataset.paperBtn));
+      });
+
+      guideBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setGuideIntensity(btn.dataset.guideBtn));
+      });
+
+      if (toggleFace) {
+        toggleFace.addEventListener('change', () => {
+          body.dataset.showFace = String(toggleFace.checked);
+        });
+      }
+
+      if (toggleMetrics) {
+        toggleMetrics.addEventListener('change', () => {
+          body.dataset.showMetrics = String(toggleMetrics.checked);
+        });
+      }
+
+      if (printBtn) {
+        printBtn.addEventListener('click', () => window.print());
+      }
+    })();
+  </script>
+</body>
+</html>
