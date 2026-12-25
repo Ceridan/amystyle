@@ -27,30 +27,26 @@
   <!-- Fairytale Puff Sleeves (covering shoulders & upper arms cleanly) -->
   <g id="dress_ballgown_sleeves">
     <!-- Left puff sleeve -->
-    <g id="dress_ballgown_sleeve_l" data-rig="arm-l">
-      <path d="M446 498
-               C412 486 364 504 352 548
-               C344 578 358 608 380 618
-               C398 622 418 614 432 592
-               C444 568 450 526 446 498 Z"
-            fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="3"/>
-      <path d="M438 504 C408 502 374 522 368 558 C364 584 378 604 398 608 C416 604 428 584 436 558 Z"
-            fill="var(--item-primary, #eb6ca8)" opacity="0.38"/>
-      <path d="M368 606 Q396 622 428 600" fill="none" stroke="url(#dress_ballgown_gold)" stroke-width="5.5" stroke-linecap="round"/>
-    </g>
+    <path d="M446 498
+             C412 486 364 504 352 548
+             C344 578 358 608 380 618
+             C398 622 418 614 432 592
+             C444 568 450 526 446 498 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="3"/>
+    <path d="M438 504 C408 502 374 522 368 558 C364 584 378 604 398 608 C416 604 428 584 436 558 Z"
+          fill="var(--item-primary, #eb6ca8)" opacity="0.38"/>
+    <path d="M368 606 Q396 622 428 600" fill="none" stroke="url(#dress_ballgown_gold)" stroke-width="5.5" stroke-linecap="round"/>
 
     <!-- Right puff sleeve -->
-    <g id="dress_ballgown_sleeve_r" data-rig="arm-r">
-      <path d="M578 498
-               C612 486 660 504 672 548
-               C680 578 666 608 644 618
-               C626 622 606 614 592 592
-               C580 568 574 526 578 498 Z"
-            fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="3"/>
-      <path d="M586 504 C616 502 650 522 656 558 C660 584 646 604 626 608 C608 604 596 584 588 558 Z"
-            fill="var(--item-primary, #eb6ca8)" opacity="0.38"/>
-      <path d="M656 606 Q628 622 596 600" fill="none" stroke="url(#dress_ballgown_gold)" stroke-width="5.5" stroke-linecap="round"/>
-    </g>
+    <path d="M578 498
+             C612 486 660 504 672 548
+             C680 578 666 608 644 618
+             C626 622 606 614 592 592
+             C580 568 574 526 578 498 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="3"/>
+    <path d="M586 504 C616 502 650 522 656 558 C660 584 646 604 626 608 C608 604 596 584 588 558 Z"
+          fill="var(--item-primary, #eb6ca8)" opacity="0.38"/>
+    <path d="M656 606 Q628 622 596 600" fill="none" stroke="url(#dress_ballgown_gold)" stroke-width="5.5" stroke-linecap="round"/>
   </g>
 
   <!-- Full Layered Fairytale Ballgown Skirt (sweeping gracefully past hands to y=1380) -->

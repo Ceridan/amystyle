@@ -17,32 +17,26 @@
   <!-- Fitted 3/4 Sleeves following A-pose arms cleanly down to y=755 -->
   <g id="dress_skater_sleeves">
     <!-- Left sleeve -->
-    <g id="dress_skater_sleeve_l" data-rig="arm-l">
-      <path d="M442 500
-               C414 494 382 516 364 576
-               C352 622 338 666 328 708
-               L320 750
-               C332 762 352 764 364 756
-               C372 720 382 686 394 656
-               C410 618 424 592 436 574
-               C448 550 452 516 442 500 Z"
-            fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
-      <path d="M320 744 C334 756 352 758 364 750" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="4.5" stroke-linecap="round"/>
-    </g>
+    <path d="M438 498
+             C406 498 380 518 364 576
+             C352 622 338 666 328 708
+             L320 750
+             C332 762 352 764 364 756
+             C372 720 382 686 394 656
+             C410 618 424 592 436 574 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M320 744 C334 756 352 758 364 750" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="4.5" stroke-linecap="round"/>
 
     <!-- Right sleeve -->
-    <g id="dress_skater_sleeve_r" data-rig="arm-r">
-      <path d="M582 500
-               C610 494 642 516 660 576
-               C672 622 686 666 696 708
-               L704 750
-               C692 762 672 764 660 756
-               C652 720 642 686 630 656
-               C614 618 600 592 588 574
-               C576 550 572 516 582 500 Z"
-            fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
-      <path d="M704 744 C690 756 672 758 660 750" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="4.5" stroke-linecap="round"/>
-    </g>
+    <path d="M586 498
+             C618 498 644 518 660 576
+             C672 622 686 666 696 708
+             L704 750
+             C692 762 672 764 660 756
+             C652 720 642 686 630 656
+             C614 618 600 592 588 574 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M704 744 C690 756 672 758 660 750" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="4.5" stroke-linecap="round"/>
   </g>
 
   <!-- Flared Starry A-Line Skater Skirt (y=708..1038) -->

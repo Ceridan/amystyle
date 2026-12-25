@@ -7,7 +7,7 @@
   </defs>
 
   <!-- LEFT STAR HIGH-TOP SNEAKER (y=1314..1429) -->
-  <g id="shoes_sneakers_left" data-rig="leg-l">
+  <g id="shoes_sneakers_left">
     <!-- High-top canvas upper -->
     <path d="M437 1320
              C448 1312 468 1312 479 1320
@@ -41,7 +41,7 @@
   </g>
 
   <!-- RIGHT STAR HIGH-TOP SNEAKER (y=1314..1429) -->
-  <g id="shoes_sneakers_right" data-rig="leg-r">
+  <g id="shoes_sneakers_right">
     <path d="M545 1320
              C556 1312 576 1312 587 1320
              L590 1368

@@ -14,28 +14,24 @@
   <!-- Fairytale Puffed Sleeves -->
   <g id="top_blouse_sleeves">
     <!-- Left puff sleeve -->
-    <g id="top_blouse_sleeve_l" data-rig="arm-l">
-      <path d="M446 496
-               C406 488 358 514 348 562
-               C342 592 358 622 384 630
-               C404 634 422 618 434 590
-               C444 562 448 524 446 496 Z"
-            fill="var(--item-primary, #63b3ed)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M366 618 Q396 634 428 606" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="7" stroke-linecap="round"/>
-      <path d="M366 618 Q396 634 428 606" fill="none" stroke="#5a3d4a" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
-    </g>
+    <path d="M446 496
+             C406 488 358 514 348 562
+             C342 592 358 622 384 630
+             C404 634 422 618 434 590
+             C444 562 448 524 446 496 Z"
+          fill="var(--item-primary, #63b3ed)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M366 618 Q396 634 428 606" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M366 618 Q396 634 428 606" fill="none" stroke="#5a3d4a" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
 
     <!-- Right puff sleeve -->
-    <g id="top_blouse_sleeve_r" data-rig="arm-r">
-      <path d="M578 496
-               C618 488 666 514 676 562
-               C682 592 666 622 640 630
-               C620 634 602 618 590 590
-               C580 562 576 524 578 496 Z"
-            fill="var(--item-primary, #63b3ed)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M658 618 Q628 634 596 606" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="7" stroke-linecap="round"/>
-      <path d="M658 618 Q628 634 596 606" fill="none" stroke="#5a3d4a" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
-    </g>
+    <path d="M578 496
+             C618 488 666 514 676 562
+             C682 592 666 622 640 630
+             C620 634 602 618 590 590
+             C580 562 576 524 578 496 Z"
+          fill="var(--item-primary, #63b3ed)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M658 618 Q628 634 596 606" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M658 618 Q628 634 596 606" fill="none" stroke="#5a3d4a" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
   </g>
 
   <!-- Fitted Princess Blouse Body with Sweet Peplum Hem -->

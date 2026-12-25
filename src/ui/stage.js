@@ -93,24 +93,6 @@ export function mountStageUI({
     },
   });
 
-  const availablePoses = Array.isArray(pack?.poses) && pack.poses.length > 1 ? pack.poses : [];
-  let poseBarOpen = false;
-  let poseBarEl = null;
-
-  const poseCtrl = availablePoses.length > 0
-    ? createToolbarButton({
-        icon: '💃',
-        label: 'Pose',
-        title: 'Choose character pose',
-        className: 'toolbar-btn--pose',
-        onClick: () => {
-          poseBarOpen = !poseBarOpen;
-          syncPoseBarVisibility();
-          audio?.playPop?.();
-        },
-      })
-    : null;
-
   const surpriseCtrl = createToolbarButton({
     icon: '🎲',
     label: 'Surprise',
@@ -188,7 +170,6 @@ export function mountStageUI({
   toolbarEl.append(
     undoCtrl.btn,
     redoCtrl.btn,
-    ...(poseCtrl ? [poseCtrl.btn] : []),
     surpriseCtrl.btn,
     resetCtrl.btn,
     lookbookCtrl.btn,
@@ -202,96 +183,15 @@ export function mountStageUI({
     label: 'stage actions',
   });
 
-  // Build stage frame + floating pose bar + sparkle overlay
+  // Build stage frame + sparkle overlay
   const stageFrameEl = document.createElement('div');
   stageFrameEl.className = 'stage-frame';
-
-  if (availablePoses.length > 0) {
-    poseBarEl = document.createElement('div');
-    poseBarEl.className = 'pose-picker-bar';
-    poseBarEl.setAttribute('role', 'group');
-    poseBarEl.setAttribute('aria-label', 'Character Poses');
-    poseBarEl.hidden = true;
-
-    for (const pose of availablePoses) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'pose-pill-btn';
-      btn.dataset.poseId = pose.id;
-      btn.title = pose.name;
-      btn.setAttribute('aria-label', `${pose.name} pose`);
-
-      const iconSpan = document.createElement('span');
-      iconSpan.className = 'pose-pill-icon';
-      iconSpan.setAttribute('aria-hidden', 'true');
-      iconSpan.textContent = pose.icon || '✨';
-
-      const nameSpan = document.createElement('span');
-      nameSpan.className = 'pose-pill-label';
-      nameSpan.textContent = pose.name;
-
-      btn.append(iconSpan, nameSpan);
-      btn.addEventListener('click', () => {
-        const changed = store.setPose?.(pose.id);
-        if (changed) {
-          audio?.playSparkle?.();
-        } else {
-          audio?.playPop?.();
-        }
-      });
-      poseBarEl.appendChild(btn);
-    }
-  }
-
-  function syncPoseBarVisibility() {
-    if (!poseBarEl || !poseCtrl) return;
-    poseBarEl.hidden = !poseBarOpen;
-    poseCtrl.btn.classList.toggle('is-open', poseBarOpen);
-    poseCtrl.btn.setAttribute('aria-expanded', String(poseBarOpen));
-  }
-
-  function syncPoseControls(state) {
-    if (!poseBarEl || !poseCtrl) return;
-    const activePoseId = state?.pose || availablePoses[0]?.id || 'classic';
-    const activePose = availablePoses.find((p) => p.id === activePoseId) || availablePoses[0];
-    poseCtrl.iconEl.textContent = activePose && activePose.id !== 'classic' ? activePose.icon : '💃';
-    poseCtrl.btn.classList.toggle('has-active-pose', Boolean(activePose && activePose.id !== 'classic'));
-
-    for (const btn of poseBarEl.querySelectorAll('.pose-pill-btn')) {
-      const isActive = btn.dataset.poseId === activePoseId;
-      btn.classList.toggle('is-active', isActive);
-      btn.setAttribute('aria-pressed', String(isActive));
-    }
-  }
-
-  const onDocumentPointerDown = (e) => {
-    if (!poseBarOpen || !poseBarEl || !poseCtrl) return;
-    if (poseBarEl.contains(e.target) || poseCtrl.btn.contains(e.target)) return;
-    poseBarOpen = false;
-    syncPoseBarVisibility();
-  };
-
-  const onDocumentKeyDown = (e) => {
-    if (e.key === 'Escape' && poseBarOpen) {
-      poseBarOpen = false;
-      syncPoseBarVisibility();
-    }
-  };
-
-  if (poseBarEl) {
-    document.addEventListener('pointerdown', onDocumentPointerDown);
-    document.addEventListener('keydown', onDocumentKeyDown);
-  }
 
   const sparklesEl = document.createElement('div');
   sparklesEl.className = 'stage-sparkles';
   sparklesEl.setAttribute('aria-hidden', 'true');
 
-  if (poseBarEl) {
-    stageFrameEl.append(canvasWrap, poseBarEl, sparklesEl);
-  } else {
-    stageFrameEl.append(canvasWrap, sparklesEl);
-  }
+  stageFrameEl.append(canvasWrap, sparklesEl);
   rootEl.append(toolbarRail.railEl, stageFrameEl);
 
   function triggerSparkleBurst(centerXPct = 50, centerYPct = 46, count = 8) {
@@ -529,7 +429,6 @@ export function mountStageUI({
 
     undoCtrl.btn.disabled = !store.canUndo();
     redoCtrl.btn.disabled = !store.canRedo();
-    syncPoseControls(state);
 
     if (outfitChanged) {
       triggerSparkleBurst(50, 48, 7);
@@ -546,10 +445,6 @@ export function mountStageUI({
     initialRenderPromise,
     triggerSparkleBurst,
     destroy() {
-      if (poseBarEl) {
-        document.removeEventListener('pointerdown', onDocumentPointerDown);
-        document.removeEventListener('keydown', onDocumentKeyDown);
-      }
       toolbarRail.destroy();
       if (typeof unsubscribe === 'function') unsubscribe();
     },

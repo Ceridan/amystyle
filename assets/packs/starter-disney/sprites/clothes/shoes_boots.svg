@@ -13,7 +13,7 @@
   </defs>
 
   <!-- LEFT CALF-HIGH COZY BUCKLE BOOT (y=1202..1429) -->
-  <g id="shoes_boots_left" data-rig="leg-l">
+  <g id="shoes_boots_left">
     <!-- Main boot shaft & foot -->
     <path d="M420 1212
              Q456 1222 492 1212
@@ -42,7 +42,7 @@
   </g>
 
   <!-- RIGHT CALF-HIGH COZY BUCKLE BOOT (y=1202..1429) -->
-  <g id="shoes_boots_right" data-rig="leg-r">
+  <g id="shoes_boots_right">
     <path d="M532 1212
              Q568 1222 604 1212
              C602 1262 590 1310 587 1352

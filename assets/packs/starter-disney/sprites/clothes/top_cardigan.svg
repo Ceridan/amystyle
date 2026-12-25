@@ -28,34 +28,28 @@
   <!-- Cozy Long Cardigan Sleeves reaching wrists (y=828) -->
   <g id="top_cardigan_sleeves">
     <!-- Left sleeve -->
-    <g id="top_cardigan_sleeve_l" data-rig="arm-l">
-      <path d="M442 500
-               C408 496 374 526 356 590
-               C342 640 328 696 314 756
-               L302 820
-               C314 832 334 834 346 824
-               C358 774 370 726 384 686
-               C400 644 416 610 434 584
-               C448 558 452 518 442 500 Z"
-            fill="var(--item-primary, #63b3ed)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
-      <path d="M302 802 C316 814 334 816 346 806 L344 828 C332 838 314 836 300 824 Z"
-            fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.6"/>
-    </g>
+    <path d="M438 498
+             C402 500 374 526 356 590
+             C342 640 328 696 314 756
+             L302 820
+             C314 832 334 834 346 824
+             C358 774 370 726 384 686
+             C400 644 416 610 434 584 Z"
+          fill="var(--item-primary, #63b3ed)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M302 802 C316 814 334 816 346 806 L344 828 C332 838 314 836 300 824 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.6"/>
 
     <!-- Right sleeve -->
-    <g id="top_cardigan_sleeve_r" data-rig="arm-r">
-      <path d="M582 500
-               C616 496 650 526 668 590
-               C682 640 696 696 710 756
-               L722 820
-               C710 832 690 834 678 824
-               C666 774 654 726 640 686
-               C624 644 608 610 590 584
-               C576 558 572 518 582 500 Z"
-            fill="var(--item-primary, #63b3ed)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
-      <path d="M722 802 C708 814 690 816 678 806 L680 828 C692 838 710 836 724 824 Z"
-            fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.6"/>
-    </g>
+    <path d="M586 498
+             C622 500 650 526 668 590
+             C682 640 696 696 710 756
+             L722 820
+             C710 832 690 834 678 824
+             C666 774 654 726 640 686
+             C624 644 608 610 590 584 Z"
+          fill="var(--item-primary, #63b3ed)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M722 802 C708 814 690 816 678 806 L680 828 C692 838 710 836 724 824 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.6"/>
   </g>
 
   <!-- Pastel Button-Up Cardigan Body (y=494..754) -->

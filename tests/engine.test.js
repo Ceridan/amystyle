@@ -22,8 +22,6 @@ import {
   scopeSvgIds,
   resolveCssVarsInSvg,
   getSpriteCssVars,
-  buildBoneTransform,
-  applyPoseToSvgString,
   createStageRenderer,
 } from '../src/engine/renderer.js';
 import { createAudioEngine } from '../src/engine/audio.js';
@@ -893,107 +891,6 @@ test('audio: mute persistence and safe playback without throwing', () => {
   audio2.playMeow();
   audio2.playShutter();
   audio2.playUndo();
-});
-
-// 7. Pose Rigging & State tests
-test('poses: catalog normalization, store setPose, undo/redo, persistence & sanitization', () => {
-  const fixture = createRichFixtureCatalog();
-  fixture.poses = [
-    { id: 'classic', name: 'Classic', icon: '✨', transforms: {} },
-    {
-      id: 'cheer',
-      name: 'Star Jump',
-      icon: '⭐',
-      transforms: {
-        doll: { ty: -46 },
-        ground: { scale: 0.76 },
-        head: { rotate: -4 },
-        'arm-l': { rotate: 114 },
-        'arm-r': { rotate: -114 },
-      },
-    },
-  ];
-  fixture.defaultOutfit.pose = 'classic';
-
-  const pack = normalizePack(fixture);
-  assertEqual(pack.poses.length, 2, 'pack should expose normalized poses');
-  assert(pack.posesById.has('cheer'), 'posesById should contain cheer pose');
-
-  const storage = createMemoryStorage();
-  const store = createOutfitStore(pack, { storageKey: 'amystyle_pose_test', storage });
-  assertEqual(store.getState().pose, 'classic');
-
-  // Invalid pose rejected cleanly
-  assertEqual(store.setPose('nonexistent_pose'), false);
-  assertEqual(store.getState().pose, 'classic');
-
-  // Valid pose updates state, pushes undo history, and persists
-  assertEqual(store.setPose('cheer'), true);
-  assertEqual(store.getState().pose, 'cheer');
-  assertEqual(store.setPose('cheer'), false, 'setting same pose is a no-op');
-
-  // Hydrating from storage restores pose
-  const rehydrated = createOutfitStore(pack, { storageKey: 'amystyle_pose_test', storage });
-  assertEqual(rehydrated.getState().pose, 'cheer');
-
-  // Undo & redo restore poses cleanly
-  assertEqual(store.undo(), true);
-  assertEqual(store.getState().pose, 'classic');
-  assertEqual(store.redo(), true);
-  assertEqual(store.getState().pose, 'cheer');
-
-  // Corrupt pose in snapshot falls back safely to default
-  store.loadSnapshot({ ...store.getSnapshot(), pose: 'broken_pose' });
-  assertEqual(store.getState().pose, 'classic');
-});
-
-test('renderer: applyPoseToSvgString transforms bones, keeps ground anchored, and clamps limbs for raster', () => {
-  const pose = {
-    id: 'cheer',
-    transforms: {
-      doll: { ty: -46 },
-      ground: { scale: 0.76 },
-      head: { rotate: -4 },
-      'arm-l': { rotate: 114 },
-    },
-  };
-
-  assertEqual(buildBoneTransform({ rotate: -112 }, { x: 608, y: 522 }), 'rotate(-112 608 522)');
-
-  const bodySvg =
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">' +
-    '<defs><linearGradient id="g1"/></defs>' +
-    '<ellipse data-rig="ground" cx="512" cy="1429" rx="132" ry="18"/>' +
-    '<g data-rig="arm-l"><path d="M0 0"/></g>' +
-    '<g data-rig="head"><circle cx="512" cy="315" r="80"/></g>' +
-    '</svg>';
-
-  const posedBody = applyPoseToSvgString(bodySvg, { layerName: 'body', pose });
-  assert(posedBody.includes('data-rig="ground"'), 'ground shadow preserved');
-  assert(posedBody.includes('scale(0.76)'), 'ground shadow scaled around floor pivot');
-  assert(
-    posedBody.indexOf('data-rig="ground"') < posedBody.indexOf('data-rig-root="doll"'),
-    'ground shadow must stay outside doll lift wrapper'
-  );
-  assert(posedBody.includes('transform="translate(0 -46)"'), 'doll lift applied');
-  assert(posedBody.includes('rotate(114 416 522)'), 'left arm rotated around left shoulder pivot');
-  assert(posedBody.includes('rotate(-4 512 455)'), 'head rotated around neck pivot');
-
-  // Head-bound accessory automatically wraps with head + doll transforms
-  const tiaraSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536"><path d="M0 0"/></svg>';
-  const posedTiara = applyPoseToSvgString(tiaraSvg, {
-    layerName: 'accessory',
-    item: { id: 'acc_tiara', rigBind: 'head' },
-    pose,
-  });
-  assert(posedTiara.includes('data-rig-root="doll"'), 'head accessory lifts with doll');
-  assert(posedTiara.includes('data-rig="head" transform="rotate(-4 512 455)"'), 'head accessory tilts with head');
-
-  // When clampLimbs=true (e.g. raster My Designs equipped), limbs stay at 0 while head & doll still animate
-  const clampedBody = applyPoseToSvgString(bodySvg, { layerName: 'body', pose, clampLimbs: true });
-  assert(!clampedBody.includes('rotate(114'), 'limb rotation clamped when raster garment equipped');
-  assert(clampedBody.includes('rotate(-4 512 455)'), 'head tilt still works with raster garment');
-  assert(clampedBody.includes('translate(0 -46)'), 'doll lift still works with raster garment');
 });
 
 export async function runAllTests() {
