@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="hair_ballet_f_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--hair-highlight, #9e6440)"/>
+      <stop offset="28%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </linearGradient>
+    <linearGradient id="hair_ballet_sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sleek Swept-Up Ballet Crown with Soft Heart Hairline -->
+  <path d="M512 166
+           C436 166 390 214 390 292
+           C390 314 396 334 404 348
+           C406 306 420 264 452 242
+           C474 228 498 226 512 238
+           C526 226 550 228 572 242
+           C604 264 618 306 620 348
+           C628 334 634 314 634 292
+           C634 214 588 166 512 166 Z"
+        fill="url(#hair_ballet_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- Delicate graceful wispy ballet face-framing tendrils -->
+  <path d="M406 314 C394 344 392 374 402 404 C406 414 414 410 412 398 C406 376 410 346 412 324 Z"
+        fill="url(#hair_ballet_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="2.2"/>
+  <path d="M618 314 C630 344 632 374 622 404 C618 414 610 410 612 398 C618 376 614 346 612 324 Z"
+        fill="url(#hair_ballet_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="2.2"/>
+
+  <!-- Sleek glossy ballerina sheen & swept-up linework -->
+  <path d="M420 228 C458 196 566 196 604 228 C578 214 544 208 512 208 C480 208 446 214 420 228 Z"
+        fill="url(#hair_ballet_sheen)"/>
+  <path d="M432 248 C454 216 480 192 504 182 M592 248 C570 216 544 192 520 182"
+        fill="none" stroke="var(--hair-shade, #482615)" stroke-width="2.2" stroke-linecap="round" opacity="0.42"/>
+</svg>

@@ -216,6 +216,61 @@ export function normalizePack(
     }
   }
 
+  const defaultRigPivots = {
+    doll: { x: Math.round(canvas.width / 2), y: 1425 },
+    head: { x: Math.round(canvas.width / 2), y: 455 },
+    'arm-l': { x: 416, y: 522 },
+    'arm-r': { x: 608, y: 522 },
+    'leg-l': { x: 462, y: 850 },
+    'leg-r': { x: 562, y: 850 },
+    ground: { x: Math.round(canvas.width / 2), y: 1429 },
+  };
+  const rigPivots = { ...defaultRigPivots };
+  if (rawData.rigPivots && typeof rawData.rigPivots === 'object') {
+    for (const [bone, pt] of Object.entries(rawData.rigPivots)) {
+      if (pt && Number.isFinite(pt.x) && Number.isFinite(pt.y)) {
+        rigPivots[bone] = { x: pt.x, y: pt.y };
+      }
+    }
+  }
+
+  const poses = [];
+  const posesById = new Map();
+  const rawPoses = Array.isArray(rawData.poses) && rawData.poses.length > 0
+    ? rawData.poses
+    : [{ id: 'classic', name: 'Classic', icon: '✨', transforms: {} }];
+  for (const rawPose of rawPoses) {
+    if (!rawPose || typeof rawPose !== 'object') continue;
+    if (typeof rawPose.id !== 'string' || !rawPose.id.trim()) continue;
+    const id = rawPose.id.trim();
+    if (posesById.has(id)) continue;
+    const transforms = {};
+    if (rawPose.transforms && typeof rawPose.transforms === 'object') {
+      for (const [bone, spec] of Object.entries(rawPose.transforms)) {
+        if (!spec || typeof spec !== 'object') continue;
+        transforms[bone] = {
+          ...(Number.isFinite(spec.rotate) ? { rotate: spec.rotate } : {}),
+          ...(Number.isFinite(spec.tx) ? { tx: spec.tx } : {}),
+          ...(Number.isFinite(spec.ty) ? { ty: spec.ty } : {}),
+          ...(Number.isFinite(spec.scale) ? { scale: spec.scale } : {}),
+        };
+      }
+    }
+    const pose = {
+      id,
+      name: typeof rawPose.name === 'string' && rawPose.name.trim() ? rawPose.name.trim() : id,
+      icon: typeof rawPose.icon === 'string' ? rawPose.icon : '✨',
+      transforms,
+    };
+    poses.push(pose);
+    posesById.set(id, pose);
+  }
+  if (poses.length === 0) {
+    const fallbackPose = { id: 'classic', name: 'Classic', icon: '✨', transforms: {} };
+    poses.push(fallbackPose);
+    posesById.set('classic', fallbackPose);
+  }
+
   const defaultOutfit = rawData.defaultOutfit && typeof rawData.defaultOutfit === 'object'
     ? {
         equipped: { ...(rawData.defaultOutfit.equipped || {}) },
@@ -226,6 +281,9 @@ export function normalizePack(
           ])
         ),
         colors: { ...(rawData.defaultOutfit.colors || {}) },
+        pose: typeof rawData.defaultOutfit.pose === 'string' && posesById.has(rawData.defaultOutfit.pose)
+          ? rawData.defaultOutfit.pose
+          : poses[0].id,
         petPosition: {
           xPct: Number.isFinite(rawData.defaultOutfit.petPosition?.xPct)
             ? rawData.defaultOutfit.petPosition.xPct
@@ -239,6 +297,7 @@ export function normalizePack(
         equipped: {},
         multiEquipped: {},
         colors: {},
+        pose: poses[0].id,
         petPosition: { xPct: 77, yPct: 81 },
       };
 
@@ -250,6 +309,9 @@ export function normalizePack(
     petCanvas,
     layers: [...rawData.layers],
     palettes,
+    rigPivots,
+    poses,
+    posesById,
     categories,
     categoriesById,
     defaultOutfit,
@@ -283,6 +345,8 @@ export function mergeExtraItems(pack, extraItems = []) {
       petCanvas: pack.petCanvas,
       layers: pack.layers,
       palettes: pack.palettes,
+      rigPivots: pack.rigPivots,
+      poses: pack.poses,
       categories: pack.categories,
       defaultOutfit: pack.defaultOutfit,
       items: pack.items,

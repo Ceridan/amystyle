@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="hair_pixie_f_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--hair-highlight, #9e6440)"/>
+      <stop offset="28%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </linearGradient>
+    <linearGradient id="hair_pixie_sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Playful Feathered Pixie Crown with Swept Side Bangs -->
+  <path d="M454 164
+           C402 178 374 226 376 296
+           C378 326 386 350 398 366
+           C402 332 410 296 428 270
+           C444 248 462 238 478 232
+           C478 250 488 262 504 264
+           C524 264 548 258 574 274
+           C596 288 612 308 618 334
+           C622 348 622 362 620 374
+           C636 352 646 324 646 288
+           C646 212 598 160 512 158
+           C490 158 470 160 454 164 Z"
+        fill="url(#hair_pixie_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- Feathered Pixie Side-Swept Fringe Locks -->
+  <path d="M466 170 C516 184 568 206 604 248 C618 266 626 288 624 312 C608 286 584 266 546 254 C512 242 482 224 466 198 Z"
+        fill="var(--hair-base, #6b3e26)" stroke="var(--hair-shade, #482615)" stroke-width="2.5"/>
+  <path d="M448 176 C422 204 404 242 396 286 C392 310 392 332 400 350 C404 322 414 286 430 256 C442 232 454 210 458 190 Z"
+        fill="var(--hair-base, #6b3e26)" stroke="var(--hair-shade, #482615)" stroke-width="2.4"/>
+
+  <!-- Cute feathered top flip & glossy halo -->
+  <path d="M498 160 C514 146 536 146 552 158 C536 156 518 158 498 160 Z"
+        fill="var(--hair-highlight, #9e6440)" stroke="var(--hair-shade, #482615)" stroke-width="2.2"/>
+  <path d="M416 222 C454 192 566 192 606 224 C582 212 544 206 512 206 C478 206 442 212 416 222 Z"
+        fill="url(#hair_pixie_sheen)"/>
+</svg>

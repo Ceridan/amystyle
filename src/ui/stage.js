@@ -93,6 +93,24 @@ export function mountStageUI({
     },
   });
 
+  const availablePoses = Array.isArray(pack?.poses) && pack.poses.length > 1 ? pack.poses : [];
+  let poseBarOpen = false;
+  let poseBarEl = null;
+
+  const poseCtrl = availablePoses.length > 0
+    ? createToolbarButton({
+        icon: '💃',
+        label: 'Pose',
+        title: 'Choose character pose',
+        className: 'toolbar-btn--pose',
+        onClick: () => {
+          poseBarOpen = !poseBarOpen;
+          syncPoseBarVisibility();
+          audio?.playPop?.();
+        },
+      })
+    : null;
+
   const surpriseCtrl = createToolbarButton({
     icon: '🎲',
     label: 'Surprise',
@@ -170,6 +188,7 @@ export function mountStageUI({
   toolbarEl.append(
     undoCtrl.btn,
     redoCtrl.btn,
+    ...(poseCtrl ? [poseCtrl.btn] : []),
     surpriseCtrl.btn,
     resetCtrl.btn,
     lookbookCtrl.btn,
@@ -183,15 +202,96 @@ export function mountStageUI({
     label: 'stage actions',
   });
 
-  // Build stage frame + sparkle overlay
+  // Build stage frame + floating pose bar + sparkle overlay
   const stageFrameEl = document.createElement('div');
   stageFrameEl.className = 'stage-frame';
+
+  if (availablePoses.length > 0) {
+    poseBarEl = document.createElement('div');
+    poseBarEl.className = 'pose-picker-bar';
+    poseBarEl.setAttribute('role', 'group');
+    poseBarEl.setAttribute('aria-label', 'Character Poses');
+    poseBarEl.hidden = true;
+
+    for (const pose of availablePoses) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pose-pill-btn';
+      btn.dataset.poseId = pose.id;
+      btn.title = pose.name;
+      btn.setAttribute('aria-label', `${pose.name} pose`);
+
+      const iconSpan = document.createElement('span');
+      iconSpan.className = 'pose-pill-icon';
+      iconSpan.setAttribute('aria-hidden', 'true');
+      iconSpan.textContent = pose.icon || '✨';
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'pose-pill-label';
+      nameSpan.textContent = pose.name;
+
+      btn.append(iconSpan, nameSpan);
+      btn.addEventListener('click', () => {
+        const changed = store.setPose?.(pose.id);
+        if (changed) {
+          audio?.playSparkle?.();
+        } else {
+          audio?.playPop?.();
+        }
+      });
+      poseBarEl.appendChild(btn);
+    }
+  }
+
+  function syncPoseBarVisibility() {
+    if (!poseBarEl || !poseCtrl) return;
+    poseBarEl.hidden = !poseBarOpen;
+    poseCtrl.btn.classList.toggle('is-open', poseBarOpen);
+    poseCtrl.btn.setAttribute('aria-expanded', String(poseBarOpen));
+  }
+
+  function syncPoseControls(state) {
+    if (!poseBarEl || !poseCtrl) return;
+    const activePoseId = state?.pose || availablePoses[0]?.id || 'classic';
+    const activePose = availablePoses.find((p) => p.id === activePoseId) || availablePoses[0];
+    poseCtrl.iconEl.textContent = activePose && activePose.id !== 'classic' ? activePose.icon : '💃';
+    poseCtrl.btn.classList.toggle('has-active-pose', Boolean(activePose && activePose.id !== 'classic'));
+
+    for (const btn of poseBarEl.querySelectorAll('.pose-pill-btn')) {
+      const isActive = btn.dataset.poseId === activePoseId;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
+    }
+  }
+
+  const onDocumentPointerDown = (e) => {
+    if (!poseBarOpen || !poseBarEl || !poseCtrl) return;
+    if (poseBarEl.contains(e.target) || poseCtrl.btn.contains(e.target)) return;
+    poseBarOpen = false;
+    syncPoseBarVisibility();
+  };
+
+  const onDocumentKeyDown = (e) => {
+    if (e.key === 'Escape' && poseBarOpen) {
+      poseBarOpen = false;
+      syncPoseBarVisibility();
+    }
+  };
+
+  if (poseBarEl) {
+    document.addEventListener('pointerdown', onDocumentPointerDown);
+    document.addEventListener('keydown', onDocumentKeyDown);
+  }
 
   const sparklesEl = document.createElement('div');
   sparklesEl.className = 'stage-sparkles';
   sparklesEl.setAttribute('aria-hidden', 'true');
 
-  stageFrameEl.append(canvasWrap, sparklesEl);
+  if (poseBarEl) {
+    stageFrameEl.append(canvasWrap, poseBarEl, sparklesEl);
+  } else {
+    stageFrameEl.append(canvasWrap, sparklesEl);
+  }
   rootEl.append(toolbarRail.railEl, stageFrameEl);
 
   function triggerSparkleBurst(centerXPct = 50, centerYPct = 46, count = 8) {
@@ -294,9 +394,12 @@ export function mountStageUI({
       dragSession = {
         type: 'sticker',
         uid,
+        targetEl: stickerEl,
         pointerId: e.pointerId,
         startClientX: e.clientX,
         startClientY: e.clientY,
+        startXPct,
+        startYPct,
         offsetX: startXPct - ptr.xPct,
         offsetY: startYPct - ptr.yPct,
         lastXPct: startXPct,
@@ -317,9 +420,12 @@ export function mountStageUI({
 
       dragSession = {
         type: 'pet',
+        targetEl: petEl,
         pointerId: e.pointerId,
         startClientX: e.clientX,
         startClientY: e.clientY,
+        startXPct: petPos.xPct,
+        startYPct: petPos.yPct,
         offsetX: petPos.xPct - ptr.xPct,
         offsetY: petPos.yPct - ptr.yPct,
         lastXPct: petPos.xPct,
@@ -348,13 +454,20 @@ export function mountStageUI({
       const yPct = clamp(Math.round((ptr.yPct + dragSession.offsetY) * 10) / 10, 40, 92);
       dragSession.lastXPct = xPct;
       dragSession.lastYPct = yPct;
-      store.setPetPosition(xPct, yPct);
+      // Update DOM directly during drag to avoid 60Hz store commits, undo flooding, and wardrobe flicker
+      if (dragSession.targetEl) {
+        dragSession.targetEl.style.left = `${xPct}%`;
+        dragSession.targetEl.style.top = `${yPct}%`;
+      }
     } else if (dragSession.type === 'sticker') {
       const xPct = clamp(Math.round((ptr.xPct + dragSession.offsetX) * 10) / 10, 6, 94);
       const yPct = clamp(Math.round((ptr.yPct + dragSession.offsetY) * 10) / 10, 6, 94);
       dragSession.lastXPct = xPct;
       dragSession.lastYPct = yPct;
-      store.moveSticker(dragSession.uid, xPct, yPct);
+      if (dragSession.targetEl) {
+        dragSession.targetEl.style.left = `${xPct}%`;
+        dragSession.targetEl.style.top = `${yPct}%`;
+      }
     }
   });
 
@@ -368,7 +481,13 @@ export function mountStageUI({
     }
 
     canvasWrap.querySelectorAll('.is-dragging').forEach((el) => el.classList.remove('is-dragging'));
-    if (cancelled) return;
+    if (cancelled) {
+      if (session.targetEl) {
+        session.targetEl.style.left = `${session.startXPct}%`;
+        session.targetEl.style.top = `${session.startYPct}%`;
+      }
+      return;
+    }
 
     if (session.type === 'pet') {
       if (session.moved) {
@@ -410,6 +529,7 @@ export function mountStageUI({
 
     undoCtrl.btn.disabled = !store.canUndo();
     redoCtrl.btn.disabled = !store.canRedo();
+    syncPoseControls(state);
 
     if (outfitChanged) {
       triggerSparkleBurst(50, 48, 7);
@@ -426,6 +546,10 @@ export function mountStageUI({
     initialRenderPromise,
     triggerSparkleBurst,
     destroy() {
+      if (poseBarEl) {
+        document.removeEventListener('pointerdown', onDocumentPointerDown);
+        document.removeEventListener('keydown', onDocumentKeyDown);
+      }
       toolbarRail.destroy();
       if (typeof unsubscribe === 'function') unsubscribe();
     },

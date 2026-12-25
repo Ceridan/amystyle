@@ -17,30 +17,36 @@
   <!-- Cozy Oversized Knit Long Sleeves reaching wrists (y=832) -->
   <g id="dress_sweater_sleeves">
     <!-- Left sleeve -->
-    <path d="M432 496
-             C396 498 370 524 352 588
-             C338 640 322 696 310 756
-             L298 818
-             C312 832 334 834 348 824
-             C358 776 372 726 386 686
-             C402 642 418 612 432 588 Z"
-          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
-    <!-- Left ribbed knit cuff -->
-    <path d="M298 802 C314 814 334 816 348 806 L346 832 C332 842 312 840 296 828 Z"
-          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.8" stroke-linejoin="round"/>
+    <g id="dress_sweater_sleeve_l" data-rig="arm-l">
+      <path d="M438 498
+               C404 494 370 524 352 588
+               C338 640 322 696 310 756
+               L298 818
+               C312 832 334 834 348 824
+               C358 776 372 726 386 686
+               C402 642 418 612 434 588
+               C448 562 452 518 438 498 Z"
+            fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+      <!-- Left ribbed knit cuff -->
+      <path d="M298 802 C314 814 334 816 348 806 L346 832 C332 842 312 840 296 828 Z"
+            fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.8" stroke-linejoin="round"/>
+    </g>
 
     <!-- Right sleeve -->
-    <path d="M592 496
-             C628 498 654 524 672 588
-             C686 640 702 696 714 756
-             L726 818
-             C712 832 690 834 676 824
-             C666 776 652 726 638 686
-             C622 642 606 612 592 588 Z"
-          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
-    <!-- Right ribbed knit cuff -->
-    <path d="M726 802 C710 814 690 816 676 806 L678 832 C692 842 712 840 728 828 Z"
-          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.8" stroke-linejoin="round"/>
+    <g id="dress_sweater_sleeve_r" data-rig="arm-r">
+      <path d="M586 498
+               C620 494 654 524 672 588
+               C686 640 702 696 714 756
+               L726 818
+               C712 832 690 834 676 824
+               C666 776 652 726 638 686
+               C622 642 606 612 590 588
+               C576 562 572 518 586 498 Z"
+            fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+      <!-- Right ribbed knit cuff -->
+      <path d="M726 802 C710 814 690 816 676 806 L678 832 C692 842 712 840 728 828 Z"
+            fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.8" stroke-linejoin="round"/>
+    </g>
   </g>
 
   <!-- Cozy Oversized Knitted Sweater-Dress Body (y=496..1026) -->

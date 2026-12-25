@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <radialGradient id="hair_ballet_bun_g" cx="46%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="var(--hair-highlight, #9e6440)"/>
+      <stop offset="48%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Sculpted High Ballerina Topknot Bun (above crown y=88..190) -->
+  <g id="hair_ballet_bun_top">
+    <ellipse cx="512" cy="138" rx="68" ry="52" fill="url(#hair_ballet_bun_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.6"/>
+    <!-- Elegant swirled bun strand lines -->
+    <path d="M460 132 C478 104 544 104 564 132" fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="7.5" stroke-linecap="round" opacity="0.62"/>
+    <path d="M456 150 C486 132 538 132 568 150" fill="none" stroke="var(--hair-shade, #482615)" stroke-width="3" stroke-linecap="round" opacity="0.48"/>
+    <path d="M472 164 C498 152 526 152 552 164" fill="none" stroke="var(--hair-shade, #482615)" stroke-width="2.6" stroke-linecap="round" opacity="0.4"/>
+
+    <!-- Delicate Pearl Scrunchie / Ribbon Wrap at Base of Bun -->
+    <path d="M456 174 Q512 190 568 174" fill="none" stroke="#fff6fa" stroke-width="9" stroke-linecap="round"/>
+    <path d="M456 174 Q512 190 568 174" fill="none" stroke="#d49eb8" stroke-width="2.2" stroke-linecap="round"/>
+    <g fill="#fffdf9" stroke="#caa5b8" stroke-width="1.4">
+      <circle cx="476" cy="178" r="5"/>
+      <circle cx="494" cy="182" r="5.2"/>
+      <circle cx="512" cy="183" r="5.5"/>
+      <circle cx="530" cy="182" r="5.2"/>
+      <circle cx="548" cy="178" r="5"/>
+    </g>
+  </g>
+
+  <!-- Neat back head base behind ears -->
+  <path d="M512 166 C436 166 392 214 392 294 C392 346 410 388 446 412 L578 412 C614 388 632 346 632 294 C632 214 588 166 512 166 Z"
+        fill="var(--hair-shade, #482615)"/>
+</svg>

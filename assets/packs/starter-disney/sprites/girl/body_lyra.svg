@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="body_lyra_skin_h" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--skin-shade, #e4ad8d)"/>
+      <stop offset="18%" stop-color="var(--skin-base, #f6cbb0)"/>
+      <stop offset="50%" stop-color="var(--skin-base, #f6cbb0)"/>
+      <stop offset="82%" stop-color="var(--skin-base, #f6cbb0)"/>
+      <stop offset="100%" stop-color="var(--skin-shade, #e4ad8d)"/>
+    </linearGradient>
+    <radialGradient id="body_lyra_head_g" cx="50%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="var(--skin-base, #f6cbb0)"/>
+      <stop offset="74%" stop-color="var(--skin-base, #f6cbb0)"/>
+      <stop offset="100%" stop-color="var(--skin-shade, #e4ad8d)"/>
+    </radialGradient>
+    <radialGradient id="body_lyra_blush_l" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="var(--skin-blush, #f499a2)" stop-opacity="0.54"/>
+      <stop offset="65%" stop-color="var(--skin-blush, #f499a2)" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="var(--skin-blush, #f499a2)" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="body_lyra_blush_r" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="var(--skin-blush, #f499a2)" stop-opacity="0.54"/>
+      <stop offset="65%" stop-color="var(--skin-blush, #f499a2)" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="var(--skin-blush, #f499a2)" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="body_lyra_knee_tint" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="var(--skin-blush, #f499a2)" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="var(--skin-blush, #f499a2)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body_lyra_under_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f3ff"/>
+      <stop offset="100%" stop-color="#e9e0ff"/>
+    </linearGradient>
+    <linearGradient id="body_lyra_neck_sh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--skin-shade, #e4ad8d)" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="var(--skin-shade, #e4ad8d)" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="body_lyra_ground" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6d4b5e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#6d4b5e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Grounding shadow -->
+  <ellipse data-rig="ground" cx="512" cy="1429" rx="132" ry="18" fill="url(#body_lyra_ground)"/>
+
+  <!-- Left Arm -->
+  <g id="body_lyra_arm_l" data-rig="arm-l">
+    <path d="M432 504
+             C412 496 392 508 380 536
+             C372 556 368 574 364 590
+             C354 636 346 664 337 686
+             C326 714 316 776 306 842
+             C300 854 293 874 291 891
+             C290 899 295 903 300 899
+             C301 898 302 895 304 890
+             C301 903 298 910 303 913
+             C308 916 312 910 315 898
+             C314 910 314 915 319 915
+             C324 915 326 905 327 892
+             C328 885 329 881 331 878
+             C335 883 340 885 343 880
+             C346 875 342 866 336 857
+             C333 853 331 849 331 846
+             C348 794 362 730 372 692
+             C388 652 410 612 434 576
+             C444 554 446 516 432 504 Z"
+          fill="url(#body_lyra_skin_h)" stroke="#8b5a46" stroke-opacity="0.62" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M372 692 C358 740 344 796 330 845 C325 846 322 842 325 832 C338 785 352 732 365 688 C382 645 404 606 426 572 C430 573 432 575 432 576 C409 612 388 652 372 692 Z"
+          fill="var(--skin-shade, #e4ad8d)" opacity="0.32"/>
+  </g>
+
+  <!-- Right Arm -->
+  <g id="body_lyra_arm_r" data-rig="arm-r">
+    <path d="M592 504
+             C612 496 632 508 644 536
+             C652 556 656 574 660 590
+             C670 636 678 664 687 686
+             C698 714 708 776 718 842
+             C724 854 731 874 733 891
+             C734 899 729 903 724 899
+             C723 898 722 895 720 890
+             C723 903 726 910 721 913
+             C716 916 712 910 709 898
+             C710 910 710 915 705 915
+             C700 915 698 905 697 892
+             C696 885 695 881 693 878
+             C689 883 684 885 681 880
+             C678 875 682 866 688 857
+             C691 853 693 849 693 846
+             C676 794 662 730 652 692
+             C636 652 614 612 590 576
+             C580 554 578 516 592 504 Z"
+          fill="url(#body_lyra_skin_h)" stroke="#8b5a46" stroke-opacity="0.62" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M652 692 C666 740 680 796 694 845 C699 846 702 842 699 832 C686 785 672 732 659 688 C642 645 620 606 598 572 C594 573 592 575 592 576 C615 612 636 652 652 692 Z"
+          fill="var(--skin-shade, #e4ad8d)" opacity="0.32"/>
+  </g>
+
+  <!-- Left Leg -->
+  <g id="body_lyra_leg_l" data-rig="leg-l">
+    <path d="M416 832
+             C418 812 508 812 510 842
+             C510 874 508 920 493 1052
+             C489 1084 486 1106 486 1122
+             C490 1166 492 1210 488 1256
+             C484 1296 477 1326 476 1348
+             C476 1366 482 1390 483 1405
+             C484 1419 474 1425 454 1425
+             C434 1425 426 1418 428 1404
+             C430 1384 441 1364 441 1348
+             C440 1328 434 1304 428 1265
+             C420 1212 422 1168 426 1122
+             C426 1110 425 1094 424 1072
+             C416 968 413 886 416 832 Z"
+          fill="url(#body_lyra_skin_h)" stroke="#8b5a46" stroke-opacity="0.62" stroke-width="3.2" stroke-linejoin="round"/>
+    <ellipse cx="456" cy="1110" rx="22" ry="18" fill="url(#body_lyra_knee_tint)"/>
+    <path d="M444 1114 Q456 1122 468 1114" fill="none" stroke="var(--skin-shade, #e4ad8d)" stroke-width="2.6" stroke-linecap="round" opacity="0.55"/>
+    <path d="M452 1152 Q450 1235 456 1318" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.16"/>
+    <path d="M438 1418 Q444 1412 450 1418 M454 1419 Q460 1413 466 1419" fill="none" stroke="#8b5a46" stroke-opacity="0.34" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Right Leg -->
+  <g id="body_lyra_leg_r" data-rig="leg-r">
+    <path d="M608 832
+             C606 812 516 812 514 842
+             C514 874 516 920 531 1052
+             C535 1084 538 1106 538 1122
+             C534 1166 532 1210 536 1256
+             C540 1296 547 1326 548 1348
+             C548 1366 542 1390 541 1405
+             C540 1419 550 1425 570 1425
+             C590 1425 598 1418 596 1404
+             C594 1384 583 1364 583 1348
+             C584 1328 590 1304 596 1265
+             C604 1212 602 1168 598 1122
+             C598 1110 599 1094 600 1072
+             C608 968 611 886 608 832 Z"
+          fill="url(#body_lyra_skin_h)" stroke="#8b5a46" stroke-opacity="0.62" stroke-width="3.2" stroke-linejoin="round"/>
+    <ellipse cx="568" cy="1110" rx="22" ry="18" fill="url(#body_lyra_knee_tint)"/>
+    <path d="M556 1114 Q568 1122 580 1114" fill="none" stroke="var(--skin-shade, #e4ad8d)" stroke-width="2.6" stroke-linecap="round" opacity="0.55"/>
+    <path d="M572 1152 Q574 1235 568 1318" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.16"/>
+    <path d="M558 1419 Q564 1413 570 1419 M574 1418 Q580 1412 586 1418" fill="none" stroke="#8b5a46" stroke-opacity="0.34" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Torso & Neck -->
+  <g id="body_lyra_torso">
+    <path d="M482 465
+             L482 486
+             C468 494 432 496 408 505
+             C418 525 426 552 432 576
+             C436 616 443 668 442 708
+             C440 744 416 780 414 825
+             C413 854 415 876 420 894
+             C468 902 556 902 604 894
+             C609 876 611 854 610 825
+             C608 780 584 744 582 708
+             C581 668 588 616 592 576
+             C598 552 606 525 616 505
+             C592 496 556 494 542 486
+             L542 465 Z"
+          fill="url(#body_lyra_skin_h)"/>
+    <path d="M482 465 L482 486 C468 494 436 496 414 503" fill="none" stroke="#8b5a46" stroke-opacity="0.62" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M542 465 L542 486 C556 494 588 496 610 503" fill="none" stroke="#8b5a46" stroke-opacity="0.62" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M432 576 C436 616 443 668 442 708 C440 744 416 780 414 825" fill="none" stroke="#8b5a46" stroke-opacity="0.62" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M592 576 C588 616 581 668 582 708 C584 744 608 780 610 825" fill="none" stroke="#8b5a46" stroke-opacity="0.62" stroke-width="3.2" stroke-linecap="round"/>
+
+    <path d="M482 486 C495 496 529 496 542 486 L542 434 L482 434 Z"
+          fill="var(--skin-base, #f6cbb0)" stroke="#8b5a46" stroke-opacity="0.58" stroke-width="3"/>
+    <path d="M482 435 C496 456 528 456 542 435 L542 466 C524 475 500 475 482 466 Z"
+          fill="url(#body_lyra_neck_sh)"/>
+
+    <path d="M452 514 Q478 524 500 518" fill="none" stroke="var(--skin-shade, #e4ad8d)" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
+    <path d="M572 514 Q546 524 524 518" fill="none" stroke="var(--skin-shade, #e4ad8d)" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
+    <!-- Magical pixie-dust shimmer dots on collarbone -->
+    <g fill="#fff9d2" opacity="0.82">
+      <circle cx="444" cy="526" r="2.6"/>
+      <circle cx="436" cy="534" r="1.8"/>
+      <circle cx="580" cy="526" r="2.6"/>
+      <circle cx="588" cy="534" r="1.8"/>
+    </g>
+  </g>
+
+  <!-- Fairy Lavender Scalloped Base Camisole & Shorts -->
+  <g id="body_lyra_undergarment">
+    <path d="M452 497 L456 566 L467 566 L463 496 Z" fill="#f7f3ff" stroke="#c8b8eb" stroke-width="1.8"/>
+    <path d="M572 497 L568 566 L557 566 L561 496 Z" fill="#f7f3ff" stroke="#c8b8eb" stroke-width="1.8"/>
+    <path d="M435 574
+             C446 560 456 558 468 563
+             C486 572 538 572 556 563
+             C568 558 578 560 589 574
+             C590 618 584 672 583 726
+             C556 734 468 734 441 726
+             C440 672 434 618 435 574 Z"
+          fill="url(#body_lyra_under_g)" stroke="#bca9e6" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Delicate golden fairy starlight motif -->
+    <path d="M512 586 L515 595 L524 598 L515 601 L512 610 L509 601 L500 598 L509 595 Z"
+          fill="#f7d360" stroke="#c79b2c" stroke-width="1.2"/>
+    <path d="M440 572 Q458 562 476 570 Q494 578 512 574 Q530 578 548 570 Q566 562 584 572"
+          fill="none" stroke="#d9ccfa" stroke-width="3" stroke-linecap="round"/>
+
+    <path d="M441 724
+             C468 730 556 730 583 724
+             C591 756 609 788 611 826
+             C612 856 610 878 606 898
+             C580 906 544 906 517 898
+             L512 874
+             L507 898
+             C480 906 444 906 418 898
+             C414 878 412 856 413 826
+             C415 788 433 756 441 724 Z"
+          fill="url(#body_lyra_under_g)" stroke="#bca9e6" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M441 733 Q512 741 583 733" fill="none" stroke="#cfc0f2" stroke-width="2.4"/>
+    <path d="M420 892 Q462 900 505 892" fill="none" stroke="#cfc0f2" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M519 892 Q562 900 604 892" fill="none" stroke="#cfc0f2" stroke-width="2" stroke-dasharray="5 4"/>
+  </g>
+
+  <!-- Lyra's Enchanted Fairy Head: Delicate Pointed Elf Ears, Golden Ear Cuffs & Starlight Shimmer -->
+  <g id="body_lyra_head" data-rig="head">
+    <!-- Left Pointed Fairy Ear -->
+    <path d="M414 316
+             C392 308 368 294 352 284
+             C358 312 372 342 390 360
+             C400 370 411 372 418 364 Z"
+          fill="var(--skin-base, #f6cbb0)" stroke="#8b5a46" stroke-opacity="0.62" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M406 326 C390 318 376 308 366 300 C376 320 388 340 404 352" fill="none" stroke="var(--skin-shade, #e4ad8d)" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Left Golden Fairy Ear Cuff -->
+    <path d="M380 316 C384 328 390 338 398 344" fill="none" stroke="#f7cf54" stroke-width="4.2" stroke-linecap="round"/>
+    <circle cx="386" cy="330" r="3" fill="#fffdf0" stroke="#c49120" stroke-width="1"/>
+
+    <!-- Right Pointed Fairy Ear -->
+    <path d="M610 316
+             C632 308 656 294 672 284
+             C666 312 652 342 634 360
+             C624 370 613 372 606 364 Z"
+          fill="var(--skin-base, #f6cbb0)" stroke="#8b5a46" stroke-opacity="0.62" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M618 326 C634 318 648 308 658 300 C648 320 636 340 620 352" fill="none" stroke="var(--skin-shade, #e4ad8d)" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Right Golden Fairy Ear Cuff -->
+    <path d="M644 316 C640 328 634 338 626 344" fill="none" stroke="#f7cf54" stroke-width="4.2" stroke-linecap="round"/>
+    <circle cx="638" cy="330" r="3" fill="#fffdf0" stroke="#c49120" stroke-width="1"/>
+
+    <!-- Graceful Fairy Head Silhouette -->
+    <path d="M512 185
+             C446 185 404 226 404 294
+             C404 334 409 366 428 395
+             C448 424 486 441 512 441
+             C538 441 576 424 596 395
+             C615 366 620 334 620 294
+             C620 226 578 185 512 185 Z"
+          fill="url(#body_lyra_head_g)" stroke="#8b5a46" stroke-opacity="0.62" stroke-width="3.2"/>
+
+    <ellipse cx="512" cy="242" rx="54" ry="26" fill="#ffffff" opacity="0.2"/>
+    <ellipse cx="442" cy="358" rx="32" ry="20" fill="url(#body_lyra_blush_l)"/>
+    <ellipse cx="582" cy="358" rx="32" ry="20" fill="url(#body_lyra_blush_r)"/>
+
+    <!-- Delicate upturned fairy nose -->
+    <path d="M506 351 Q512 358 518 351" fill="none" stroke="var(--skin-shade, #e4ad8d)" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="512" cy="346" rx="4.8" ry="2.8" fill="#ffffff" opacity="0.38"/>
+
+    <!-- Luminous Enchanted Cheek Shimmer Marks -->
+    <g fill="#fff8d6" opacity="0.88">
+      <path d="M430 356 L432 361 L437 363 L432 365 L430 370 L428 365 L423 363 L428 361 Z"/>
+      <circle cx="442" cy="368" r="2.2"/>
+      <circle cx="424" cy="348" r="1.8"/>
+      <path d="M594 356 L596 361 L601 363 L596 365 L594 370 L592 365 L587 363 L592 361 Z"/>
+      <circle cx="582" cy="368" r="2.2"/>
+      <circle cx="600" cy="348" r="1.8"/>
+    </g>
+  </g>
+</svg>

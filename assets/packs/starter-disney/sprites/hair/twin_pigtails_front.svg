@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="hair_pigtails_f_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--hair-highlight, #9e6440)"/>
+      <stop offset="28%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </linearGradient>
+    <linearGradient id="hair_pigtails_sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Playful Crown with Sweet Feathered Wispy Bangs -->
+  <path d="M512 164
+           C436 164 388 214 388 294
+           C388 320 394 342 404 360
+           C408 320 416 286 434 268
+           C440 282 452 288 462 280
+           C466 266 474 252 486 244
+           C492 266 502 278 512 282
+           C522 278 532 266 538 244
+           C550 252 558 266 562 280
+           C572 288 584 282 590 268
+           C608 286 616 320 620 360
+           C630 342 636 320 636 294
+           C636 214 588 164 512 164 Z"
+        fill="url(#hair_pigtails_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- Cute curved face-framing side locks -->
+  <path d="M402 310 C384 352 384 398 400 444 C412 456 424 446 420 426 C412 404 414 360 402 310 Z"
+        fill="url(#hair_pigtails_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="2.5"/>
+  <path d="M622 310 C640 352 640 398 624 444 C612 456 600 446 604 426 C612 404 610 360 622 310 Z"
+        fill="url(#hair_pigtails_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="2.5"/>
+
+  <!-- Glossy crown halo -->
+  <path d="M418 228 C456 196 568 196 606 228 C582 216 546 210 512 210 C478 210 442 216 418 228 Z"
+        fill="url(#hair_pigtails_sheen)"/>
+</svg>

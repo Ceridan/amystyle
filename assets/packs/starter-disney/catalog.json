@@ -161,7 +161,7 @@
   "categories": [
     {
       "id": "body",
-      "label": "Girl",
+      "label": "Girls",
       "icon": "✨",
       "palette": "skin",
       "required": true
@@ -250,7 +250,79 @@
       ]
     }
   ],
+  "rigPivots": {
+    "doll": { "x": 512, "y": 1425 },
+    "head": { "x": 512, "y": 455 },
+    "arm-l": { "x": 416, "y": 522 },
+    "arm-r": { "x": 608, "y": 522 },
+    "leg-l": { "x": 462, "y": 850 },
+    "leg-r": { "x": 562, "y": 850 },
+    "ground": { "x": 512, "y": 1429 }
+  },
+  "poses": [
+    {
+      "id": "classic",
+      "name": "Classic",
+      "icon": "✨",
+      "transforms": {}
+    },
+    {
+      "id": "wave",
+      "name": "Wave",
+      "icon": "👋",
+      "transforms": {
+        "doll": { "rotate": -1.2 },
+        "head": { "rotate": -6 },
+        "arm-l": { "rotate": 14 },
+        "arm-r": { "rotate": -112 },
+        "leg-l": { "rotate": 3 },
+        "leg-r": { "rotate": -1.5 }
+      }
+    },
+    {
+      "id": "ballet",
+      "name": "Grace",
+      "icon": "🩰",
+      "transforms": {
+        "doll": { "ty": -10 },
+        "ground": { "scale": 0.92 },
+        "head": { "rotate": 5 },
+        "arm-l": { "rotate": 46 },
+        "arm-r": { "rotate": -46 },
+        "leg-l": { "rotate": 4 },
+        "leg-r": { "rotate": -4 }
+      }
+    },
+    {
+      "id": "cheer",
+      "name": "Star Jump",
+      "icon": "⭐",
+      "transforms": {
+        "doll": { "ty": -46 },
+        "ground": { "scale": 0.76 },
+        "head": { "rotate": -4 },
+        "arm-l": { "rotate": 114 },
+        "arm-r": { "rotate": -114 },
+        "leg-l": { "rotate": 7 },
+        "leg-r": { "rotate": -7 }
+      }
+    },
+    {
+      "id": "sweet",
+      "name": "Sweet",
+      "icon": "💖",
+      "transforms": {
+        "doll": { "rotate": 1.2 },
+        "head": { "rotate": 7 },
+        "arm-l": { "rotate": -5 },
+        "arm-r": { "rotate": 5 },
+        "leg-l": { "rotate": -2.2 },
+        "leg-r": { "rotate": 2.2 }
+      }
+    }
+  ],
   "defaultOutfit": {
+    "pose": "classic",
     "equipped": {
       "body": "girl_body_classic",
       "face": "girl_face_smile",
@@ -300,6 +372,51 @@
       }
     },
     {
+      "id": "girl_body_mia",
+      "category": "body",
+      "name": "Mia",
+      "layers": {
+        "body": "sprites/girl/body_mia.svg"
+      },
+      "tintable": true,
+      "colorKey": "skin",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "girl_body_lyra",
+      "category": "body",
+      "name": "Lyra",
+      "layers": {
+        "body": "sprites/girl/body_lyra.svg"
+      },
+      "tintable": true,
+      "colorKey": "skin",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "girl_body_chloe",
+      "category": "body",
+      "name": "Chloe",
+      "layers": {
+        "body": "sprites/girl/body_chloe.svg"
+      },
+      "tintable": true,
+      "colorKey": "skin",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
       "id": "girl_face_smile",
       "category": "face",
       "name": "Warm Smile",
@@ -335,6 +452,36 @@
       "name": "Starry Eyed",
       "layers": {
         "face": "sprites/girl/face_starry.svg"
+      },
+      "tintable": true,
+      "colorKey": "eye",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "girl_face_dreamy",
+      "category": "face",
+      "name": "Dreamy Smile",
+      "layers": {
+        "face": "sprites/girl/face_dreamy.svg"
+      },
+      "tintable": true,
+      "colorKey": "eye",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "girl_face_giggle",
+      "category": "face",
+      "name": "Happy Giggle",
+      "layers": {
+        "face": "sprites/girl/face_giggle.svg"
       },
       "tintable": true,
       "colorKey": "eye",
@@ -415,6 +562,102 @@
       "layers": {
         "hair_back": "sprites/hair/twin_buns_back.svg",
         "hair_front": "sprites/hair/twin_buns_front.svg"
+      },
+      "tintable": true,
+      "colorKey": "hair",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "hair_side_braid",
+      "category": "hair",
+      "name": "Fairy Braid",
+      "layers": {
+        "hair_back": "sprites/hair/side_braid_back.svg",
+        "hair_front": "sprites/hair/side_braid_front.svg"
+      },
+      "tintable": true,
+      "colorKey": "hair",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "hair_twin_pigtails",
+      "category": "hair",
+      "name": "Ribbon Pigtails",
+      "layers": {
+        "hair_back": "sprites/hair/twin_pigtails_back.svg",
+        "hair_front": "sprites/hair/twin_pigtails_front.svg"
+      },
+      "tintable": true,
+      "colorKey": "hair",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "hair_bouncy_curls",
+      "category": "hair",
+      "name": "Bouncy Curls",
+      "layers": {
+        "hair_back": "sprites/hair/bouncy_curls_back.svg",
+        "hair_front": "sprites/hair/bouncy_curls_front.svg"
+      },
+      "tintable": true,
+      "colorKey": "hair",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "hair_half_up_bow",
+      "category": "hair",
+      "name": "Half-Up Waves",
+      "layers": {
+        "hair_back": "sprites/hair/half_up_bow_back.svg",
+        "hair_front": "sprites/hair/half_up_bow_front.svg"
+      },
+      "tintable": true,
+      "colorKey": "hair",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "hair_ballerina_bun",
+      "category": "hair",
+      "name": "Ballerina Bun",
+      "layers": {
+        "hair_back": "sprites/hair/ballerina_bun_back.svg",
+        "hair_front": "sprites/hair/ballerina_bun_front.svg"
+      },
+      "tintable": true,
+      "colorKey": "hair",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "hair_sweet_pixie",
+      "category": "hair",
+      "name": "Sweet Pixie",
+      "layers": {
+        "hair_back": "sprites/hair/sweet_pixie_back.svg",
+        "hair_front": "sprites/hair/sweet_pixie_front.svg"
       },
       "tintable": true,
       "colorKey": "hair",
@@ -653,6 +896,7 @@
       "id": "acc_tiara",
       "category": "accessory",
       "name": "Golden Tiara",
+      "rigBind": "head",
       "layers": {
         "accessory": "sprites/accessories/acc_tiara.svg"
       },
@@ -668,6 +912,7 @@
       "id": "acc_cat_ears",
       "category": "accessory",
       "name": "Cat Ears Headband",
+      "rigBind": "head",
       "layers": {
         "accessory": "sprites/accessories/acc_cat_ears.svg"
       },
@@ -683,6 +928,7 @@
       "id": "acc_heart_glasses",
       "category": "accessory",
       "name": "Heart Glasses",
+      "rigBind": "head",
       "layers": {
         "accessory": "sprites/accessories/acc_heart_glasses.svg"
       },

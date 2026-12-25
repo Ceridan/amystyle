@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <!-- Joyful raised eyebrows -->
+  <path d="M434 278 C449 266 473 266 492 276" fill="none" stroke="#6c4534" stroke-width="5" stroke-linecap="round"/>
+  <path d="M590 278 C575 266 551 266 532 276" fill="none" stroke="#6c4534" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- LEFT HAPPY LAUGHING EYE ARC -->
+  <g id="face_giggle_left_eye">
+    <path d="M434 326 C447 302 478 302 494 324" fill="none" stroke="#3a2329" stroke-width="8" stroke-linecap="round"/>
+    <path d="M435 322 C425 317 419 310 416 303 C424 306 432 311 439 316 Z" fill="#3a2329"/>
+    <path d="M442 315 C434 309 430 303 428 297 C435 301 441 306 446 311 Z" fill="#3a2329"/>
+    <path d="M444 338 Q466 331 488 338" fill="none" stroke="#c8867a" stroke-opacity="0.42" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- RIGHT HAPPY LAUGHING EYE ARC -->
+  <g id="face_giggle_right_eye">
+    <path d="M590 326 C577 302 546 302 530 324" fill="none" stroke="#3a2329" stroke-width="8" stroke-linecap="round"/>
+    <path d="M589 322 C599 317 605 310 608 303 C600 306 592 311 585 316 Z" fill="#3a2329"/>
+    <path d="M582 315 C590 309 594 303 596 297 C589 301 583 306 578 311 Z" fill="#3a2329"/>
+    <path d="M580 338 Q558 331 536 338" fill="none" stroke="#c8867a" stroke-opacity="0.42" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Joyful cheek sparkles -->
+  <ellipse cx="440" cy="356" rx="9" ry="4.5" fill="#ffffff" opacity="0.52"/>
+  <ellipse cx="584" cy="356" rx="9" ry="4.5" fill="#ffffff" opacity="0.52"/>
+
+  <!-- Beaming open happy giggle mouth -->
+  <g id="face_giggle_mouth">
+    <path d="M475 378
+             C494 384 530 384 549 378
+             C545 408 530 420 512 420
+             C494 420 479 408 475 378 Z"
+          fill="#c45669"/>
+    <path d="M480 381 C496 388 528 388 544 381 C540 391 527 395 512 395 C497 395 484 391 480 381 Z" fill="#fffdf9"/>
+    <path d="M491 408 Q512 397 533 408 Q524 419 512 419 Q500 419 491 408 Z" fill="#f59aa8"/>
+    <path d="M473 377 C494 385 530 385 551 377" fill="none" stroke="#994352" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M476 380 C481 409 496 420 512 420 C528 420 543 409 548 380" fill="none" stroke="#b35364" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M499 425 Q512 429 525 425" fill="none" stroke="#e47a8b" stroke-width="3.2" stroke-linecap="round" opacity="0.6"/>
+  </g>
+</svg>

@@ -12,31 +12,47 @@
     </linearGradient>
   </defs>
 
-  <!-- Casual Short-Sleeve Tee Silhouette -->
+  <!-- Short Sleeves (rigged around shoulders behind tee torso) -->
+  <g id="top_cat_tee_sleeves">
+    <g id="top_cat_tee_sleeve_l" data-rig="arm-l">
+      <path d="M442 498
+               C412 496 382 522 362 586
+               C358 602 358 614 362 622
+               C378 634 404 636 422 624
+               L436 592
+               C446 566 450 518 442 498 Z"
+            fill="url(#top_cat_tee_g)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M362 616 C378 628 404 630 422 618" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="7.5" stroke-linecap="round"/>
+    </g>
+    <g id="top_cat_tee_sleeve_r" data-rig="arm-r">
+      <path d="M582 498
+               C612 496 642 522 662 586
+               C666 602 666 614 662 622
+               C646 634 620 636 602 624
+               L588 592
+               C578 566 574 518 582 498 Z"
+            fill="url(#top_cat_tee_g)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M662 616 C646 628 620 630 602 618" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="7.5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Casual Short-Sleeve Tee Body -->
   <path d="M472 494
-           L422 500
-           C396 506 376 534 362 586
-           C358 602 358 614 362 622
-           C378 634 404 636 422 624
-           L430 604
+           L428 500
+           C426 544 430 582 430 604
            C434 648 436 692 434 734
            C472 746 552 746 590 734
            C588 692 590 648 594 604
-           L602 624
-           C620 636 646 634 662 622
-           C666 614 666 602 662 586
-           C648 534 628 506 602 500
+           C594 582 598 544 596 500
            L552 494
            C534 522 490 522 472 494 Z"
         fill="url(#top_cat_tee_g)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
-  <path d="M472 494 L422 500 C396 506 376 534 362 586 L362 622 C378 634 404 636 422 624 L430 604 C434 648 436 692 434 734 C472 746 552 746 590 734 C588 692 590 648 594 604 L602 624 C620 636 646 634 662 622 L662 586 C648 534 628 506 602 500 L552 494 C534 522 490 522 472 494 Z"
+  <path d="M472 494 L428 500 C426 544 430 582 430 604 C434 648 436 692 434 734 C472 746 552 746 590 734 C588 692 590 648 594 604 C594 582 598 544 596 500 L552 494 C534 522 490 522 472 494 Z"
         fill="url(#top_cat_tee_sh)"/>
 
-  <!-- Contrast Ringer Neckband & Sleeve Cuffs -->
+  <!-- Contrast Ringer Neckband & Hem Stitch -->
   <path d="M468 494 C488 526 536 526 556 494" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="9" stroke-linecap="round"/>
   <path d="M468 494 C488 526 536 526 556 494" fill="none" stroke="#5a3d4a" stroke-opacity="0.62" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M362 616 C378 628 404 630 422 618" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="7.5" stroke-linecap="round"/>
-  <path d="M662 616 C646 628 620 630 602 618" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="7.5" stroke-linecap="round"/>
   <path d="M438 726 Q512 738 586 726" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2.2" stroke-dasharray="6 5"/>
 
   <!-- Adorable Kitty & Paw Chest Emblem -->

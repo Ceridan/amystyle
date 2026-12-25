@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="hair_half_up_f_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--hair-highlight, #9e6440)"/>
+      <stop offset="28%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </linearGradient>
+    <linearGradient id="hair_half_up_sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Romantic Half-Up Pulled Crown with Curtain Bangs -->
+  <path d="M512 162
+           C436 162 386 212 384 294
+           C384 328 392 356 402 378
+           C406 330 422 280 456 254
+           C478 238 498 228 512 220
+           C526 228 546 238 568 254
+           C602 280 618 330 622 378
+           C632 356 640 328 640 294
+           C638 212 588 162 512 162 Z"
+        fill="url(#hair_half_up_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- Graceful Curtain Bangs framing cheekbones softly -->
+  <path d="M510 198 C472 206 436 238 414 288 C398 326 392 374 398 424 C408 408 416 376 420 338 C428 286 462 246 510 226 Z"
+        fill="url(#hair_half_up_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M514 198 C552 206 588 238 610 288 C626 326 632 374 626 424 C616 408 608 376 604 338 C596 286 562 246 514 226 Z"
+        fill="url(#hair_half_up_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Crown glossy halo & pulled-back strand texture -->
+  <path d="M418 224 C456 194 568 194 606 224 C582 212 546 206 512 206 C478 206 442 212 418 224 Z"
+        fill="url(#hair_half_up_sheen)"/>
+  <path d="M430 250 C456 222 486 208 508 204 M594 250 C568 222 538 208 516 204"
+        fill="none" stroke="var(--hair-shade, #482615)" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
+</svg>
