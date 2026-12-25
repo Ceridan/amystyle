@@ -12,39 +12,6 @@
       "offset": { "x": 0, "y": 0, "scale": 1 }
     },
     {
-      "id": "girl_body_mia",
-      "category": "body",
-      "name": "Mia",
-      "layers": {
-        "body": "sprites/girl/body_mia.svg"
-      },
-      "tintable": true,
-      "colorKey": "skin",
-      "offset": { "x": 0, "y": 0, "scale": 1 }
-    },
-    {
-      "id": "girl_body_lyra",
-      "category": "body",
-      "name": "Lyra",
-      "layers": {
-        "body": "sprites/girl/body_lyra.svg"
-      },
-      "tintable": true,
-      "colorKey": "skin",
-      "offset": { "x": 0, "y": 0, "scale": 1 }
-    },
-    {
-      "id": "girl_body_chloe",
-      "category": "body",
-      "name": "Chloe",
-      "layers": {
-        "body": "sprites/girl/body_chloe.svg"
-      },
-      "tintable": true,
-      "colorKey": "skin",
-      "offset": { "x": 0, "y": 0, "scale": 1 }
-    },
-    {
       "id": "girl_face_smile",
       "category": "face",
       "name": "Warm Smile",

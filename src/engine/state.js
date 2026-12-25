@@ -214,7 +214,6 @@ function deepCloneState(state) {
       Object.entries(state.multiEquipped).map(([k, arr]) => [k, [...arr]])
     ),
     colors: { ...state.colors },
-    pose: state.pose || 'classic',
     petPosition: {
       xPct: state.petPosition.xPct,
       yPct: state.petPosition.yPct,
@@ -307,22 +306,6 @@ function enforceMutualExclusion(pack, equipped, multiEquipped, priorityCategoryI
   }
 }
 
-function isValidPoseId(pack, poseId) {
-  if (typeof poseId !== 'string' || !poseId.trim()) return false;
-  if (pack.posesById instanceof Map) return pack.posesById.has(poseId);
-  if (Array.isArray(pack.poses) && pack.poses.length > 0) {
-    return pack.poses.some((p) => p.id === poseId);
-  }
-  return poseId === 'classic';
-}
-
-function getDefaultPoseId(pack) {
-  const candidate = pack.defaultOutfit?.pose;
-  if (isValidPoseId(pack, candidate)) return candidate;
-  if (Array.isArray(pack.poses) && pack.poses.length > 0) return pack.poses[0].id;
-  return 'classic';
-}
-
 /**
  * Builds the default valid state for a pack.
  * @param {object} pack
@@ -378,7 +361,6 @@ function buildDefaultState(pack) {
     equipped,
     multiEquipped,
     colors,
-    pose: getDefaultPoseId(pack),
     petPosition,
     stickers: [],
   };
@@ -490,14 +472,11 @@ function sanitizeSnapshot(pack, rawSnapshot) {
     }
   }
 
-  const pose = isValidPoseId(pack, rawSnapshot.pose) ? rawSnapshot.pose : base.pose;
-
   return {
     packId: pack.packId,
     equipped,
     multiEquipped,
     colors,
-    pose,
     petPosition,
     stickers,
   };
@@ -628,15 +607,6 @@ export function createOutfitStore(pack, options = { storageKey: 'amystyle_state_
 
       const next = deepCloneState(state);
       next.colors[colorKey] = norm;
-      return commit(next);
-    },
-
-    setPose(poseId) {
-      if (!isValidPoseId(pack, poseId)) return false;
-      if (state.pose === poseId) return false;
-
-      const next = deepCloneState(state);
-      next.pose = poseId;
       return commit(next);
     },
 
@@ -849,12 +819,6 @@ export function createOutfitStore(pack, options = { storageKey: 'amystyle_state_
           next.colors.accessory = accentHex;
           next.colors.pet_accessory = accentHex;
         }
-      }
-
-      // Optional fun pose variety during Surprise Me!
-      if (Array.isArray(pack.poses) && pack.poses.length > 1) {
-        const pickedPose = pickRandom(pack.poses, rng);
-        if (pickedPose) next.pose = pickedPose.id;
       }
 
       // Final invariant guard

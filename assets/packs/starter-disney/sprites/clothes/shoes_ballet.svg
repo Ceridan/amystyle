@@ -12,7 +12,7 @@
   </defs>
 
   <!-- LEFT FAIRYTALE GLASS SLIPPER / RIBBON BALLET FLAT -->
-  <g id="shoes_ballet_left" data-rig="leg-l">
+  <g id="shoes_ballet_left">
     <!-- Crisscrossing dainty satin ankle ribbons -->
     <path d="M439 1332 L477 1352 M477 1332 L439 1352 M440 1350 L476 1370 M476 1350 L440 1370"
           fill="none" stroke="var(--item-primary, #eb6ca8)" stroke-width="5.2" stroke-linecap="round"/>
@@ -38,7 +38,7 @@
   </g>
 
   <!-- RIGHT FAIRYTALE GLASS SLIPPER / RIBBON BALLET FLAT -->
-  <g id="shoes_ballet_right" data-rig="leg-r">
+  <g id="shoes_ballet_right">
     <path d="M547 1332 L585 1352 M585 1332 L547 1352 M548 1350 L584 1370 M584 1350 L548 1370"
           fill="none" stroke="var(--item-primary, #eb6ca8)" stroke-width="5.2" stroke-linecap="round"/>
     <path d="M547 1332 L585 1352 M585 1332 L547 1352"
