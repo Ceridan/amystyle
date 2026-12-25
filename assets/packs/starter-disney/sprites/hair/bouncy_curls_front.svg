@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="hair_curls_f_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--hair-highlight, #9e6440)"/>
+      <stop offset="30%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Scalloped Curly Crown & Soft Bouncy Ringlets Framing the Forehead -->
+  <path d="M512 152
+           C478 148 448 164 434 184
+           C400 184 376 214 382 250
+           C366 276 370 314 394 334
+           C398 300 410 272 428 258
+           C436 274 456 278 470 264
+           C478 248 490 242 504 252
+           C512 268 530 270 542 254
+           C554 242 570 248 576 266
+           C590 278 604 274 610 260
+           C622 276 628 302 630 334
+           C654 314 658 276 642 250
+           C648 214 624 184 590 184
+           C576 164 546 148 512 152 Z"
+        fill="url(#hair_curls_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- Sweet bouncy front ringlets beside cheeks -->
+  <path d="M398 310 C376 334 372 368 390 392 C376 416 384 448 408 456 C418 440 412 418 404 402 C416 380 414 344 398 310 Z"
+        fill="url(#hair_curls_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M626 310 C648 334 652 368 634 392 C648 416 640 448 616 456 C606 440 612 418 620 402 C608 380 610 344 626 310 Z"
+        fill="url(#hair_curls_f_g)" stroke="var(--hair-shade, #482615)" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <!-- Soft ringlet sheen accents -->
+  <g fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="5.5" stroke-linecap="round" opacity="0.65">
+    <path d="M442 204 C466 190 492 192 508 206"/>
+    <path d="M524 202 C548 188 576 192 590 208"/>
+    <path d="M402 232 C392 248 394 268 408 278"/>
+    <path d="M622 232 C632 248 630 268 616 278"/>
+  </g>
+</svg>

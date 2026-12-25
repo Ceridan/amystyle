@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="hair_pigtails_b_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--hair-highlight, #9e6440)"/>
+      <stop offset="22%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="82%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle back crown base -->
+  <path d="M512 164 C434 164 388 214 388 294 C388 354 412 406 456 426 L568 426 C612 406 636 354 636 294 C636 214 590 164 512 164 Z"
+        fill="var(--hair-shade, #482615)"/>
+
+  <!-- LEFT BOUNCY HIGH PIGTAIL -->
+  <g id="hair_pigtails_left">
+    <path d="M402 222
+             C346 210 296 254 276 334
+             C258 408 268 494 252 574
+             C242 624 256 672 292 698
+             C306 672 324 662 342 678
+             C364 654 378 604 370 538
+             C362 474 374 414 376 356
+             C378 302 396 266 414 246 Z"
+          fill="url(#hair_pigtails_b_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.6" stroke-linejoin="round"/>
+    <path d="M352 254 C314 310 302 410 292 520 C286 584 294 634 312 664"
+          fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="11" stroke-linecap="round" opacity="0.54"/>
+    <path d="M368 334 C346 420 342 522 332 624"
+          fill="none" stroke="var(--hair-shade, #482615)" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+    <!-- Cute Ribbon Bow at Left Pigtail Base -->
+    <g transform="rotate(-24 392 228)">
+      <path d="M392 228 C372 208 354 214 360 232 C366 246 382 240 392 232 Z" fill="#f7a8c4" stroke="#964968" stroke-width="2.4"/>
+      <path d="M392 228 C412 208 430 214 424 232 C418 246 402 240 392 232 Z" fill="#f7a8c4" stroke="#964968" stroke-width="2.4"/>
+      <circle cx="392" cy="230" r="7" fill="#ffd9e6" stroke="#964968" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- RIGHT BOUNCY HIGH PIGTAIL -->
+  <g id="hair_pigtails_right">
+    <path d="M622 222
+             C678 210 728 254 748 334
+             C766 408 756 494 772 574
+             C782 624 768 672 732 698
+             C718 672 700 662 682 678
+             C660 654 646 604 654 538
+             C662 474 650 414 648 356
+             C646 302 628 266 610 246 Z"
+          fill="url(#hair_pigtails_b_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.6" stroke-linejoin="round"/>
+    <path d="M672 254 C710 310 722 410 732 520 C738 584 730 634 712 664"
+          fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="11" stroke-linecap="round" opacity="0.54"/>
+    <path d="M656 334 C678 420 682 522 692 624"
+          fill="none" stroke="var(--hair-shade, #482615)" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+    <!-- Cute Ribbon Bow at Right Pigtail Base -->
+    <g transform="rotate(24 632 228)">
+      <path d="M632 228 C612 208 594 214 600 232 C606 246 622 240 632 232 Z" fill="#f7a8c4" stroke="#964968" stroke-width="2.4"/>
+      <path d="M632 228 C652 208 670 214 664 232 C658 246 642 240 632 232 Z" fill="#f7a8c4" stroke="#964968" stroke-width="2.4"/>
+      <circle cx="632" cy="230" r="7" fill="#ffd9e6" stroke="#964968" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

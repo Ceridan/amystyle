@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="face_dreamy_iris_l" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221933" stop-opacity="0.52"/>
+      <stop offset="35%" stop-color="var(--eye-color, #4a88d8)"/>
+      <stop offset="82%" stop-color="var(--eye-color, #4a88d8)"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.62"/>
+    </linearGradient>
+    <linearGradient id="face_dreamy_iris_r" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221933" stop-opacity="0.52"/>
+      <stop offset="35%" stop-color="var(--eye-color, #4a88d8)"/>
+      <stop offset="82%" stop-color="var(--eye-color, #4a88d8)"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.62"/>
+    </linearGradient>
+    <clipPath id="face_dreamy_clip_l">
+      <path d="M437 326 C442 308 462 304 479 307 C490 310 495 319 494 330 C491 345 475 351 458 350 C443 349 436 338 437 326 Z"/>
+    </clipPath>
+    <clipPath id="face_dreamy_clip_r">
+      <path d="M587 326 C582 308 562 304 545 307 C534 310 529 319 530 330 C533 345 549 351 566 350 C581 349 588 338 587 326 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Gentle arched princess eyebrows -->
+  <path d="M434 286 C450 274 474 274 493 284" fill="none" stroke="#6c4534" stroke-width="4.8" stroke-linecap="round"/>
+  <path d="M590 286 C574 274 550 274 531 284" fill="none" stroke="#6c4534" stroke-width="4.8" stroke-linecap="round"/>
+
+  <!-- Soft dreamy eyelid shadow & crease -->
+  <path d="M439 301 C455 292 478 293 493 302" fill="none" stroke="#9e6d58" stroke-opacity="0.56" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M585 301 C569 292 546 293 531 302" fill="none" stroke="#9e6d58" stroke-opacity="0.56" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- LEFT DREAMY EYE -->
+  <g id="face_dreamy_left_eye">
+    <path d="M437 326 C442 308 462 304 479 307 C490 310 495 319 494 330 C491 345 475 351 458 350 C443 349 436 338 437 326 Z" fill="#fffdfe"/>
+    <g clip-path="url(#face_dreamy_clip_l)">
+      <path d="M432 304 Q466 316 498 304 L498 320 Q466 325 432 320 Z" fill="#c7cce0" opacity="0.48"/>
+      <ellipse cx="468" cy="326" rx="19.5" ry="21" fill="var(--eye-color, #4a88d8)"/>
+      <ellipse cx="468" cy="326" rx="19.5" ry="21" fill="url(#face_dreamy_iris_l)"/>
+      <path d="M454 336 Q468 345 482 336 Q468 340 454 336 Z" fill="#ffffff" opacity="0.58"/>
+      <ellipse cx="468" cy="327" rx="9.5" ry="10.5" fill="#231926"/>
+      <ellipse cx="459" cy="318" rx="5.5" ry="6.2" transform="rotate(-14 459 318)" fill="#ffffff"/>
+      <circle cx="477" cy="334" r="3" fill="#ffffff" opacity="0.9"/>
+    </g>
+    <path d="M443 346 Q466 353 489 342" fill="none" stroke="#6c454a" stroke-opacity="0.52" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Plush long dreamy lashes -->
+    <path d="M430 318
+             C440 304 464 299 485 305
+             C493 308 496 315 495 321
+             C490 315 483 312 475 310
+             C458 308 444 313 437 326
+             C432 325 429 322 430 318 Z"
+          fill="#3a2329"/>
+    <path d="M434 314 C424 309 419 303 416 297 C423 300 431 305 438 309 Z" fill="#3a2329"/>
+    <path d="M439 309 C431 302 427 297 425 292 C432 296 439 301 444 305 Z" fill="#3a2329"/>
+    <path d="M445 306 C440 300 437 295 436 291 C442 295 447 299 451 303 Z" fill="#3a2329"/>
+  </g>
+
+  <!-- RIGHT DREAMY EYE -->
+  <g id="face_dreamy_right_eye">
+    <path d="M587 326 C582 308 562 304 545 307 C534 310 529 319 530 330 C533 345 549 351 566 350 C581 349 588 338 587 326 Z" fill="#fffdfe"/>
+    <g clip-path="url(#face_dreamy_clip_r)">
+      <path d="M526 304 Q558 316 592 304 L592 320 Q558 325 526 320 Z" fill="#c7cce0" opacity="0.48"/>
+      <ellipse cx="556" cy="326" rx="19.5" ry="21" fill="var(--eye-color, #4a88d8)"/>
+      <ellipse cx="556" cy="326" rx="19.5" ry="21" fill="url(#face_dreamy_iris_r)"/>
+      <path d="M542 336 Q556 345 570 336 Q556 340 542 336 Z" fill="#ffffff" opacity="0.58"/>
+      <ellipse cx="556" cy="327" rx="9.5" ry="10.5" fill="#231926"/>
+      <ellipse cx="547" cy="318" rx="5.5" ry="6.2" transform="rotate(-14 547 318)" fill="#ffffff"/>
+      <circle cx="565" cy="334" r="3" fill="#ffffff" opacity="0.9"/>
+    </g>
+    <path d="M581 346 Q558 353 535 342" fill="none" stroke="#6c454a" stroke-opacity="0.52" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M594 318
+             C584 304 560 299 539 305
+             C531 308 528 315 529 321
+             C534 315 541 312 549 310
+             C566 308 580 313 587 326
+             C592 325 595 322 594 318 Z"
+          fill="#3a2329"/>
+    <path d="M590 314 C600 309 605 303 608 297 C601 300 593 305 586 309 Z" fill="#3a2329"/>
+    <path d="M585 309 C593 302 597 297 599 292 C592 296 585 301 580 305 Z" fill="#3a2329"/>
+    <path d="M579 306 C584 300 587 295 588 291 C582 295 577 299 573 303 Z" fill="#3a2329"/>
+  </g>
+
+  <!-- Gentle glossy closed princess smile -->
+  <g id="face_dreamy_mouth">
+    <path d="M484 388 C496 382 505 384 512 387 C519 384 528 382 540 388 C530 403 520 406 512 406 C504 406 494 403 484 388 Z"
+          fill="#eb8296"/>
+    <path d="M481 387 C496 396 528 396 543 387" fill="none" stroke="#994352" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="508" cy="398" rx="9" ry="2.6" fill="#ffffff" opacity="0.46"/>
+  </g>
+</svg>

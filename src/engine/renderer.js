@@ -8,6 +8,158 @@ import { applyColorDerivation } from './state.js';
 
 const PET_LAYERS = new Set(['pet', 'pet_accessory']);
 const SPECIAL_LAYERS = new Set(['pet', 'pet_accessory', 'stickers']);
+const NON_CHARACTER_LAYERS = new Set(['background', 'pet', 'pet_accessory', 'stickers']);
+const HEAD_BOUND_LAYERS = new Set(['face', 'hair_back', 'hair_front']);
+const LIMB_BONES = new Set(['arm-l', 'arm-r', 'leg-l', 'leg-r']);
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+const DEFAULT_RIG_PIVOTS = Object.freeze({
+  doll: { x: 512, y: 1425 },
+  head: { x: 512, y: 455 },
+  'arm-l': { x: 416, y: 522 },
+  'arm-r': { x: 608, y: 522 },
+  'leg-l': { x: 462, y: 850 },
+  'leg-r': { x: 562, y: 850 },
+  ground: { x: 512, y: 1429 },
+});
+
+/**
+ * Resolves a pose definition from a pack by ID (falls back to empty classic pose).
+ * @param {object} pack
+ * @param {string} poseId
+ * @returns {{ id: string, transforms: Record<string, object> }}
+ */
+export function resolvePose(pack, poseId) {
+  if (pack?.posesById instanceof Map && poseId && pack.posesById.has(poseId)) {
+    return pack.posesById.get(poseId);
+  }
+  if (Array.isArray(pack?.poses)) {
+    const found = pack.poses.find((p) => p.id === poseId);
+    if (found) return found;
+  }
+  return { id: 'classic', transforms: {} };
+}
+
+/**
+ * Formats an SVG `transform` attribute string for a single rig bone.
+ * @param {object | undefined} spec
+ * @param {{ x: number, y: number } | undefined} pivot
+ * @returns {string}
+ */
+export function buildBoneTransform(spec, pivot) {
+  if (!spec || typeof spec !== 'object') return '';
+  const px = Number.isFinite(pivot?.x) ? pivot.x : 512;
+  const py = Number.isFinite(pivot?.y) ? pivot.y : 768;
+  const parts = [];
+
+  const tx = Number.isFinite(spec.tx) ? spec.tx : 0;
+  const ty = Number.isFinite(spec.ty) ? spec.ty : 0;
+  if (tx !== 0 || ty !== 0) {
+    parts.push(`translate(${tx} ${ty})`);
+  }
+
+  const rot = Number.isFinite(spec.rotate) ? spec.rotate : 0;
+  if (rot !== 0) {
+    parts.push(`rotate(${rot} ${px} ${py})`);
+  }
+
+  const sc = Number.isFinite(spec.scale) && spec.scale > 0 ? spec.scale : 1;
+  if (sc !== 1) {
+    parts.push(`translate(${px} ${py}) scale(${sc}) translate(${-px} ${-py})`);
+  }
+
+  return parts.join(' ');
+}
+
+function isHeadBoundSprite(layerName, item) {
+  return HEAD_BOUND_LAYERS.has(layerName) || item?.rigBind === 'head';
+}
+
+function getEffectiveBoneTransforms(pose, clampLimbs = false) {
+  const raw = pose?.transforms || {};
+  if (!clampLimbs) return raw;
+  const filtered = {};
+  for (const [bone, spec] of Object.entries(raw)) {
+    if (!LIMB_BONES.has(bone)) filtered[bone] = spec;
+  }
+  return filtered;
+}
+
+/**
+ * Injects bone-rig SVG `transform` attributes into a raw SVG string for offscreen Canvas export.
+ * Mirrors the exact transform hierarchy applied to live DOM SVGs.
+ * @param {string} svgText
+ * @param {{ layerName: string, item?: object, pose?: object, rigPivots?: object, clampLimbs?: boolean }} options
+ * @returns {string}
+ */
+export function applyPoseToSvgString(
+  svgText,
+  { layerName, item = null, pose = null, rigPivots = DEFAULT_RIG_PIVOTS, clampLimbs = false } = {}
+) {
+  if (typeof svgText !== 'string' || !svgText) return '';
+  if (NON_CHARACTER_LAYERS.has(layerName)) return svgText;
+
+  const pivots = { ...DEFAULT_RIG_PIVOTS, ...(rigPivots || {}) };
+  const transforms = getEffectiveBoneTransforms(pose, clampLimbs);
+  if (Object.keys(transforms).length === 0) return svgText;
+
+  // 1. Apply transforms to explicitly tagged elements (`data-rig="..."`)
+  let result = svgText.replace(
+    /<([a-zA-Z][\w:-]*)(\b[^>]*\bdata-rig\s*=\s*(["'])([^"']+)\3[^>]*?)(\/?)>/g,
+    (full, tag, attrs, _q, bone, selfClose) => {
+      const tf = buildBoneTransform(transforms[bone], pivots[bone]);
+      if (!tf) return full;
+      let nextAttrs = attrs;
+      if (/\btransform\s*=\s*["'][^"']*["']/.test(nextAttrs)) {
+        nextAttrs = nextAttrs.replace(
+          /\btransform\s*=\s*(["'])([^"']*)\1/,
+          (_m, q, existing) => `transform=${q}${tf} ${existing}${q}`
+        );
+      } else {
+        nextAttrs += ` transform="${tf}"`;
+      }
+      return `<${tag}${nextAttrs}${selfClose}>`;
+    }
+  );
+
+  // 2. Wrap non-<defs>, non-ground content in doll (+ optional head) rig group(s)
+  const dollTf = buildBoneTransform(transforms.doll, pivots.doll);
+  const headBound = isHeadBoundSprite(layerName, item);
+  const headTf = headBound ? buildBoneTransform(transforms.head, pivots.head) : '';
+
+  if (!dollTf && !headTf) return result;
+
+  const openMatch = /<svg\b[^>]*>/i.exec(result);
+  const closeIdx = result.lastIndexOf('</svg>');
+  if (!openMatch || closeIdx < 0) return result;
+
+  const openEnd = openMatch.index + openMatch[0].length;
+  const inner = result.slice(openEnd, closeIdx);
+
+  // Keep <defs>...</defs> and ground shadow element(s) outside the doll transform wrapper
+  const extracted = [];
+  let body = inner.replace(/<defs\b[^>]*>[\s\S]*?<\/defs>/gi, (m) => {
+    extracted.push(m);
+    return '';
+  });
+  body = body.replace(
+    /<([a-zA-Z][\w:-]*)\b[^>]*\bdata-rig\s*=\s*["']ground["'][^>]*\/>/gi,
+    (m) => {
+      extracted.push(m);
+      return '';
+    }
+  );
+
+  let wrapped = body;
+  if (headTf) {
+    wrapped = `<g data-rig="head" transform="${headTf}">${wrapped}</g>`;
+  }
+  if (dollTf) {
+    wrapped = `<g data-rig-root="doll" transform="${dollTf}">${wrapped}</g>`;
+  }
+
+  return `${result.slice(0, openEnd)}${extracted.join('')}${wrapped}${result.slice(closeIdx)}`;
+}
 
 /**
  * Determines whether an asset URL points to an SVG sprite.
@@ -258,20 +410,99 @@ function collectActiveSpritesByLayer(pack, state) {
   return byLayer;
 }
 
-function applyOffsetStyle(el, offset, refWidth, refHeight) {
+function applyOffsetStyle(el, offset, refWidth, refHeight, dollSpec = null, dollPivot = null) {
   const x = Number.isFinite(offset?.x) ? offset.x : 0;
   const y = Number.isFinite(offset?.y) ? offset.y : 0;
   const scale = Number.isFinite(offset?.scale) && offset.scale > 0 ? offset.scale : 1;
 
-  if (x === 0 && y === 0 && scale === 1) {
+  const parts = [];
+  if (dollSpec) {
+    const dtx = Number.isFinite(dollSpec.tx) ? (dollSpec.tx / refWidth) * 100 : 0;
+    const dty = Number.isFinite(dollSpec.ty) ? (dollSpec.ty / refHeight) * 100 : 0;
+    const drot = Number.isFinite(dollSpec.rotate) ? dollSpec.rotate : 0;
+    if (dtx !== 0 || dty !== 0) parts.push(`translate(${dtx}%, ${dty}%)`);
+    if (drot !== 0) parts.push(`rotate(${drot}deg)`);
+  }
+
+  if (x !== 0 || y !== 0 || scale !== 1) {
+    const xPct = (x / refWidth) * 100;
+    const yPct = (y / refHeight) * 100;
+    parts.push(`translate(${xPct}%, ${yPct}%) scale(${scale})`);
+  }
+
+  if (parts.length === 0) {
     el.style.transform = '';
     el.style.transformOrigin = '';
   } else {
-    const xPct = (x / refWidth) * 100;
-    const yPct = (y / refHeight) * 100;
-    el.style.transform = `translate(${xPct}%, ${yPct}%) scale(${scale})`;
-    el.style.transformOrigin = 'center center';
+    el.style.transform = parts.join(' ');
+    if (dollSpec && dollPivot) {
+      el.style.transformOrigin = `${(dollPivot.x / refWidth) * 100}% ${(dollPivot.y / refHeight) * 100}%`;
+    } else {
+      el.style.transformOrigin = 'center center';
+    }
   }
+}
+
+function prepareRiggedSvgDom(svgEl, layerName, item) {
+  if (!svgEl || NON_CHARACTER_LAYERS.has(layerName)) return;
+  if (svgEl.querySelector('[data-rig-root="doll"]')) return;
+
+  const doc = svgEl.ownerDocument || document;
+  const dollGroup = doc.createElementNS(SVG_NS, 'g');
+  dollGroup.setAttribute('data-rig-root', 'doll');
+
+  let targetParent = dollGroup;
+  if (isHeadBoundSprite(layerName, item)) {
+    const headGroup = doc.createElementNS(SVG_NS, 'g');
+    headGroup.setAttribute('data-rig', 'head');
+    dollGroup.appendChild(headGroup);
+    targetParent = headGroup;
+  }
+
+  const children = Array.from(svgEl.childNodes);
+  for (const child of children) {
+    if (child.nodeType === 1) {
+      const tag = child.tagName ? child.tagName.toLowerCase() : '';
+      if (tag === 'defs' || child.getAttribute?.('data-rig') === 'ground') {
+        continue;
+      }
+    }
+    targetParent.appendChild(child);
+  }
+
+  svgEl.appendChild(dollGroup);
+}
+
+function applyPoseToSvgElement(svgEl, pose, rigPivots, clampLimbs = false) {
+  if (!svgEl) return;
+  const pivots = { ...DEFAULT_RIG_PIVOTS, ...(rigPivots || {}) };
+  const transforms = getEffectiveBoneTransforms(pose, clampLimbs);
+
+  const dollEl = svgEl.querySelector('[data-rig-root="doll"]');
+  if (dollEl) {
+    const tf = buildBoneTransform(transforms.doll, pivots.doll);
+    if (tf) dollEl.setAttribute('transform', tf);
+    else dollEl.removeAttribute('transform');
+  }
+
+  const riggedEls = svgEl.querySelectorAll('[data-rig]');
+  for (const el of riggedEls) {
+    const bone = el.getAttribute('data-rig');
+    if (!bone) continue;
+    const tf = buildBoneTransform(transforms[bone], pivots[bone]);
+    if (tf) el.setAttribute('transform', tf);
+    else el.removeAttribute('transform');
+  }
+}
+
+function hasRasterCharacterGarment(spritesByLayer) {
+  for (const [layerName, entries] of spritesByLayer.entries()) {
+    if (NON_CHARACTER_LAYERS.has(layerName)) continue;
+    for (const entry of entries) {
+      if (!isSvgUrl(entry.url)) return true;
+    }
+  }
+  return false;
 }
 
 function applyCssVarsToElement(el, vars) {
@@ -398,13 +629,15 @@ export function createStageRenderer(stageContainerEl, pack, options = {}) {
   /**
    * Reconciles all sprites in a single layer DOM node with minimal DOM churn.
    */
-  async function renderLayer(layerName, entries, state, seq) {
+  async function renderLayer(layerName, entries, state, seq, pose, clampLimbs) {
     const layerEl = layerEls.get(layerName);
     if (!layerEl) return;
 
     const isPet = PET_LAYERS.has(layerName);
+    const isCharacterLayer = !NON_CHARACTER_LAYERS.has(layerName);
     const refW = isPet ? petW : canvasW;
     const refH = isPet ? petH : canvasH;
+    const rigPivots = pack.rigPivots || DEFAULT_RIG_PIVOTS;
 
     // Index existing sprite wrappers by key for flicker-free reuse
     const existingByKey = new Map();
@@ -423,9 +656,24 @@ export function createStageRenderer(stageContainerEl, pack, options = {}) {
 
       let wrapper = existingByKey.get(key);
       if (wrapper) {
-        // Reuse existing DOM node; only update CSS vars & offset
+        // Reuse existing DOM node; only update CSS vars, offset & pose transforms in-place
         applyCssVarsToElement(wrapper, getSpriteCssVars(item, state));
-        applyOffsetStyle(wrapper, item.offset, refW, refH);
+        const svgEl = wrapper.querySelector('svg');
+        if (svgEl) {
+          applyOffsetStyle(wrapper, item.offset, refW, refH);
+          if (isCharacterLayer) {
+            applyPoseToSvgElement(svgEl, pose, rigPivots, clampLimbs);
+          }
+        } else {
+          applyOffsetStyle(
+            wrapper,
+            item.offset,
+            refW,
+            refH,
+            isCharacterLayer ? pose?.transforms?.doll : null,
+            rigPivots.doll || DEFAULT_RIG_PIVOTS.doll
+          );
+        }
         pendingNodes.push(wrapper);
         continue;
       }
@@ -438,9 +686,9 @@ export function createStageRenderer(stageContainerEl, pack, options = {}) {
       wrapper.style.position = 'absolute';
       wrapper.style.inset = '0';
       applyCssVarsToElement(wrapper, getSpriteCssVars(item, state));
-      applyOffsetStyle(wrapper, item.offset, refW, refH);
 
       if (isSvgUrl(url)) {
+        applyOffsetStyle(wrapper, item.offset, refW, refH);
         try {
           const rawSvg = await fetchSvgText(url);
           if (seq !== renderSeq) return; // Stale render superseded
@@ -452,12 +700,24 @@ export function createStageRenderer(stageContainerEl, pack, options = {}) {
             svgEl.style.height = '100%';
             svgEl.style.display = 'block';
             svgEl.setAttribute('aria-hidden', 'true');
+            if (isCharacterLayer) {
+              prepareRiggedSvgDom(svgEl, layerName, item);
+              applyPoseToSvgElement(svgEl, pose, rigPivots, clampLimbs);
+            }
           }
         } catch (err) {
           console.warn(`AmyStyle renderer: failed to load SVG "${url}"`, err);
           continue;
         }
       } else {
+        applyOffsetStyle(
+          wrapper,
+          item.offset,
+          refW,
+          refH,
+          isCharacterLayer ? pose?.transforms?.doll : null,
+          rigPivots.doll || DEFAULT_RIG_PIVOTS.doll
+        );
         const img = document.createElement('img');
         img.className = 'stage-sprite-img';
         img.src = url;
@@ -571,10 +831,12 @@ export function createStageRenderer(stageContainerEl, pack, options = {}) {
 
     // 4. Reconcile all sprite layers in pack.layers order
     const spritesByLayer = collectActiveSpritesByLayer(pack, state);
+    const pose = resolvePose(pack, state.pose);
+    const clampLimbs = hasRasterCharacterGarment(spritesByLayer);
     const tasks = [];
     for (const layerName of pack.layers) {
       if (layerName === 'stickers') continue;
-      tasks.push(renderLayer(layerName, spritesByLayer.get(layerName) || [], state, seq));
+      tasks.push(renderLayer(layerName, spritesByLayer.get(layerName) || [], state, seq, pose, clampLimbs));
     }
 
     return Promise.all(tasks).then(() => undefined);
@@ -604,6 +866,9 @@ export function createStageRenderer(stageContainerEl, pack, options = {}) {
     ctx.fillRect(0, 0, width, height);
 
     const spritesByLayer = collectActiveSpritesByLayer(pack, state);
+    const pose = resolvePose(pack, state.pose);
+    const clampLimbs = hasRasterCharacterGarment(spritesByLayer);
+    const rigPivots = pack.rigPivots || DEFAULT_RIG_PIVOTS;
     const petBoxW = width * (petW / canvasW);
     const petBoxH = height * (petH / canvasH);
     const petPos = state.petPosition || { xPct: 77, yPct: 81 };
@@ -613,19 +878,25 @@ export function createStageRenderer(stageContainerEl, pack, options = {}) {
     const petBoxY = petCenterY - petBoxH / 2;
 
     const drawSpriteEntry = async (entry, boxX, boxY, boxW, boxH, refW, refH) => {
-      const { item, url } = entry;
+      const { item, layerName, url } = entry;
       const cssVars = getSpriteCssVars(item, state);
+      const isCharacterLayer = !NON_CHARACTER_LAYERS.has(layerName);
       let img;
       let objectUrl = null;
+      let rasterDollSpec = null;
 
       try {
         if (isSvgUrl(url)) {
           const rawSvg = await fetchSvgText(url);
-          const concreteSvg = resolveCssVarsInSvg(rawSvg, cssVars, { width: refW, height: refH });
+          const posedSvg = isCharacterLayer
+            ? applyPoseToSvgString(rawSvg, { layerName, item, pose, rigPivots, clampLimbs })
+            : rawSvg;
+          const concreteSvg = resolveCssVarsInSvg(posedSvg, cssVars, { width: refW, height: refH });
           const svgBlob = new Blob([concreteSvg], { type: 'image/svg+xml;charset=utf-8' });
           objectUrl = URL.createObjectURL(svgBlob);
           img = await loadImageFromSrc(objectUrl);
         } else {
+          if (isCharacterLayer) rasterDollSpec = pose?.transforms?.doll || null;
           img = await loadImageFromSrc(url, { crossOrigin: !url.startsWith('data:') });
         }
 
@@ -634,6 +905,20 @@ export function createStageRenderer(stageContainerEl, pack, options = {}) {
         const scale = Number.isFinite(item.offset?.scale) && item.offset.scale > 0 ? item.offset.scale : 1;
 
         ctx.save();
+        if (rasterDollSpec) {
+          const dPivot = rigPivots.doll || DEFAULT_RIG_PIVOTS.doll;
+          const dpx = boxX + (dPivot.x / refW) * boxW;
+          const dpy = boxY + (dPivot.y / refH) * boxH;
+          const dtx = Number.isFinite(rasterDollSpec.tx) ? (rasterDollSpec.tx / refW) * boxW : 0;
+          const dty = Number.isFinite(rasterDollSpec.ty) ? (rasterDollSpec.ty / refH) * boxH : 0;
+          const drot = Number.isFinite(rasterDollSpec.rotate) ? (rasterDollSpec.rotate * Math.PI) / 180 : 0;
+          if (dtx !== 0 || dty !== 0) ctx.translate(dtx, dty);
+          if (drot !== 0) {
+            ctx.translate(dpx, dpy);
+            ctx.rotate(drot);
+            ctx.translate(-dpx, -dpy);
+          }
+        }
         ctx.translate(boxX + boxW / 2 + offX, boxY + boxH / 2 + offY);
         if (scale !== 1) ctx.scale(scale, scale);
         ctx.drawImage(img, -boxW / 2, -boxH / 2, boxW, boxH);

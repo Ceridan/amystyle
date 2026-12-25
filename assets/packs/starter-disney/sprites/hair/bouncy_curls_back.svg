@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <radialGradient id="hair_curls_b_g" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="var(--hair-highlight, #9e6440)"/>
+      <stop offset="48%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Voluminous Bouncy Cloud of Joyful Curls framing head & shoulders -->
+  <path d="M512 132
+           C466 132 436 154 418 174
+           C374 166 336 202 342 246
+           C304 268 294 322 322 362
+           C290 400 296 462 332 496
+           C308 542 326 606 376 624
+           C396 654 446 664 484 646
+           C502 658 522 658 540 646
+           C578 664 628 654 648 624
+           C698 606 716 542 692 496
+           C728 462 734 400 702 362
+           C730 322 720 268 682 246
+           C688 202 650 166 606 174
+           C588 154 558 132 512 132 Z"
+        fill="url(#hair_curls_b_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.8" stroke-linejoin="round"/>
+
+  <!-- Interior depth shadow behind neck/shoulders -->
+  <path d="M398 370 C382 470 392 560 426 628 C472 646 552 646 598 628 C632 560 642 470 626 370 Z"
+        fill="var(--hair-shade, #482615)" opacity="0.46"/>
+
+  <!-- Playful spiral curl highlights & shadow swirls -->
+  <g fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="7.5" stroke-linecap="round" opacity="0.56">
+    <path d="M358 232 C340 250 342 280 364 290"/>
+    <path d="M336 338 C318 358 320 390 344 402"/>
+    <path d="M342 460 C324 484 330 518 356 528"/>
+    <path d="M366 566 C360 594 384 614 408 606"/>
+    <path d="M666 232 C684 250 682 280 660 290"/>
+    <path d="M688 338 C706 358 704 390 680 402"/>
+    <path d="M682 460 C700 484 694 518 668 528"/>
+    <path d="M658 566 C664 594 640 614 616 606"/>
+  </g>
+  <g fill="none" stroke="var(--hair-shade, #482615)" stroke-width="4" stroke-linecap="round" opacity="0.45">
+    <path d="M372 308 C356 322 358 346 376 356"/>
+    <path d="M362 424 C346 442 352 468 372 476"/>
+    <path d="M652 308 C668 322 666 346 648 356"/>
+    <path d="M662 424 C678 442 672 468 652 476"/>
+  </g>
+</svg>

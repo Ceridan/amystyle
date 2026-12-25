@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="hair_side_braid_b_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="70%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft gathered back hair sweeping neatly toward the right shoulder -->
+  <path d="M512 162
+           C430 162 378 214 374 300
+           C372 362 388 416 426 450
+           C460 478 518 486 586 476
+           C634 468 662 414 662 316
+           C662 220 604 162 512 162 Z"
+        fill="url(#hair_side_braid_b_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.4" stroke-linejoin="round"/>
+  <!-- Deep underside shading behind neck -->
+  <path d="M402 356 C418 424 468 468 572 466 C616 456 644 416 646 350 Z"
+        fill="var(--hair-shade, #482615)" opacity="0.34"/>
+  <!-- Gentle gathering strand lines sweeping right -->
+  <path d="M406 348 C446 410 518 442 612 436" fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="7" stroke-linecap="round" opacity="0.45"/>
+</svg>

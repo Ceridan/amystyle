@@ -24,28 +24,34 @@
   <!-- Relaxed Long Hoodie Sleeves reaching wrists (y=828) -->
   <g id="top_hoodie_sleeves">
     <!-- Left sleeve -->
-    <path d="M430 496
-             C392 500 364 530 348 596
-             C334 648 318 704 306 760
-             L294 820
-             C310 834 332 836 346 824
-             C358 776 372 728 386 688
-             C402 644 418 614 434 590 Z"
-          fill="var(--item-primary, #63b3ed)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
-    <path d="M294 800 C310 812 332 814 346 804 L344 830 C330 840 310 838 292 826 Z"
-          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.8"/>
+    <g id="top_hoodie_sleeve_l" data-rig="arm-l">
+      <path d="M438 498
+               C402 496 364 530 348 596
+               C334 648 318 704 306 760
+               L294 820
+               C310 834 332 836 346 824
+               C358 776 372 728 386 688
+               C402 644 418 614 434 590
+               C448 564 452 518 438 498 Z"
+            fill="var(--item-primary, #63b3ed)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M294 800 C310 812 332 814 346 804 L344 830 C330 840 310 838 292 826 Z"
+            fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.8"/>
+    </g>
 
     <!-- Right sleeve -->
-    <path d="M594 496
-             C632 500 660 530 676 596
-             C690 648 706 704 718 760
-             L730 820
-             C714 834 692 836 678 824
-             C666 776 652 728 638 688
-             C622 644 606 614 590 590 Z"
-          fill="var(--item-primary, #63b3ed)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
-    <path d="M730 800 C714 812 692 814 678 804 L680 830 C694 840 714 838 732 826 Z"
-          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.8"/>
+    <g id="top_hoodie_sleeve_r" data-rig="arm-r">
+      <path d="M586 498
+               C622 496 660 530 676 596
+               C690 648 706 704 718 760
+               L730 820
+               C714 834 692 836 678 824
+               C666 776 652 728 638 688
+               C622 644 606 614 590 590
+               C576 564 572 518 586 498 Z"
+            fill="var(--item-primary, #63b3ed)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M730 800 C714 812 692 814 678 804 L680 830 C694 840 714 838 732 826 Z"
+            fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.8"/>
+    </g>
   </g>
 
   <!-- Comfy Sporty Hoodie Body (y=496..766) -->

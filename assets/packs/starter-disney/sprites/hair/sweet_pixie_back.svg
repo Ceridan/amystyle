@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="hair_pixie_b_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Feathered Chic Short Pixie Back Silhouette hugging the nape -->
+  <path d="M512 162
+           C432 162 384 212 380 292
+           C378 342 388 386 410 416
+           C426 436 452 446 482 444
+           L542 444
+           C572 446 598 436 614 416
+           C636 386 646 342 644 292
+           C640 212 592 162 512 162 Z"
+        fill="url(#hair_pixie_b_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Cute wispy feathered nape tips -->
+  <path d="M402 390 C388 408 394 428 416 430 M622 390 C636 408 630 428 608 430"
+        fill="var(--hair-base, #6b3e26)" stroke="var(--hair-shade, #482615)" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="hair_half_up_b_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="65%" stop-color="var(--hair-base, #6b3e26)"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)"/>
+    </linearGradient>
+    <linearGradient id="hair_half_up_b_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--hair-shade, #482615)" stop-opacity="0.65"/>
+      <stop offset="28%" stop-color="var(--hair-shade, #482615)" stop-opacity="0.08"/>
+      <stop offset="50%" stop-color="var(--hair-shade, #482615)" stop-opacity="0.42"/>
+      <stop offset="72%" stop-color="var(--hair-shade, #482615)" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="var(--hair-shade, #482615)" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Romantic Princess Satin Bow peeking from the half-up crown -->
+  <g id="hair_half_up_bow">
+    <path d="M512 186 C452 136 394 152 406 196 C416 230 468 218 512 198 Z"
+          fill="#f48fb1" stroke="#8c3b5a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M512 186 C572 136 630 152 618 196 C608 230 556 218 512 198 Z"
+          fill="#f48fb1" stroke="#8c3b5a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M432 180 C454 168 482 176 502 190 M592 180 C570 168 542 176 522 190"
+          fill="none" stroke="#ffd8e6" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
+  </g>
+
+  <!-- Flowing Mid-Back Half-Up Waves -->
+  <path d="M512 164
+           C426 164 374 222 368 314
+           C362 396 346 472 340 556
+           C336 624 356 688 394 726
+           C412 706 436 704 456 720
+           C482 738 542 738 568 720
+           C588 704 612 706 630 726
+           C668 688 688 624 684 556
+           C678 472 662 396 656 314
+           C650 222 598 164 512 164 Z"
+        fill="url(#hair_half_up_b_g)" stroke="var(--hair-shade, #482615)" stroke-width="3.6" stroke-linejoin="round"/>
+
+  <path d="M402 362 C384 468 386 588 416 706 C466 726 558 726 608 706 C638 588 640 468 622 362 Z"
+        fill="url(#hair_half_up_b_sh)"/>
+
+  <!-- Soft wave highlights -->
+  <path d="M380 374 C360 456 362 544 378 646 C384 676 396 694 408 704"
+        fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="10" stroke-linecap="round" opacity="0.48"/>
+  <path d="M644 374 C664 456 662 544 646 646 C640 676 628 694 616 704"
+        fill="none" stroke="var(--hair-highlight, #9e6440)" stroke-width="10" stroke-linecap="round" opacity="0.48"/>
+</svg>
