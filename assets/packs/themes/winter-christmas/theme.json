@@ -1,0 +1,156 @@
+{
+  "themeId": "winter-christmas",
+  "name": "Winter Christmas",
+  "icon": "🎄",
+  "version": "1.0.0",
+  "stickers": ["🎄", "❄️", "⛄", "🎁", "🦌", "🔔"],
+  "items": [
+    {
+      "id": "bg_christmas_square",
+      "category": "background",
+      "name": "Christmas Eve Square",
+      "layers": {
+        "background": "sprites/backgrounds/bg_christmas_square.svg"
+      },
+      "tintable": false,
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "dress_santa_princess",
+      "category": "dress",
+      "name": "Santa Princess",
+      "layers": {
+        "dress": "sprites/clothes/dress_santa_princess.svg"
+      },
+      "tintable": true,
+      "colorKey": "dress",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "dress_snowflake_gown",
+      "category": "dress",
+      "name": "Snowflake Gown",
+      "layers": {
+        "dress": "sprites/clothes/dress_snowflake_gown.svg"
+      },
+      "tintable": true,
+      "colorKey": "dress",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "top_christmas_sweater",
+      "category": "top",
+      "name": "Holiday Sweater",
+      "layers": {
+        "top": "sprites/clothes/top_christmas_sweater.svg"
+      },
+      "tintable": true,
+      "colorKey": "top",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "bottom_winter_plaid_skirt",
+      "category": "bottom",
+      "name": "Winter Plaid Skirt",
+      "layers": {
+        "socks": "sprites/clothes/bottom_winter_plaid_tights.svg",
+        "bottom": "sprites/clothes/bottom_winter_plaid_skirt.svg"
+      },
+      "tintable": true,
+      "colorKey": "bottom",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "shoes_ice_skates",
+      "category": "shoes",
+      "name": "Figure Ice Skates",
+      "layers": {
+        "shoes": "sprites/clothes/shoes_ice_skates.svg"
+      },
+      "tintable": true,
+      "colorKey": "shoes",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "shoes_elf_boots",
+      "category": "shoes",
+      "name": "Jingle Elf Boots",
+      "layers": {
+        "shoes": "sprites/clothes/shoes_elf_boots.svg"
+      },
+      "tintable": true,
+      "colorKey": "shoes",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "acc_santa_hat",
+      "category": "accessory",
+      "name": "Santa Hat",
+      "thumbZone": "head",
+      "layers": {
+        "accessory": "sprites/accessories/acc_santa_hat.svg"
+      },
+      "tintable": true,
+      "colorKey": "accessory",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "acc_reindeer_antlers",
+      "category": "accessory",
+      "name": "Reindeer Antlers",
+      "thumbZone": "head",
+      "layers": {
+        "accessory": "sprites/accessories/acc_reindeer_antlers.svg"
+      },
+      "tintable": true,
+      "colorKey": "accessory",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "acc_winter_scarf",
+      "category": "accessory",
+      "name": "Cozy Knit Scarf",
+      "thumbZone": "neck",
+      "layers": {
+        "accessory": "sprites/accessories/acc_winter_scarf.svg"
+      },
+      "tintable": true,
+      "colorKey": "accessory",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "acc_winter_mittens",
+      "category": "accessory",
+      "name": "Fuzzy Mittens",
+      "thumbZone": "hands",
+      "layers": {
+        "accessory": "sprites/accessories/acc_winter_mittens.svg"
+      },
+      "tintable": true,
+      "colorKey": "accessory",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "pet_acc_santa_hat",
+      "category": "pet_accessory",
+      "name": "Pet Santa Hat",
+      "layers": {
+        "pet_accessory": "sprites/pet_accessories/pet_acc_santa_hat.svg"
+      },
+      "tintable": true,
+      "colorKey": "pet_accessory",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "pet_acc_reindeer",
+      "category": "pet_accessory",
+      "name": "Pet Antlers",
+      "layers": {
+        "pet_accessory": "sprites/pet_accessories/pet_acc_reindeer.svg"
+      },
+      "tintable": true,
+      "colorKey": "pet_accessory",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    }
+  ]
+}

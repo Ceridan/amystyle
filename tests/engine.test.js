@@ -6,9 +6,13 @@
 import {
   computeBaseUrl,
   resolveRelativeAssetUrl,
+  computeRelativeAssetPath,
+  isThemeEntryActive,
   normalizePack,
   mergeExtraItems,
+  mergeThemePacks,
   loadPack,
+  loadPackWithThemes,
 } from '../src/engine/catalog.js';
 import {
   normalizeHex,
@@ -736,6 +740,122 @@ test('state: getSnapshot, loadSnapshot, and reset are undoable', () => {
   store.reset();
   store.loadSnapshot(snap);
   assertEqual(store.getState().equipped.dress, 'dress_ballgown');
+});
+
+// 3b. Theme Pack registry, scheduling & merge tests
+test('theme packs: isThemeEntryActive supports true, false, and auto wrap-around schedules', () => {
+  assertEqual(isThemeEntryActive({ enabled: true }), true);
+  assertEqual(isThemeEntryActive({ enabled: false }), false);
+  assertEqual(isThemeEntryActive({ enabled: 'auto' }), false, 'auto without schedule is inactive');
+
+  const winterEntry = { enabled: 'auto', schedule: { start: '12-01', end: '01-15' } };
+  assertEqual(isThemeEntryActive(winterEntry, new Date(2026, 11, 26)), true, 'Dec 26 active');
+  assertEqual(isThemeEntryActive(winterEntry, new Date(2027, 0, 5)), true, 'Jan 5 active');
+  assertEqual(isThemeEntryActive(winterEntry, new Date(2026, 11, 1)), true, 'Dec 1 boundary active');
+  assertEqual(isThemeEntryActive(winterEntry, new Date(2027, 0, 15)), true, 'Jan 15 boundary active');
+  assertEqual(isThemeEntryActive(winterEntry, new Date(2026, 6, 15)), false, 'Jul 15 inactive');
+  assertEqual(isThemeEntryActive(winterEntry, new Date(2026, 10, 30)), false, 'Nov 30 inactive');
+
+  const autumnEntry = { enabled: 'auto', schedule: { start: '10-15', end: '11-02' } };
+  assertEqual(isThemeEntryActive(autumnEntry, new Date(2026, 9, 31)), true, 'Oct 31 active');
+  assertEqual(isThemeEntryActive(autumnEntry, new Date(2026, 10, 3)), false, 'Nov 3 inactive');
+});
+
+test('theme packs: mergeThemePacks appends items to end, rebases asset URLs, and collects stickers', () => {
+  const basePack = normalizePack(
+    createRichFixtureCatalog(),
+    './assets/packs/starter-disney/catalog.json'
+  );
+  const rel = computeRelativeAssetPath(
+    './assets/packs/starter-disney/',
+    './assets/packs/themes/winter-christmas/sprites/clothes/dress_santa.svg'
+  );
+  assertEqual(rel, '../themes/winter-christmas/sprites/clothes/dress_santa.svg');
+
+  const merged = mergeThemePacks(basePack, [
+    {
+      themeId: 'winter-christmas',
+      name: 'Winter Christmas',
+      icon: '🎄',
+      version: '1.0.0',
+      baseUrl: './assets/packs/themes/winter-christmas/',
+      stickers: ['🎄', '❄️'],
+      items: [
+        {
+          id: 'dress_santa',
+          category: 'dress',
+          name: 'Santa Princess',
+          layers: { dress: 'sprites/clothes/dress_santa.svg' },
+          tintable: true,
+          colorKey: 'dress',
+        },
+      ],
+    },
+  ]);
+
+  const dresses = merged.itemsByCategory.get('dress');
+  assertEqual(dresses[dresses.length - 1].id, 'dress_santa', 'theme item appended to end of category');
+  assertEqual(dresses[dresses.length - 1].themeId, 'winter-christmas');
+  assertEqual(dresses[dresses.length - 1].themeIcon, '🎄');
+  assertEqual(
+    merged.resolveAssetUrl(dresses[dresses.length - 1].layers.dress),
+    './assets/packs/themes/winter-christmas/sprites/clothes/dress_santa.svg',
+    'rebased theme sprite resolves to exact theme folder URL'
+  );
+  assertEqual(merged.activeThemes.length, 1);
+  assertEqual(merged.themeStickers.join(','), '🎄,❄️');
+});
+
+test('theme packs: loadPackWithThemes filters inactive themes via mock fetch', async () => {
+  const baseCatalog = createRichFixtureCatalog();
+  const mockResponses = {
+    './assets/packs/starter-disney/catalog.json': baseCatalog,
+    './assets/packs/themes.json': {
+      themes: [
+        {
+          id: 'winter-christmas',
+          manifest: './assets/packs/themes/winter-christmas/theme.json',
+          enabled: 'auto',
+          schedule: { start: '12-01', end: '01-15' },
+        },
+      ],
+    },
+    './assets/packs/themes/winter-christmas/theme.json': {
+      themeId: 'winter-christmas',
+      name: 'Winter Christmas',
+      icon: '🎄',
+      stickers: ['🎄'],
+      items: [
+        {
+          id: 'acc_santa_hat',
+          category: 'accessory',
+          name: 'Santa Hat',
+          layers: { accessory: 'sprites/accessories/acc_santa_hat.svg' },
+          tintable: true,
+        },
+      ],
+    },
+  };
+  const mockFetch = async (url) => {
+    if (url in mockResponses) {
+      return { ok: true, status: 200, json: async () => mockResponses[url] };
+    }
+    return { ok: false, status: 404 };
+  };
+
+  const winterPack = await loadPackWithThemes(
+    './assets/packs/starter-disney/catalog.json',
+    './assets/packs/themes.json',
+    { fetchImpl: mockFetch, now: new Date(2026, 11, 26) }
+  );
+  assert(winterPack.itemsById.has('acc_santa_hat'), 'Winter item loaded in December');
+
+  const summerPack = await loadPackWithThemes(
+    './assets/packs/starter-disney/catalog.json',
+    './assets/packs/themes.json',
+    { fetchImpl: mockFetch, now: new Date(2026, 6, 15) }
+  );
+  assert(!summerPack.itemsById.has('acc_santa_hat'), 'Winter item omitted in July');
 });
 
 // 4. Renderer pure utility tests

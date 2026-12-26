@@ -633,7 +633,11 @@ export function mountLookbookUI({
     const tray = document.createElement('div');
     tray.className = 'sticker-tray';
 
-    for (const emoji of STICKER_TRAY_EMOJIS) {
+    const stickerChoices = Array.from(
+      new Set([...STICKER_TRAY_EMOJIS, ...(Array.isArray(pack?.themeStickers) ? pack.themeStickers : [])])
+    );
+
+    for (const emoji of stickerChoices) {
       const sBtn = document.createElement('button');
       sBtn.type = 'button';
       sBtn.className = 'sticker-tray-btn';

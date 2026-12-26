@@ -3,7 +3,7 @@
  */
 
 import { APP_VERSION } from './version.js';
-import { loadPack } from './engine/catalog.js';
+import { loadPackWithThemes } from './engine/catalog.js';
 import { createOutfitStore } from './engine/state.js';
 import { createStageRenderer } from './engine/renderer.js';
 import { createAudioEngine } from './engine/audio.js';
@@ -12,6 +12,7 @@ import { mountWardrobeUI } from './ui/wardrobe.js';
 import { mountLookbookUI } from './ui/lookbook.js';
 
 const DEFAULT_PACK_URL = './assets/packs/starter-disney/catalog.json';
+const DEFAULT_THEMES_URL = './assets/packs/themes.json';
 const STANDALONE_CURTAIN_MIN_MS = 650;
 
 function delay(ms) {
@@ -362,7 +363,7 @@ async function boot() {
 
   const swController = registerServiceWorker();
 
-  const pack = await loadPack(DEFAULT_PACK_URL);
+  const pack = await loadPackWithThemes(DEFAULT_PACK_URL, DEFAULT_THEMES_URL);
   const store = createOutfitStore(pack, { storageKey: 'amystyle_state_v1' });
   const audio = createAudioEngine({ storageKey: 'amystyle_muted_v1' });
 

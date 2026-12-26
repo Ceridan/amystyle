@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="xmas_antler_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b87e52"/>
+      <stop offset="100%" stop-color="#7c4f30"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cute Festive Reindeer Antlers Headband (y=96..226) -->
+  <g id="xmas_reindeer_antlers_body">
+    <!-- Left branching reindeer antler -->
+    <path d="M454 196
+             C446 168 432 134 426 106
+             C424 98 434 96 438 104
+             C444 120 450 134 456 146
+             C460 128 468 112 476 104
+             C480 99 488 104 484 112
+             C476 128 470 146 468 164
+             C478 156 488 148 494 148
+             C499 148 500 156 494 162
+             C484 172 474 182 470 198 Z"
+          fill="url(#xmas_antler_g)" stroke="#533220" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Right branching reindeer antler (exact mirror) -->
+    <path d="M570 196
+             C578 168 592 134 598 106
+             C600 98 590 96 586 104
+             C580 120 574 134 568 146
+             C564 128 556 112 548 104
+             C544 99 536 104 540 112
+             C548 128 554 146 556 164
+             C546 156 536 148 530 148
+             C525 148 524 156 530 162
+             C540 172 550 182 554 198 Z"
+          fill="url(#xmas_antler_g)" stroke="#533220" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- Plush reindeer ears flanking antlers -->
+    <path d="M442 198 C414 184 394 164 402 152 C414 144 438 164 450 188 Z"
+          fill="#a46d46" stroke="#533220" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M438 192 C420 182 408 168 412 160 C420 158 434 170 442 186 Z" fill="#f7c8d0"/>
+
+    <path d="M582 198 C610 184 630 164 622 152 C610 144 586 164 574 188 Z"
+          fill="#a46d46" stroke="#533220" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M586 192 C604 182 616 168 612 160 C604 158 590 170 582 186 Z" fill="#f7c8d0"/>
+
+    <!-- Velvet headband arc -->
+    <path d="M424 214
+             C454 192 570 192 600 214
+             C602 222 596 226 588 222
+             C560 206 464 206 436 222
+             C428 226 422 222 424 214 Z"
+          fill="var(--item-primary, #d63649)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- Sweet festive ribbon bow & golden jingle bell at center -->
+    <path d="M512 196 C490 178 474 186 480 202 C486 212 500 206 512 200 Z"
+          fill="var(--item-primary, #d63649)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2.2"/>
+    <path d="M512 196 C534 178 550 186 544 202 C538 212 524 206 512 200 Z"
+          fill="var(--item-primary, #d63649)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2.2"/>
+    <circle cx="512" cy="200" r="8" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="2"/>
+    <circle cx="510" cy="198" r="2.2" fill="#fffdf6"/>
+  </g>
+</svg>

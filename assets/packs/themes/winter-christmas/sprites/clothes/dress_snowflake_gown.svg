@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="xmas_snow_gown_main" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #63b3ed)"/>
+      <stop offset="56%" stop-color="var(--item-primary, #63b3ed)"/>
+      <stop offset="100%" stop-color="var(--item-secondary, #d8f0ff)"/>
+    </linearGradient>
+    <linearGradient id="xmas_snow_gown_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1e355c" stop-opacity="0.22"/>
+      <stop offset="28%" stop-color="#ffffff" stop-opacity="0.20"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="72%" stop-color="#ffffff" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#1e355c" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="xmas_snow_gown_cape" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="var(--item-secondary, #d8f0ff)" stop-opacity="0.54"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sheer Frosted-Ice Shoulder Illusion Straps & Wing Capelet -->
+  <g id="xmas_snow_gown_straps">
+    <path d="M446 494 L470 494 L474 560 L444 560 Z"
+          fill="var(--item-secondary, #d8f0ff)" fill-opacity="0.84" stroke="#5a6884" stroke-opacity="0.45" stroke-width="2"/>
+    <path d="M578 494 L554 494 L550 560 L580 560 Z"
+          fill="var(--item-secondary, #d8f0ff)" fill-opacity="0.84" stroke="#5a6884" stroke-opacity="0.45" stroke-width="2"/>
+    <!-- Left translucent frost capelet drape -->
+    <path d="M446 496 C406 492 372 518 366 566 C364 596 380 618 402 622 C418 612 434 588 446 562 Z"
+          fill="url(#xmas_snow_gown_cape)" stroke="#88a6cc" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Right translucent frost capelet drape -->
+    <path d="M578 496 C618 492 652 518 658 566 C660 596 644 618 622 622 C606 612 590 588 578 562 Z"
+          fill="url(#xmas_snow_gown_cape)" stroke="#88a6cc" stroke-width="2.4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Sweeping Floor-Length Snowflake Ice Gown (y=706..1382) -->
+  <g id="xmas_snow_gown_skirt">
+    <path d="M440 706
+             C404 760 370 848 350 956
+             C326 1084 300 1228 278 1356
+             Q356 1388 434 1378
+             Q512 1396 590 1378
+             Q668 1388 746 1356
+             C724 1228 698 1084 674 956
+             C654 848 620 760 584 706 Z"
+          fill="url(#xmas_snow_gown_main)" stroke="#4c6486" stroke-opacity="0.7" stroke-width="3.4" stroke-linejoin="round"/>
+    <path d="M440 706 C404 760 370 848 350 956 C326 1084 300 1228 278 1356 C356 1392 668 1392 746 1356 C724 1228 698 1084 674 956 C654 848 620 760 584 706 Z"
+          fill="url(#xmas_snow_gown_sh)"/>
+
+    <!-- Sheer Frosted Ice Overskirt Split Panels -->
+    <path d="M440 708 C410 834 380 1054 352 1368 C406 1382 448 1378 476 1370 C474 1146 488 914 512 738 Z"
+          fill="#ffffff" opacity="0.28"/>
+    <path d="M584 708 C614 834 644 1054 672 1368 C618 1382 576 1378 548 1370 C550 1146 536 914 512 738 Z"
+          fill="#ffffff" opacity="0.28"/>
+
+    <!-- Shimmering Ice-Crystal Scalloped Hem Border -->
+    <path d="M286 1334 Q342 1364 398 1344 Q456 1374 512 1352 Q568 1374 626 1344 Q682 1364 738 1334"
+          fill="none" stroke="#ffffff" stroke-opacity="0.86" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- Detailed Sparkling Crystal Snowflakes -->
+    <g stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity="0.92">
+      <!-- Hero snowflake center -->
+      <line x1="512" y1="956" x2="512" y2="1012"/>
+      <line x1="484" y1="984" x2="540" y2="984"/>
+      <line x1="492" y1="964" x2="532" y2="1004"/>
+      <line x1="532" y1="964" x2="492" y2="1004"/>
+      <!-- Left snowflake -->
+      <line x1="414" y1="1142" x2="414" y2="1182"/>
+      <line x1="394" y1="1162" x2="434" y2="1162"/>
+      <line x1="400" y1="1148" x2="428" y2="1176"/>
+      <line x1="428" y1="1148" x2="400" y2="1176"/>
+      <!-- Right snowflake -->
+      <line x1="610" y1="1142" x2="610" y2="1182"/>
+      <line x1="590" y1="1162" x2="630" y2="1162"/>
+      <line x1="596" y1="1148" x2="624" y2="1176"/>
+      <line x1="624" y1="1148" x2="596" y2="1176"/>
+    </g>
+    <!-- Twinkling diamond glints -->
+    <g fill="#ffffff" opacity="0.9">
+      <path d="M466 854 L469 863 L478 866 L469 869 L466 878 L463 869 L454 866 L463 863 Z"/>
+      <path d="M562 872 L565 880 L573 883 L565 886 L562 894 L559 886 L551 883 L559 880 Z"/>
+      <path d="M512 1218 L516 1230 L528 1234 L516 1238 L512 1250 L508 1238 L496 1234 L508 1230 Z"/>
+      <circle cx="372" cy="1264" r="3.4"/>
+      <circle cx="652" cy="1264" r="3.4"/>
+    </g>
+  </g>
+
+  <!-- Crystal-Faceted Sweetheart Bodice -->
+  <g id="xmas_snow_gown_bodice">
+    <path d="M432 558
+             C448 536 480 538 512 560
+             C544 538 576 536 592 558
+             C594 612 588 666 584 708
+             C556 726 532 738 512 744
+             C492 738 468 726 440 708
+             C436 666 430 612 432 558 Z"
+          fill="var(--item-primary, #63b3ed)" stroke="#4c6486" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <!-- Diamond crystal facets on bodice -->
+    <path d="M454 562 L512 590 L570 562 L548 708 L512 734 L476 708 Z" fill="#ffffff" opacity="0.28"/>
+    <path d="M436 560 C452 540 480 540 512 560 C544 540 572 540 588 560" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M440 706 C468 724 492 736 512 742 C532 736 556 724 584 706" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Sparkling Ice Star Brooch at Neckline -->
+    <path d="M512 570 L516 584 L530 588 L516 592 L512 606 L508 592 L494 588 L508 584 Z"
+          fill="#ffffff" stroke="var(--item-accent, #f7c948)" stroke-width="2"/>
+  </g>
+</svg>

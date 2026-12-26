@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="xmas_scarf_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #d63649)"/>
+      <stop offset="100%" stop-color="var(--item-primary, #d63649)"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cozy Chunky Striped Knit Winter Scarf (neck y=462..526, tails down to y=664) -->
+  <g id="xmas_winter_scarf_body">
+    <!-- Back trailing scarf tail -->
+    <path d="M474 510 L452 622 L488 630 L504 516 Z"
+          fill="var(--item-primary, #d63649)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M457 594 L490 601 M454 608 L487 615" stroke="var(--item-secondary, #ffd6ea)" stroke-width="6" stroke-linecap="round"/>
+    <!-- Fringe on back tail -->
+    <g stroke="var(--item-accent, #f7c948)" stroke-width="3.2" stroke-linecap="round">
+      <line x1="455" y1="624" x2="450" y2="642"/>
+      <line x1="466" y1="626" x2="462" y2="645"/>
+      <line x1="477" y1="628" x2="474" y2="646"/>
+      <line x1="486" y1="630" x2="484" y2="648"/>
+    </g>
+
+    <!-- Front longer scarf tail draping playfully over chest -->
+    <path d="M518 512 L528 648 L568 644 L554 508 Z"
+          fill="url(#xmas_scarf_g)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Contrast knit stripes on front tail -->
+    <path d="M524 584 L560 580 M526 602 L563 598 M528 622 L565 618"
+          stroke="var(--item-secondary, #ffd6ea)" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M525 593 L562 589 M527 612 L564 608"
+          stroke="var(--item-accent, #f7c948)" stroke-width="2.8" stroke-linecap="round"/>
+    <!-- Fringe on front tail -->
+    <g stroke="var(--item-accent, #f7c948)" stroke-width="3.4" stroke-linecap="round">
+      <line x1="532" y1="649" x2="531" y2="668"/>
+      <line x1="544" y1="648" x2="544" y2="668"/>
+      <line x1="556" y1="647" x2="557" y2="667"/>
+      <line x1="566" y1="646" x2="568" y2="665"/>
+    </g>
+
+    <!-- Snug plush knit scarf wrap around neck -->
+    <path d="M460 478
+             C484 468 540 468 564 478
+             C574 486 574 510 562 518
+             C534 532 490 532 462 518
+             C450 510 450 486 460 478 Z"
+          fill="url(#xmas_scarf_g)" stroke="#5a3d4a" stroke-opacity="0.76" stroke-width="3.2" stroke-linejoin="round"/>
+    <!-- Soft diagonal knit folds & contrast stripe on wrap -->
+    <path d="M466 496 Q512 514 558 496" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M472 508 Q512 522 552 508" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+</svg>

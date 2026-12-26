@@ -1,4 +1,4 @@
-const APP_VERSION = '0.3.0';
+const APP_VERSION = '0.4.0';
 const CACHE_VERSION = `amystyle-${APP_VERSION}`;
 
 const CORE_ASSETS = [
@@ -20,9 +20,30 @@ const CORE_ASSETS = [
   './assets/icons/icon-512.png',
   './assets/icons/apple-touch-icon.png',
   './assets/packs/starter-disney/catalog.json',
+  './assets/packs/themes.json',
 ];
 
 const PACK_MANIFESTS = ['./assets/packs/starter-disney/catalog.json'];
+const THEMES_REGISTRY_URL = './assets/packs/themes.json';
+
+function parseMonthDay(mmdd) {
+  if (typeof mmdd !== 'string') return null;
+  const match = /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.exec(mmdd.trim());
+  if (!match) return null;
+  return Number(match[1]) * 100 + Number(match[2]);
+}
+
+function isThemeEntryActive(entry, now = new Date()) {
+  if (!entry || typeof entry !== 'object') return false;
+  if (entry.enabled === true) return true;
+  if (entry.enabled === false) return false;
+  if (entry.enabled !== 'auto') return false;
+  const start = parseMonthDay(entry.schedule?.start);
+  const end = parseMonthDay(entry.schedule?.end);
+  if (start === null || end === null) return false;
+  const current = (now.getMonth() + 1) * 100 + now.getDate();
+  return start <= end ? current >= start && current <= end : current >= start || current <= end;
+}
 
 async function cacheFreshUrl(cache, url) {
   const request = new Request(url, { cache: 'no-cache' });
@@ -87,6 +108,28 @@ async function precachePackSprites(cache, manifestUrl) {
   }
 }
 
+async function precacheActiveThemes(cache) {
+  let response = await cache.match(THEMES_REGISTRY_URL);
+  if (!response) {
+    try {
+      response = await cacheFreshUrl(cache, THEMES_REGISTRY_URL);
+    } catch {
+      return;
+    }
+  }
+  const registry = await response.clone().json().catch(() => null);
+  const entries = Array.isArray(registry?.themes) ? registry.themes : [];
+  for (const entry of entries) {
+    if (!isThemeEntryActive(entry)) continue;
+    if (typeof entry.manifest !== 'string' || !entry.manifest.trim()) continue;
+    try {
+      await precachePackSprites(cache, entry.manifest.trim());
+    } catch (err) {
+      console.warn('AmyStyle SW: optional theme precache skipped:', entry.id, err);
+    }
+  }
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
@@ -95,6 +138,7 @@ self.addEventListener('install', (event) => {
       for (const manifestUrl of PACK_MANIFESTS) {
         await precachePackSprites(cache, manifestUrl);
       }
+      await precacheActiveThemes(cache);
     })()
   );
 });
@@ -180,7 +224,11 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (url.pathname.endsWith('catalog.json')) {
+  if (
+    url.pathname.endsWith('catalog.json') ||
+    url.pathname.endsWith('themes.json') ||
+    url.pathname.endsWith('theme.json')
+  ) {
     event.respondWith(networkFirstCatalog(request));
     return;
   }

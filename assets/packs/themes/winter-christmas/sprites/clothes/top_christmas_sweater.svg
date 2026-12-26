@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="xmas_sweater_main" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #d63649)"/>
+      <stop offset="100%" stop-color="var(--item-primary, #d63649)"/>
+    </linearGradient>
+    <linearGradient id="xmas_sweater_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3c1b28" stop-opacity="0.22"/>
+      <stop offset="28%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="54%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#3c1b28" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cozy Holiday Knit Long Sleeves (ending cleanly above hands at y=832) -->
+  <g id="xmas_sweater_sleeves">
+    <!-- Left sleeve -->
+    <path d="M432 496
+             C396 498 370 524 352 588
+             C338 640 322 696 310 756
+             L298 818
+             C312 832 334 834 348 824
+             C358 776 372 726 386 686
+             C402 642 418 612 432 588 Z"
+          fill="var(--item-primary, #d63649)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3.2" stroke-linejoin="round"/>
+    <!-- Left ribbed knit cuff -->
+    <path d="M298 802 C314 814 334 816 348 806 L346 832 C332 842 312 840 296 828 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- Right sleeve -->
+    <path d="M592 496
+             C628 498 654 524 672 588
+             C686 640 702 696 714 756
+             L726 818
+             C712 832 690 834 676 824
+             C666 776 652 726 638 686
+             C622 642 606 612 592 588 Z"
+          fill="var(--item-primary, #d63649)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3.2" stroke-linejoin="round"/>
+    <!-- Right ribbed knit cuff -->
+    <path d="M726 802 C710 814 690 816 676 806 L678 832 C692 842 712 840 728 828 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.6" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Cozy Fair Isle Holiday Knit Pullover Torso (y=492..746) -->
+  <g id="xmas_sweater_body">
+    <path d="M472 492
+             L428 500
+             C424 550 428 618 428 682
+             L432 738
+             Q512 752 592 738
+             L596 682
+             C596 618 600 550 596 500
+             L552 492
+             C534 516 490 516 472 492 Z"
+          fill="url(#xmas_sweater_main)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M472 492 L428 500 C424 550 428 618 428 682 L432 738 Q512 752 592 738 L596 682 C596 618 600 550 596 500 L552 492 C534 516 490 516 472 492 Z"
+          fill="url(#xmas_sweater_sh)"/>
+
+    <!-- Festive Fair Isle Snowflake & Zigzag Band across chest -->
+    <rect x="431" y="564" width="162" height="72" fill="#fffdf9" opacity="0.2"/>
+    <path d="M432 568 L448 556 L464 568 L480 556 L496 568 L512 556 L528 568 L544 556 L560 568 L576 556 L592 568"
+          fill="none" stroke="#fffdf9" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M432 642 L448 630 L464 642 L480 630 L496 642 L512 630 L528 642 L544 630 L560 642 L576 630 L592 642"
+          fill="none" stroke="#fffdf9" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Center Mini Knit Christmas Tree + Side Snowflakes -->
+    <path d="M512 574 L490 618 L534 618 Z" fill="#2e8b57" stroke="#fffdf9" stroke-width="2.2" stroke-linejoin="round"/>
+    <rect x="508" y="618" width="8" height="10" fill="#7c4f38"/>
+    <path d="M512 566 L515 574 L523 575 L517 580 L519 588 L512 583 L505 588 L507 580 L501 575 L509 574 Z" fill="var(--item-accent, #f7c948)"/>
+    <g stroke="#fffdf9" stroke-width="2.6" stroke-linecap="round">
+      <line x1="464" y1="588" x2="464" y2="612"/>
+      <line x1="452" y1="600" x2="476" y2="600"/>
+      <line x1="456" y1="592" x2="472" y2="608"/>
+      <line x1="472" y1="592" x2="456" y2="608"/>
+      <line x1="560" y1="588" x2="560" y2="612"/>
+      <line x1="548" y1="600" x2="572" y2="600"/>
+      <line x1="552" y1="592" x2="568" y2="608"/>
+      <line x1="568" y1="592" x2="552" y2="608"/>
+    </g>
+
+    <!-- Golden dot accents -->
+    <g fill="var(--item-accent, #f7c948)">
+      <circle cx="448" cy="672" r="4"/>
+      <circle cx="480" cy="672" r="4"/>
+      <circle cx="512" cy="672" r="4"/>
+      <circle cx="544" cy="672" r="4"/>
+      <circle cx="576" cy="672" r="4"/>
+    </g>
+
+    <!-- Cozy Ribbed Crewneck Collar -->
+    <path d="M470 486 C492 508 532 508 554 486 L558 506 C534 528 490 528 466 506 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2.8" stroke-linejoin="round"/>
+
+    <!-- Cozy Ribbed Waistband Hem -->
+    <path d="M430 716 Q512 730 594 716 L592 742 Q512 756 432 742 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2.8" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <!-- Warm Fuzzy Fur-Cuffed Winter Mittens Fitting Cleanly Over Both 5-Finger Hands -->
+  <!-- Left hand bounds: x=284..345, y=842..926 | Right hand bounds: x=679..740, y=842..926 -->
+  <g id="xmas_winter_mittens_left">
+    <!-- Cozy rounded mitten body & thumb pocket -->
+    <path d="M302 842
+             C292 858 282 882 282 904
+             C282 922 296 930 312 928
+             C326 926 332 912 332 894
+             C338 902 346 902 348 892
+             C350 882 344 862 334 844 Z"
+          fill="var(--item-primary, #d63649)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Tiny embroidered snowflake on left mitten -->
+    <g stroke="#fffdf9" stroke-width="2.2" stroke-linecap="round" opacity="0.9">
+      <line x1="308" y1="882" x2="308" y2="904"/>
+      <line x1="297" y1="893" x2="319" y2="893"/>
+      <line x1="301" y1="886" x2="315" y2="900"/>
+      <line x1="315" y1="886" x2="301" y2="900"/>
+    </g>
+    <!-- Fluffy snow-white fur wrist cuff -->
+    <path d="M300 832
+             Q310 824 320 832
+             Q330 826 338 836
+             L336 854
+             Q326 862 316 854
+             Q306 862 298 852 Z"
+          fill="#fffdf9" stroke="#c8bac4" stroke-width="2.6" stroke-linejoin="round"/>
+  </g>
+
+  <g id="xmas_winter_mittens_right">
+    <!-- Exact mirror across x=512 -->
+    <path d="M722 842
+             C732 858 742 882 742 904
+             C742 922 728 930 712 928
+             C698 926 692 912 692 894
+             C686 902 678 902 676 892
+             C674 882 680 862 690 844 Z"
+          fill="var(--item-primary, #d63649)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3" stroke-linejoin="round"/>
+    <g stroke="#fffdf9" stroke-width="2.2" stroke-linecap="round" opacity="0.9">
+      <line x1="716" y1="882" x2="716" y2="904"/>
+      <line x1="705" y1="893" x2="727" y2="893"/>
+      <line x1="709" y1="886" x2="723" y2="900"/>
+      <line x1="723" y1="886" x2="709" y2="900"/>
+    </g>
+    <path d="M724 832
+             Q714 824 704 832
+             Q694 826 686 836
+             L688 854
+             Q698 862 708 854
+             Q718 862 726 852 Z"
+          fill="#fffdf9" stroke="#c8bac4" stroke-width="2.6" stroke-linejoin="round"/>
+  </g>
+</svg>
