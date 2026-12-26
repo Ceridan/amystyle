@@ -70,6 +70,9 @@ function resolveItemPreviewUrls(item, pack) {
   if (layers.hair_back && layers.hair_front) {
     return [resolve(layers.hair_back), resolve(layers.hair_front)];
   }
+  if (layers.socks && layers.bottom) {
+    return [resolve(layers.socks), resolve(layers.bottom)];
+  }
   const first = Object.values(layers)[0];
   return first ? [resolve(first)] : [];
 }
@@ -312,13 +315,19 @@ export function mountWardrobeUI({ rootEl, pack, store, audio }) {
       for (const item of items) {
         const cardBtn = document.createElement('button');
         cardBtn.type = 'button';
-        cardBtn.className = 'item-card';
+        cardBtn.className = item.themeId ? 'item-card item-card--themed' : 'item-card';
         cardBtn.dataset.itemId = item.id;
+        if (item.themeId) {
+          cardBtn.dataset.themeId = item.themeId;
+        }
 
         const thumbEl = document.createElement('div');
         thumbEl.className = `item-card-thumb${item.category === 'background' ? ' item-card-thumb--scene' : ''}`;
         thumbEl.dataset.category = item.category;
         thumbEl.dataset.itemId = item.id;
+        if (item.thumbZone) {
+          thumbEl.dataset.thumbZone = item.thumbZone;
+        }
 
         const previewUrls = resolveItemPreviewUrls(item, pack);
         for (const previewUrl of previewUrls) {
@@ -328,6 +337,15 @@ export function mountWardrobeUI({ rootEl, pack, store, audio }) {
           img.loading = 'lazy';
           img.decoding = 'async';
           thumbEl.appendChild(img);
+        }
+
+        if (item.themeIcon) {
+          const themeBadgeEl = document.createElement('span');
+          themeBadgeEl.className = 'item-card-theme-badge';
+          themeBadgeEl.textContent = item.themeIcon;
+          themeBadgeEl.title = item.themeName || 'Theme Pack';
+          themeBadgeEl.setAttribute('aria-hidden', 'true');
+          cardBtn.appendChild(themeBadgeEl);
         }
 
         const nameEl = document.createElement('span');

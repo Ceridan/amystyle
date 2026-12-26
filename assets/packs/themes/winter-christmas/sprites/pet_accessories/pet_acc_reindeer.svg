@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420">
+  <defs>
+    <linearGradient id="pet_xmas_antler_g" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b87e52"/>
+      <stop offset="100%" stop-color="#7c4f30"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Adorable Mini Reindeer Antlers Headband perched atop pet's head (210, 88) -->
+  <g transform="translate(210 90)">
+    <!-- Left mini branching antler -->
+    <path d="M-24 6
+             C-32 -14 -40 -34 -44 -50
+             C-46 -56 -38 -58 -35 -50
+             C-31 -40 -28 -30 -24 -22
+             C-22 -34 -18 -44 -12 -50
+             C-9 -54 -3 -50 -6 -44
+             C-12 -32 -14 -20 -14 -8
+             C-6 -14 0 -18 4 -18
+             C8 -18 8 -12 4 -8
+             C-4 -2 -10 4 -12 10 Z"
+          fill="url(#pet_xmas_antler_g)" stroke="#533220" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Right mini branching antler (exact mirror) -->
+    <path d="M24 6
+             C32 -14 40 -34 44 -50
+             C46 -56 38 -58 35 -50
+             C31 -40 28 -30 24 -22
+             C22 -34 18 -44 12 -50
+             C9 -54 3 -50 6 -44
+             C12 -32 14 -20 14 -8
+             C6 -14 0 -18 -4 -18
+             C-8 -18 -8 -12 -4 -8
+             C4 -2 10 4 12 10 Z"
+          fill="url(#pet_xmas_antler_g)" stroke="#533220" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Cozy festive headband -->
+    <path d="M-40 14 C-18 2 18 2 40 14 C42 20 36 22 30 19 C14 11 -14 11 -30 19 C-36 22 -42 20 -40 14 Z"
+          fill="var(--item-primary, #d63649)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Mini festive center bow & jingle bell -->
+    <path d="M0 6 C-12 -4 -22 0 -18 10 C-14 16 -6 12 0 9 C6 12 14 16 18 10 C22 0 12 -4 0 6 Z"
+          fill="var(--item-primary, #d63649)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2"/>
+    <circle cx="0" cy="8" r="5" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="1.6"/>
+  </g>
+</svg>

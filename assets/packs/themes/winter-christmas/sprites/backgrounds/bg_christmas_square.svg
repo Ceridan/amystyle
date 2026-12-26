@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="bg_xmas_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2c3e7d"/>
+      <stop offset="32%" stop-color="#4e63a8"/>
+      <stop offset="64%" stop-color="#8b96d4"/>
+      <stop offset="86%" stop-color="#d4c6eb"/>
+      <stop offset="100%" stop-color="#f4e6f5"/>
+    </linearGradient>
+    <radialGradient id="bg_xmas_moon_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff9db" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#dce7ff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#4e63a8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bg_xmas_lamp_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.88"/>
+      <stop offset="45%" stop-color="#ffd57a" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ffd57a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg_xmas_snow_hill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#eef5ff"/>
+      <stop offset="100%" stop-color="#cad9f2"/>
+    </linearGradient>
+    <linearGradient id="bg_xmas_floor" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#edf4ff"/>
+      <stop offset="45%" stop-color="#e3ecfb"/>
+      <stop offset="100%" stop-color="#cad8f0"/>
+    </linearGradient>
+    <radialGradient id="bg_xmas_floor_light" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#fffdf4" stop-opacity="0.82"/>
+      <stop offset="65%" stop-color="#f2f6ff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#cad8f0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg_xmas_pine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3c8a68"/>
+      <stop offset="60%" stop-color="#276b50"/>
+      <stop offset="100%" stop-color="#1b4d3a"/>
+    </linearGradient>
+    <linearGradient id="bg_xmas_cottage" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff2e6"/>
+      <stop offset="100%" stop-color="#e5d0c8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Starry Winter Twilight Sky -->
+  <rect x="0" y="0" width="1024" height="1536" fill="url(#bg_xmas_sky)"/>
+  <circle cx="776" cy="184" r="160" fill="url(#bg_xmas_moon_glow)"/>
+
+  <!-- Crescent Moon & Twinkling Holiday Stars -->
+  <g>
+    <path d="M788 128 C758 132, 742 162, 750 192 C760 222, 792 234, 820 222 C796 220, 778 204, 774 182 C770 158, 776 140, 788 128 Z"
+          fill="#fff9d6"/>
+    <g fill="#fffbe8">
+      <path d="M180 124 L184 136 L196 140 L184 144 L180 156 L176 144 L164 140 L176 136 Z" opacity="0.92"/>
+      <path d="M432 94 L435 103 L444 106 L435 109 L432 118 L429 109 L420 106 L429 103 Z" opacity="0.86"/>
+      <path d="M624 114 L627 124 L637 127 L627 130 L624 140 L621 130 L611 127 L621 124 Z" opacity="0.9"/>
+      <path d="M902 146 L905 154 L913 157 L905 160 L902 168 L899 160 L891 157 L899 154 Z" opacity="0.82"/>
+      <circle cx="292" cy="96" r="3" opacity="0.8"/>
+      <circle cx="536" cy="82" r="2.8" opacity="0.75"/>
+      <circle cx="688" cy="176" r="3" opacity="0.82"/>
+      <circle cx="348" cy="216" r="2.6" opacity="0.72"/>
+    </g>
+  </g>
+
+  <!-- Distant Snowy Alpine Hills & Village Silhouette -->
+  <g>
+    <path d="M0 950 Q190 850 420 924 Q650 988 860 880 Q950 842 1024 892 L1024 1230 L0 1230 Z"
+          fill="url(#bg_xmas_snow_hill)" opacity="0.88"/>
+
+    <!-- Distant snowy evergreen pines -->
+    <g fill="#5b7aa8" opacity="0.52">
+      <path d="M342 930 L368 852 L394 930 Z"/>
+      <path d="M390 936 L412 872 L434 936 Z"/>
+      <path d="M636 938 L662 858 L688 938 Z"/>
+      <path d="M684 944 L708 876 L732 944 Z"/>
+    </g>
+
+    <!-- Cozy Snow-Dusted Storybook Cottage on Right Midground -->
+    <g id="bg_xmas_right_cottage">
+      <rect x="752" y="886" width="272" height="334" fill="url(#bg_xmas_cottage)" stroke="#b39eb0" stroke-width="2.5"/>
+      <!-- Timber framing -->
+      <line x1="846" y1="886" x2="846" y2="1220" stroke="#9d776a" stroke-width="6"/>
+      <line x1="752" y1="1038" x2="1024" y2="1038" stroke="#9d776a" stroke-width="6"/>
+      <!-- Steep snowy cottage roof -->
+      <path d="M726 902 L898 764 L1044 890 L1024 910 L752 910 Z" fill="#8b4553" stroke="#642e3b" stroke-width="3"/>
+      <!-- Thick fluffy snow blanket on roof -->
+      <path d="M722 898 L898 756 L1044 886 C1020 906 992 894 964 906 C932 892 898 912 864 898 C832 914 794 896 760 910 C740 912 726 906 722 898 Z"
+            fill="#f7fbff" stroke="#bfd1ea" stroke-width="2.5"/>
+      <!-- Chimney with cozy smoke puff -->
+      <rect x="946" y="746" width="38" height="72" fill="#9e5a5a" stroke="#6d3a3a" stroke-width="2.2"/>
+      <path d="M940 746 Q965 734 990 746 L988 758 Q965 764 942 758 Z" fill="#f7fbff"/>
+      <circle cx="966" cy="712" r="14" fill="#eef4ff" opacity="0.58"/>
+      <circle cx="980" cy="686" r="18" fill="#eef4ff" opacity="0.44"/>
+      <!-- Warm glowing cottage windows -->
+      <g>
+        <rect x="774" y="936" width="56" height="68" rx="8" fill="#ffe082" stroke="#8b5a46" stroke-width="3.5"/>
+        <line x1="802" y1="936" x2="802" y2="1004" stroke="#8b5a46" stroke-width="3"/>
+        <line x1="774" y1="970" x2="830" y2="970" stroke="#8b5a46" stroke-width="3"/>
+        <rect x="874" y="936" width="76" height="68" rx="8" fill="#ffe082" stroke="#8b5a46" stroke-width="3.5"/>
+        <line x1="912" y1="936" x2="912" y2="1004" stroke="#8b5a46" stroke-width="3"/>
+        <line x1="874" y1="970" x2="950" y2="970" stroke="#8b5a46" stroke-width="3"/>
+        <!-- Festive evergreen wreath on cottage wall -->
+        <circle cx="802" cy="1102" r="24" fill="none" stroke="#2d7554" stroke-width="11"/>
+        <circle cx="792" cy="1086" r="3.5" fill="#e5485d"/>
+        <circle cx="814" cy="1090" r="3.5" fill="#e5485d"/>
+        <circle cx="802" cy="1124" r="3.5" fill="#f7c948"/>
+        <path d="M802 1078 C792 1068 784 1074 788 1082 C793 1086 799 1082 802 1080 C805 1082 811 1086 816 1082 C820 1074 812 1068 802 1078 Z" fill="#e5485d"/>
+      </g>
+    </g>
+
+    <!-- Cozy Snow-Dusted Cottage Edge on Far Left -->
+    <g id="bg_xmas_left_cottage">
+      <rect x="0" y="916" width="134" height="304" fill="url(#bg_xmas_cottage)" stroke="#b39eb0" stroke-width="2.5"/>
+      <path d="M-12 924 L82 802 L156 924 Z" fill="#8b4553" stroke="#642e3b" stroke-width="3"/>
+      <path d="M-12 922 L82 794 L160 922 C136 936 106 922 76 936 C44 920 14 934 -12 922 Z" fill="#f7fbff" stroke="#bfd1ea" stroke-width="2.4"/>
+      <rect x="24" y="968" width="58" height="66" rx="8" fill="#ffe082" stroke="#8b5a46" stroke-width="3.5"/>
+      <line x1="53" y1="968" x2="53" y2="1034" stroke="#8b5a46" stroke-width="3"/>
+      <line x1="24" y1="1001" x2="82" y2="1001" stroke="#8b5a46" stroke-width="3"/>
+    </g>
+
+    <!-- Soft Snow-Capped Courtyard Wall -->
+    <rect x="0" y="1142" width="1024" height="82" fill="#d8e3f5" stroke="#aebfd9" stroke-width="2.4"/>
+    <path d="M0 1138 Q128 1122 256 1138 Q384 1152 512 1136 Q640 1122 768 1138 Q896 1152 1024 1136 L1024 1164 Q896 1176 768 1162 Q640 1150 512 1164 Q384 1178 256 1162 Q128 1150 0 1164 Z"
+          fill="#ffffff" stroke="#c7d8f0" stroke-width="2"/>
+  </g>
+
+  <!-- Snow-Blanketed Cobblestone Courtyard Floor (y=1210..1536, standing line y=1425) -->
+  <g>
+    <rect x="0" y="1210" width="1024" height="326" fill="url(#bg_xmas_floor)"/>
+    <ellipse cx="512" cy="1396" rx="450" ry="120" fill="url(#bg_xmas_floor_light)"/>
+    <!-- Subtle snowy cobblestone path curves -->
+    <g fill="none" stroke="#c6d6ee" stroke-width="2.2" opacity="0.62">
+      <path d="M0 1272 Q512 1252 1024 1272"/>
+      <path d="M0 1344 Q512 1326 1024 1344"/>
+      <path d="M0 1432 Q512 1418 1024 1432"/>
+      <path d="M0 1516 Q512 1506 1024 1516"/>
+    </g>
+    <!-- Soft snowdrifts framing lower left & right corners -->
+    <path d="M0 1446 Q128 1410 246 1468 Q312 1498 350 1536 L0 1536 Z" fill="#ffffff" opacity="0.82"/>
+    <path d="M1024 1448 Q896 1414 786 1470 Q718 1502 680 1536 L1024 1536 Z" fill="#ffffff" opacity="0.82"/>
+  </g>
+
+  <!-- Grand Decorated Christmas Tree on Left Courtyard (x=60..320, y=545..1312) -->
+  <g id="bg_xmas_tree">
+    <!-- Tree shadow on snow -->
+    <ellipse cx="188" cy="1308" rx="116" ry="24" fill="#9fb5d9" opacity="0.42"/>
+    <!-- Trunk -->
+    <rect x="166" y="1208" width="44" height="94" rx="6" fill="#7c4f38" stroke="#533222" stroke-width="2.5"/>
+    <!-- Layered snow-dusted evergreen boughs -->
+    <path d="M188 946 L62 1218 Q188 1248 314 1218 Z" fill="url(#bg_xmas_pine)" stroke="#1b4d3a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M188 806 L84 1060 Q188 1086 292 1060 Z" fill="url(#bg_xmas_pine)" stroke="#1b4d3a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M188 686 L108 906 Q188 928 268 906 Z" fill="url(#bg_xmas_pine)" stroke="#1b4d3a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M188 588 L132 752 Q188 768 244 752 Z" fill="url(#bg_xmas_pine)" stroke="#1b4d3a" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Soft snow frosting along branch tips -->
+    <g fill="#f7fbff" opacity="0.88">
+      <path d="M68 1212 Q112 1230 156 1218 Q188 1234 220 1218 Q264 1230 308 1212 L298 1194 Q256 1212 216 1200 Q188 1214 160 1200 Q120 1212 78 1194 Z"/>
+      <path d="M90 1054 Q138 1070 188 1064 Q238 1070 286 1054 L276 1038 Q232 1054 188 1048 Q144 1054 100 1038 Z"/>
+      <path d="M114 900 Q152 914 188 908 Q224 914 262 900 L252 886 Q218 898 188 894 Q158 898 124 886 Z"/>
+      <path d="M138 746 Q164 756 188 752 Q212 756 238 746 L228 734 Q206 742 188 738 Q170 742 148 734 Z"/>
+    </g>
+
+    <!-- Shimmering golden tinsel garland loops -->
+    <g fill="none" stroke="#ffd86b" stroke-width="4.5" stroke-linecap="round">
+      <path d="M148 710 Q188 736 228 710"/>
+      <path d="M126 846 Q188 880 250 846"/>
+      <path d="M104 996 Q188 1036 272 996"/>
+      <path d="M84 1148 Q188 1194 292 1148"/>
+    </g>
+
+    <!-- Sparkling colorful ornaments -->
+    <g stroke="#533222" stroke-opacity="0.45" stroke-width="1.6">
+      <circle cx="174" cy="706" r="10" fill="#f05a74"/>
+      <circle cx="206" cy="726" r="9" fill="#63b3ed"/>
+      <circle cx="152" cy="842" r="11" fill="#ffd460"/>
+      <circle cx="196" cy="868" r="12" fill="#eb6ca8"/>
+      <circle cx="232" cy="844" r="10" fill="#7fd8be"/>
+      <circle cx="132" cy="992" r="12" fill="#f05a74"/>
+      <circle cx="182" cy="1018" r="11" fill="#a78bfa"/>
+      <circle cx="242" cy="996" r="12" fill="#ffd460"/>
+      <circle cx="114" cy="1148" r="13" fill="#63b3ed"/>
+      <circle cx="164" cy="1172" r="12" fill="#f05a74"/>
+      <circle cx="220" cy="1168" r="13" fill="#eb6ca8"/>
+      <circle cx="268" cy="1144" r="11" fill="#ffd460"/>
+    </g>
+    <!-- Ornament specular highlights -->
+    <g fill="#ffffff" opacity="0.82">
+      <circle cx="171" cy="703" r="2.8"/>
+      <circle cx="149" cy="839" r="3"/>
+      <circle cx="192" cy="864" r="3.2"/>
+      <circle cx="129" cy="988" r="3.2"/>
+      <circle cx="238" cy="992" r="3.2"/>
+      <circle cx="110" cy="1144" r="3.4"/>
+      <circle cx="216" cy="1164" r="3.4"/>
+    </g>
+
+    <!-- Glowing Golden Star Tree Topper -->
+    <circle cx="188" cy="566" r="42" fill="url(#bg_xmas_lamp_glow)"/>
+    <path d="M188 534 L196 556 L220 558 L201 572 L207 594 L188 581 L169 594 L175 572 L156 558 L180 556 Z"
+          fill="#ffe270" stroke="#b37b16" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Wrapped Presents Under the Tree -->
+    <g stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.4" stroke-linejoin="round">
+      <!-- Red gift box -->
+      <rect x="94" y="1248" width="62" height="54" rx="6" fill="#e8586e"/>
+      <rect x="120" y="1248" width="10" height="54" fill="#ffd86b"/>
+      <rect x="94" y="1270" width="62" height="10" fill="#ffd86b"/>
+      <path d="M125 1248 C112 1234 102 1242 110 1250 M125 1248 C138 1234 148 1242 140 1250" fill="none" stroke="#ffd86b" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Sky-blue tall gift -->
+      <rect x="218" y="1240" width="54" height="62" rx="6" fill="#63b3ed"/>
+      <rect x="240" y="1240" width="10" height="62" fill="#fff5fa"/>
+      <rect x="218" y="1264" width="54" height="10" fill="#fff5fa"/>
+      <path d="M245 1240 C234 1228 224 1234 232 1242 M245 1240 C256 1228 266 1234 258 1242" fill="none" stroke="#fff5fa" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Lavender front gift -->
+      <rect x="148" y="1268" width="64" height="44" rx="6" fill="#b392f0"/>
+      <rect x="175" y="1268" width="10" height="44" fill="#f79ec4"/>
+      <rect x="148" y="1285" width="64" height="9" fill="#f79ec4"/>
+    </g>
+  </g>
+
+  <!-- Warm Victorian Snow-Capped Streetlamp on Right Courtyard -->
+  <g id="bg_xmas_lamp">
+    <circle cx="888" cy="776" r="108" fill="url(#bg_xmas_lamp_glow)"/>
+    <rect x="881" y="820" width="14" height="474" fill="#414866" stroke="#2c3148" stroke-width="2.2"/>
+    <path d="M862 1294 L914 1294 L904 1252 L872 1252 Z" fill="#414866" stroke="#2c3148" stroke-width="2.2"/>
+    <!-- Festive red bow tied around lamp post -->
+    <path d="M888 866 C872 854 862 864 870 874 C876 878 884 872 888 868 C892 872 900 878 906 874 C914 864 904 854 888 866 Z"
+          fill="#e8586e" stroke="#6c2a3a" stroke-width="1.8"/>
+    <!-- Lantern housing -->
+    <path d="M864 756 L912 756 L902 820 L874 820 Z" fill="#fff1a8" stroke="#363c57" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M854 756 L888 726 L922 756 Z" fill="#414866" stroke="#2c3148" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Snow cap on lantern roof -->
+    <path d="M854 752 Q888 716 922 752 Q904 758 888 750 Q872 758 854 752 Z" fill="#ffffff"/>
+  </g>
+
+  <!-- Overhead Festive Evergreen Garland & Glowing Warm Fairy Lights -->
+  <g id="bg_xmas_garland">
+    <path d="M-10 124 Q256 238 512 162 Q768 238 1034 124" fill="none" stroke="#26644c" stroke-width="22" stroke-linecap="round"/>
+    <path d="M-10 124 Q256 238 512 162 Q768 238 1034 124" fill="none" stroke="#3c8a68" stroke-width="10" stroke-dasharray="14 10" stroke-linecap="round"/>
+    <!-- Glowing warm fairy bulbs strung along garland -->
+    <g>
+      <circle cx="96" cy="166" r="8" fill="#ffe680"/>
+      <circle cx="198" cy="196" r="8" fill="#ff94b8"/>
+      <circle cx="308" cy="198" r="8" fill="#ffe680"/>
+      <circle cx="412" cy="180" r="8" fill="#9ae6ff"/>
+      <circle cx="512" cy="162" r="9" fill="#ffe680"/>
+      <circle cx="612" cy="180" r="8" fill="#ff94b8"/>
+      <circle cx="716" cy="198" r="8" fill="#ffe680"/>
+      <circle cx="826" cy="196" r="8" fill="#9ae6ff"/>
+      <circle cx="928" cy="166" r="8" fill="#ffe680"/>
+    </g>
+  </g>
+
+  <!-- Gently Falling Soft Snowflakes -->
+  <g fill="#ffffff">
+    <circle cx="118" cy="312" r="5" opacity="0.86"/>
+    <circle cx="246" cy="416" r="6" opacity="0.8"/>
+    <circle cx="332" cy="296" r="4" opacity="0.72"/>
+    <circle cx="694" cy="314" r="5.5" opacity="0.82"/>
+    <circle cx="842" cy="392" r="6" opacity="0.86"/>
+    <circle cx="932" cy="276" r="4.5" opacity="0.78"/>
+    <circle cx="152" cy="498" r="4" opacity="0.74"/>
+    <circle cx="776" cy="544" r="5" opacity="0.8"/>
+    <circle cx="944" cy="614" r="6" opacity="0.82"/>
+    <circle cx="272" cy="628" r="4" opacity="0.7"/>
+    <circle cx="358" cy="788" r="4.5" opacity="0.68"/>
+    <circle cx="676" cy="762" r="4.5" opacity="0.7"/>
+    <circle cx="732" cy="1084" r="5" opacity="0.78"/>
+    <circle cx="316" cy="1126" r="4" opacity="0.72"/>
+    <circle cx="964" cy="1186" r="5.5" opacity="0.8"/>
+  </g>
+</svg>

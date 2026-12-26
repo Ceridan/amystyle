@@ -83,6 +83,83 @@ export function resolveRelativeAssetUrl(baseUrl, relPath) {
 }
 
 /**
+ * Computes a relative path from `fromBaseUrl` (e.g. `./assets/packs/starter-disney/`)
+ * to `targetUrl` (e.g. `./assets/packs/themes/winter-christmas/sprites/a.svg`),
+ * producing `../themes/winter-christmas/sprites/a.svg` so `resolveRelativeAssetUrl`
+ * resolves cleanly back to `./assets/packs/themes/winter-christmas/sprites/a.svg`.
+ * @param {string} fromBaseUrl
+ * @param {string} targetUrl
+ * @returns {string}
+ */
+export function computeRelativeAssetPath(fromBaseUrl, targetUrl) {
+  if (!targetUrl || typeof targetUrl !== 'string') return '';
+  const trimmed = targetUrl.trim();
+  if (!trimmed || EXTERNAL_OR_DATA_RE.test(trimmed)) return trimmed;
+
+  const toParts = (url) =>
+    String(url || '')
+      .replace(/^\/+/, '')
+      .split('/')
+      .filter((p) => p && p !== '.');
+
+  const baseParts = toParts(fromBaseUrl);
+  const targetParts = toParts(trimmed);
+
+  let common = 0;
+  while (
+    common < baseParts.length &&
+    common < targetParts.length &&
+    baseParts[common] === targetParts[common]
+  ) {
+    common += 1;
+  }
+
+  const ups = '../'.repeat(baseParts.length - common);
+  const rest = targetParts.slice(common).join('/');
+  if (!ups) {
+    return rest || '.';
+  }
+  return `${ups}${rest}`;
+}
+
+const MM_DD_RE = /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+
+function parseMonthDay(mmdd) {
+  if (typeof mmdd !== 'string') return null;
+  const match = MM_DD_RE.exec(mmdd.trim());
+  if (!match) return null;
+  return Number(match[1]) * 100 + Number(match[2]);
+}
+
+/**
+ * Determines whether a theme registry entry is active for the given date.
+ * Supports `enabled: true`, `enabled: false`, or `enabled: "auto"` with a
+ * recurring `schedule: { start: "MM-DD", end: "MM-DD" }` (including year wrap-around).
+ * @param {object} entry
+ * @param {Date} [now=new Date()]
+ * @returns {boolean}
+ */
+export function isThemeEntryActive(entry, now = new Date()) {
+  if (!entry || typeof entry !== 'object') return false;
+  if (entry.enabled === true) return true;
+  if (entry.enabled === false) return false;
+  if (entry.enabled !== 'auto') return false;
+
+  const start = parseMonthDay(entry.schedule?.start);
+  const end = parseMonthDay(entry.schedule?.end);
+  if (start === null || end === null) return false;
+
+  const date = now instanceof Date && !Number.isNaN(now.getTime()) ? now : new Date();
+  const current = (date.getMonth() + 1) * 100 + date.getDate();
+
+  if (start <= end) {
+    return current >= start && current <= end;
+  }
+  // Year wrap-around window (e.g. 12-01 through 01-15)
+  return current >= start || current <= end;
+}
+
+/**
  * Normalizes a raw item definition from catalog.json or extraItems.
  * @param {object} rawItem
  * @returns {object | null}
@@ -256,9 +333,165 @@ export function normalizePack(
     items,
     itemsById,
     itemsByCategory,
+    activeThemes: [],
+    themeStickers: [],
     baseUrl,
     resolveAssetUrl,
   };
+}
+
+/**
+ * Merges one or more loaded theme packs onto the end of a base Pack's item lists.
+ * Re-bases each theme item's asset paths relative to `pack.baseUrl`, tags items with
+ * `themeId` / `themeName` / `themeIcon`, and collects any theme Photo Mode stickers.
+ * Does not mutate the original pack.
+ * @param {object} pack
+ * @param {Array<object>} [themePacks=[]]
+ * @returns {object}
+ */
+export function mergeThemePacks(pack, themePacks = []) {
+  if (!Array.isArray(themePacks) || themePacks.length === 0) {
+    return pack;
+  }
+
+  const rebasedExtraItems = [];
+  const activeThemes = [...(pack.activeThemes || [])];
+  const stickerSet = new Set(pack.themeStickers || []);
+
+  for (const theme of themePacks) {
+    if (!theme || typeof theme !== 'object') continue;
+    const themeId = typeof theme.themeId === 'string' ? theme.themeId.trim() : '';
+    if (!themeId) continue;
+
+    const themeName = typeof theme.name === 'string' && theme.name.trim() ? theme.name.trim() : themeId;
+    const themeIcon = typeof theme.icon === 'string' && theme.icon.trim() ? theme.icon.trim() : '✨';
+    const themeVersion = typeof theme.version === 'string' ? theme.version : '1.0.0';
+    const themeBaseUrl = theme.baseUrl || './';
+
+    activeThemes.push({
+      id: themeId,
+      name: themeName,
+      icon: themeIcon,
+      version: themeVersion,
+    });
+
+    if (Array.isArray(theme.stickers)) {
+      for (const glyph of theme.stickers) {
+        if (typeof glyph === 'string' && glyph.trim()) {
+          stickerSet.add(glyph.trim());
+        }
+      }
+    }
+
+    for (const rawItem of Array.isArray(theme.items) ? theme.items : []) {
+      if (!rawItem || typeof rawItem !== 'object') continue;
+      const rebasedLayers = {};
+      if (rawItem.layers && typeof rawItem.layers === 'object') {
+        for (const [layerName, relPath] of Object.entries(rawItem.layers)) {
+          if (typeof relPath !== 'string' || !relPath.trim()) continue;
+          const resolvedUrl = resolveRelativeAssetUrl(themeBaseUrl, relPath);
+          rebasedLayers[layerName] = computeRelativeAssetPath(pack.baseUrl, resolvedUrl);
+        }
+      }
+
+      const rebasedItem = {
+        ...rawItem,
+        layers: rebasedLayers,
+        themeId,
+        themeName,
+        themeIcon,
+      };
+
+      if (typeof rawItem.thumbnail === 'string' && rawItem.thumbnail.trim()) {
+        const resolvedThumb = resolveRelativeAssetUrl(themeBaseUrl, rawItem.thumbnail);
+        rebasedItem.thumbnail = computeRelativeAssetPath(pack.baseUrl, resolvedThumb);
+      }
+
+      rebasedExtraItems.push(rebasedItem);
+    }
+  }
+
+  const merged = mergeExtraItems(pack, rebasedExtraItems);
+  return {
+    ...merged,
+    activeThemes,
+    themeStickers: Array.from(stickerSet),
+  };
+}
+
+/**
+ * Loads the themes registry (`themes.json`) and fetches manifests for all active themes.
+ * Gracefully returns `[]` if the registry file is absent.
+ * @param {string} [themesRegistryUrl='./assets/packs/themes.json']
+ * @param {{ fetchImpl?: typeof fetch, now?: Date }} [options]
+ * @returns {Promise<Array<object>>}
+ */
+export async function loadActiveThemePacks(
+  themesRegistryUrl = './assets/packs/themes.json',
+  options = {}
+) {
+  const fetchFn = options.fetchImpl || globalThis.fetch;
+  if (typeof fetchFn !== 'function' || !themesRegistryUrl) return [];
+
+  let registry;
+  try {
+    const res = await fetchFn(themesRegistryUrl);
+    if (!res || !res.ok) return [];
+    registry = await res.json();
+  } catch {
+    return [];
+  }
+
+  const entries = Array.isArray(registry?.themes) ? registry.themes : [];
+  const registryBaseUrl = computeBaseUrl(themesRegistryUrl);
+  const activeEntries = entries.filter((entry) => isThemeEntryActive(entry, options.now));
+  if (activeEntries.length === 0) return [];
+
+  const loaded = await Promise.all(
+    activeEntries.map(async (entry) => {
+      if (typeof entry.manifest !== 'string' || !entry.manifest.trim()) return null;
+      const manifestUrl = entry.manifest.trim().startsWith('./assets/')
+        ? entry.manifest.trim()
+        : resolveRelativeAssetUrl(registryBaseUrl, entry.manifest.trim());
+      try {
+        const res = await fetchFn(manifestUrl);
+        if (!res || !res.ok) {
+          console.warn(`AmyStyle: skipping theme "${entry.id}" (HTTP ${res?.status || 'error'})`);
+          return null;
+        }
+        const rawTheme = await res.json();
+        return {
+          ...rawTheme,
+          themeId: rawTheme.themeId || entry.id,
+          baseUrl: computeBaseUrl(manifestUrl),
+        };
+      } catch (err) {
+        console.warn(`AmyStyle: skipping theme "${entry.id}":`, err);
+        return null;
+      }
+    })
+  );
+
+  return loaded.filter(Boolean);
+}
+
+/**
+ * Loads the base pack manifest and merges any active theme packs from `themes.json`.
+ * @param {string} [packManifestUrl='./assets/packs/starter-disney/catalog.json']
+ * @param {string} [themesRegistryUrl='./assets/packs/themes.json']
+ * @param {{ fetchImpl?: typeof fetch, extraItems?: Array<object>, now?: Date }} [options]
+ * @returns {Promise<object>}
+ */
+export async function loadPackWithThemes(
+  packManifestUrl = './assets/packs/starter-disney/catalog.json',
+  themesRegistryUrl = './assets/packs/themes.json',
+  options = {}
+) {
+  const [basePack, activeThemes] = await Promise.all([
+    loadPack(packManifestUrl, options),
+    loadActiveThemePacks(themesRegistryUrl, options),
+  ]);
+  return mergeThemePacks(basePack, activeThemes);
 }
 
 /**

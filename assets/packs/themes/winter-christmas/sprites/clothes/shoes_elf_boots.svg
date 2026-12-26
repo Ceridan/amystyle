@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="xmas_elf_boots_g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--item-primary, #2e8b57)"/>
+      <stop offset="100%" stop-color="var(--item-primary, #2e8b57)"/>
+    </linearGradient>
+    <linearGradient id="xmas_elf_boots_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#172e22" stop-opacity="0.28"/>
+      <stop offset="34%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="68%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#172e22" stop-opacity="0.24"/>
+    </linearGradient>
+  </defs>
+
+  <!-- LEFT JINGLE ELF HOLIDAY BOOT (y=1246..1430) -->
+  <g id="xmas_elf_boots_left">
+    <path d="M424 1266
+             Q456 1276 488 1266
+             C487 1304 482 1332 480 1356
+             C486 1380 490 1400 489 1416
+             L423 1416
+             C422 1398 429 1378 435 1356
+             C432 1330 426 1302 424 1266 Z"
+          fill="url(#xmas_elf_boots_g)" stroke="#4a313c" stroke-opacity="0.76" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M424 1266 Q456 1276 488 1266 C487 1304 482 1332 480 1356 C486 1380 490 1400 489 1416 L423 1416 C422 1398 429 1378 435 1356 C432 1330 426 1302 424 1266 Z"
+          fill="url(#xmas_elf_boots_sh)"/>
+    <!-- Festive zigzag elf cuff & snow trim -->
+    <path d="M418 1252 Q456 1264 494 1252 L492 1288 L474 1274 L456 1296 L438 1274 L420 1288 Z"
+          fill="#fffdf9" stroke="#c8bac4" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Golden jingle bells hanging from cuff points -->
+    <circle cx="422" cy="1294" r="6" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="1.8"/>
+    <circle cx="456" cy="1302" r="7" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="1.8"/>
+    <circle cx="490" cy="1294" r="6" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="1.8"/>
+    <!-- Festive ribbon bow on vamp -->
+    <path d="M456 1372 C442 1360 432 1368 438 1378 C444 1384 452 1378 456 1374 C460 1378 468 1384 474 1378 C480 1368 470 1360 456 1372 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2"/>
+    <circle cx="456" cy="1374" r="4.5" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="1.5"/>
+    <!-- Sturdy winter sole -->
+    <path d="M421 1412 L491 1412 C491 1425 480 1430 456 1430 C432 1430 421 1425 421 1412 Z"
+          fill="#4a313c" stroke="#36222c" stroke-width="2.4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- RIGHT JINGLE ELF HOLIDAY BOOT (y=1246..1430) -->
+  <g id="xmas_elf_boots_right">
+    <path d="M536 1266
+             Q568 1276 600 1266
+             C598 1302 592 1330 589 1356
+             C595 1378 602 1398 601 1416
+             L535 1416
+             C534 1400 538 1380 544 1356
+             C542 1332 537 1304 536 1266 Z"
+          fill="url(#xmas_elf_boots_g)" stroke="#4a313c" stroke-opacity="0.76" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M536 1266 Q568 1276 600 1266 C598 1302 592 1330 589 1356 C595 1378 602 1398 601 1416 L535 1416 C534 1400 538 1380 544 1356 C542 1332 537 1304 536 1266 Z"
+          fill="url(#xmas_elf_boots_sh)"/>
+    <path d="M530 1252 Q568 1264 606 1252 L604 1288 L586 1274 L568 1296 L550 1274 L532 1288 Z"
+          fill="#fffdf9" stroke="#c8bac4" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="534" cy="1294" r="6" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="1.8"/>
+    <circle cx="568" cy="1302" r="7" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="1.8"/>
+    <circle cx="602" cy="1294" r="6" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="1.8"/>
+    <path d="M568 1372 C554 1360 544 1368 550 1378 C556 1384 564 1378 568 1374 C572 1378 580 1384 586 1378 C592 1368 582 1360 568 1372 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2"/>
+    <circle cx="568" cy="1374" r="4.5" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="1.5"/>
+    <path d="M533 1412 L603 1412 C603 1425 592 1430 568 1430 C544 1430 533 1425 533 1412 Z"
+          fill="#4a313c" stroke="#36222c" stroke-width="2.4" stroke-linejoin="round"/>
+  </g>
+</svg>

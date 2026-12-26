@@ -1,0 +1,13 @@
+{
+  "themes": [
+    {
+      "id": "winter-christmas",
+      "manifest": "./assets/packs/themes/winter-christmas/theme.json",
+      "enabled": "auto",
+      "schedule": {
+        "start": "12-01",
+        "end": "01-15"
+      }
+    }
+  ]
+}

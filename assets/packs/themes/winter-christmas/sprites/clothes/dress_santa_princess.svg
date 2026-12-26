@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="xmas_santa_dress_main" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #d63649)"/>
+      <stop offset="82%" stop-color="var(--item-primary, #d63649)"/>
+      <stop offset="100%" stop-color="var(--item-primary, #d63649)"/>
+    </linearGradient>
+    <linearGradient id="xmas_santa_dress_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3a101c" stop-opacity="0.28"/>
+      <stop offset="28%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="52%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="76%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#3a101c" stop-opacity="0.28"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Velvet Long Sleeves with Fluffy Snow-White Fur Cuffs (stopping cleanly above hands at y=832) -->
+  <g id="xmas_santa_dress_sleeves">
+    <!-- Left sleeve -->
+    <path d="M434 496
+             C398 498 372 524 356 586
+             C342 640 328 696 316 756
+             L302 820
+             C314 832 332 834 344 824
+             C354 776 368 724 382 684
+             C398 640 416 610 432 584 Z"
+          fill="var(--item-primary, #d63649)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M298 804 Q310 794 322 804 Q334 796 346 806 L346 832 Q334 842 322 834 Q310 842 296 832 Z"
+          fill="#fffdf9" stroke="#c8bac4" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- Right sleeve -->
+    <path d="M590 496
+             C626 498 652 524 668 586
+             C682 640 696 696 708 756
+             L722 820
+             C710 832 692 834 680 824
+             C670 776 656 724 642 684
+             C626 640 608 610 592 584 Z"
+          fill="var(--item-primary, #d63649)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M726 804 Q714 794 702 804 Q690 796 678 806 L678 832 Q690 842 702 834 Q714 842 728 832 Z"
+          fill="#fffdf9" stroke="#c8bac4" stroke-width="2.6" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Flared Velvet Santa Princess Skirt (y=706..1110) -->
+  <g id="xmas_santa_dress_skirt">
+    <path d="M440 706
+             C408 770 374 880 344 1066
+             Q428 1106 512 1102
+             Q596 1106 680 1066
+             C650 880 616 770 584 706 Z"
+          fill="url(#xmas_santa_dress_main)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M440 706 C408 770 374 880 344 1066 Q512 1112 680 1066 C650 880 616 770 584 706 Z"
+          fill="url(#xmas_santa_dress_sh)"/>
+
+    <!-- Soft velvet drapery folds -->
+    <path d="M466 726 C444 848 424 962 406 1068" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M558 726 C580 848 600 962 618 1068" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="3.6" stroke-linecap="round"/>
+
+    <!-- Thick Fluffy Snow-White Fur Skirt Hem -->
+    <path d="M342 1044
+             Q380 1066 420 1054
+             Q466 1078 512 1064
+             Q558 1078 604 1054
+             Q644 1066 682 1044
+             L686 1084
+             Q644 1110 600 1096
+             Q556 1118 512 1106
+             Q468 1118 424 1096
+             Q380 1110 338 1084 Z"
+          fill="#fffdf9" stroke="#c8bac4" stroke-width="2.8" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Fitted Velvet Bodice, Fluffy Fur Trim & Classic Santa Belt -->
+  <g id="xmas_santa_dress_bodice">
+    <path d="M472 494
+             L432 500
+             C428 538 430 564 432 584
+             C436 626 440 668 440 708
+             C472 718 552 718 584 708
+             C584 668 588 626 592 584
+             C594 564 596 538 592 500
+             L552 494
+             C534 514 490 514 472 494 Z"
+          fill="var(--item-primary, #d63649)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3.2" stroke-linejoin="round"/>
+
+    <!-- Vertical snow-white fur placket down center bodice with tiny pom-pom buttons -->
+    <path d="M500 548 L524 548 L524 704 L500 704 Z" fill="#fffdf9" stroke="#d5c6cf" stroke-width="2"/>
+    <circle cx="512" cy="596" r="5" fill="var(--item-accent, #f7c948)" stroke="#9c6f19" stroke-width="1.5"/>
+    <circle cx="512" cy="634" r="5" fill="var(--item-accent, #f7c948)" stroke="#9c6f19" stroke-width="1.5"/>
+    <circle cx="512" cy="672" r="5" fill="var(--item-accent, #f7c948)" stroke="#9c6f19" stroke-width="1.5"/>
+
+    <!-- Fluffy Snowy Fur Sweetheart Collar -->
+    <path d="M468 490
+             C444 492 422 500 412 518
+             C406 534 416 548 432 550
+             Q460 564 486 554
+             Q512 572 538 554
+             Q564 564 592 550
+             C608 548 618 534 612 518
+             C602 500 580 492 556 490
+             C536 520 488 520 468 490 Z"
+          fill="#fffdf9" stroke="#c8bac4" stroke-width="2.8" stroke-linejoin="round"/>
+
+    <!-- Classic Santa Waist Belt & Golden Buckle -->
+    <path d="M438 692 Q512 706 586 692 L584 724 Q512 738 440 724 Z"
+          fill="#3a2a35" stroke="#241820" stroke-width="2.6"/>
+    <rect x="492" y="694" width="40" height="36" rx="7" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="2.6"/>
+    <rect x="502" y="702" width="20" height="20" rx="3" fill="#3a2a35"/>
+    <!-- Festive holly sprig tucked by the belt -->
+    <path d="M538 712 C548 700 562 702 560 714 C554 722 544 718 538 712 Z" fill="#2e8b57" stroke="#1b5936" stroke-width="1.6"/>
+    <path d="M538 716 C548 726 560 728 558 718 C552 712 544 714 538 716 Z" fill="#2e8b57" stroke="#1b5936" stroke-width="1.6"/>
+    <circle cx="536" cy="714" r="4.5" fill="#e84558" stroke="#8c1f2e" stroke-width="1.3"/>
+  </g>
+</svg>

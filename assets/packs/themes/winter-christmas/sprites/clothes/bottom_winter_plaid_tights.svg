@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="xmas_tights_g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ebe1d9"/>
+      <stop offset="30%" stop-color="#fffaf5"/>
+      <stop offset="70%" stop-color="#fffaf5"/>
+      <stop offset="100%" stop-color="#ebe1d9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Warm Opaque Winter Knit Tights (rendered on `socks` layer so all shoes sit cleanly on top!) -->
+  <g id="xmas_winter_tights">
+    <!-- Left leg tight -->
+    <path d="M418 960
+             L424 1072
+             C425 1094 426 1110 426 1122
+             C422 1168 420 1212 428 1265
+             C434 1304 440 1328 441 1348
+             C441 1364 430 1384 428 1404
+             C426 1418 434 1425 454 1425
+             C474 1425 484 1419 483 1405
+             C482 1390 476 1366 476 1348
+             C477 1326 484 1296 488 1256
+             C492 1210 490 1166 486 1122
+             C486 1106 489 1084 493 1052
+             L500 960 Z"
+          fill="url(#xmas_tights_g)" stroke="#9e8780" stroke-opacity="0.65" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Right leg tight -->
+    <path d="M524 960
+             L531 1052
+             C535 1084 538 1106 538 1122
+             C534 1166 532 1210 536 1256
+             C540 1296 547 1326 548 1348
+             C548 1366 542 1390 541 1405
+             C540 1419 550 1425 570 1425
+             C590 1425 598 1418 596 1404
+             C594 1384 583 1364 583 1348
+             C584 1328 590 1304 596 1265
+             C604 1212 602 1168 598 1122
+             C598 1110 599 1094 600 1072
+             L606 960 Z"
+          fill="url(#xmas_tights_g)" stroke="#9e8780" stroke-opacity="0.65" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Subtle cable-knit stitch down each tight -->
+    <path d="M456 1018 L456 1344" fill="none" stroke="#dccbc2" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round"/>
+    <path d="M568 1018 L568 1344" fill="none" stroke="#dccbc2" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round"/>
+  </g>
+</svg>

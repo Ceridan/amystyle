@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420">
+  <defs>
+    <linearGradient id="pet_xmas_santa_g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="var(--item-primary, #d63649)"/>
+      <stop offset="75%" stop-color="var(--item-primary, #d63649)"/>
+      <stop offset="100%" stop-color="#8b1e2e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cute Mini Santa Hat perched atop the pet's head around (210, 88) -->
+  <g transform="translate(210 86) rotate(-6)">
+    <ellipse cx="0" cy="18" rx="38" ry="8" fill="#4f324a" opacity="0.18"/>
+    <!-- Drooping velvet mini Santa cone -->
+    <path d="M-34 8
+             C-32 -28 -8 -48 22 -42
+             C44 -38 58 -20 62 4
+             C62 12 56 16 48 12
+             C42 4 38 -2 32 4 Z"
+          fill="url(#pet_xmas_santa_g)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M-16 -4 C-6 -28 14 -36 36 -28" fill="none" stroke="#ffffff" stroke-opacity="0.34" stroke-width="5" stroke-linecap="round"/>
+    <!-- Fluffy snow-white brim -->
+    <path d="M-40 8
+             Q-26 -4 -10 2
+             Q4 -6 18 2
+             Q32 -4 40 8
+             C42 18 34 24 22 22
+             Q0 18 -22 22
+             C-34 24 -42 18 -40 8 Z"
+          fill="#fffdf9" stroke="#c2b2bc" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Soft mini pom-pom -->
+    <circle cx="58" cy="14" r="12" fill="#fffdf9" stroke="#c2b2bc" stroke-width="2.4"/>
+    <circle cx="54" cy="10" r="3.5" fill="#ffffff"/>
+    <!-- Tiny holly accent -->
+    <circle cx="-22" cy="12" r="3.8" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="1.3"/>
+  </g>
+</svg>

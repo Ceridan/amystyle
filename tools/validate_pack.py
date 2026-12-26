@@ -26,6 +26,13 @@ REQUIRED_CATALOG_KEYS = {
     "defaultOutfit",
     "items",
 }
+REQUIRED_THEME_KEYS = {
+    "themeId",
+    "name",
+    "icon",
+    "items",
+}
+MM_DD_RE = re.compile(r"^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$")
 
 
 def read_png_dimensions(path: Path) -> tuple[int, int] | None:
@@ -137,19 +144,19 @@ def validate_items(
     return seen_ids
 
 
-def validate_catalog(catalog_path: Path, check_fragments: bool, errors: list[str]) -> None:
+def validate_catalog(catalog_path: Path, check_fragments: bool, errors: list[str]) -> dict | None:
     pack_dir = catalog_path.parent
     rel_catalog = catalog_path.relative_to(ROOT)
     try:
         data = json.loads(catalog_path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         errors.append(f"{rel_catalog}: invalid JSON ({exc})")
-        return
+        return None
 
     missing = REQUIRED_CATALOG_KEYS - set(data.keys())
     if missing:
         errors.append(f"{rel_catalog}: missing top-level keys {sorted(missing)}")
-        return
+        return None
 
     valid_layers = set(data["layers"])
     categories = data["categories"]
@@ -207,6 +214,134 @@ def validate_catalog(catalog_path: Path, check_fragments: bool, errors: list[str
                     str(frag_path.relative_to(ROOT)),
                     errors,
                 )
+
+    return {
+        "valid_layers": valid_layers,
+        "valid_categories": valid_categories,
+        "canvas": canvas,
+        "pet_canvas": pet_canvas,
+        "item_ids": item_ids,
+    }
+
+
+def validate_themes(base_context: dict | None, errors: list[str]) -> None:
+    registry_path = PACKS_DIR / "themes.json"
+    themes_dir = PACKS_DIR / "themes"
+    if not registry_path.exists() and not themes_dir.exists():
+        return
+
+    valid_layers = base_context["valid_layers"] if base_context else set()
+    valid_categories = base_context["valid_categories"] if base_context else set()
+    canvas = base_context["canvas"] if base_context else {"width": 1024, "height": 1536}
+    pet_canvas = base_context["pet_canvas"] if base_context else {"width": 420, "height": 420}
+    seen_global_ids = set(base_context["item_ids"]) if base_context else set()
+
+    validated_manifests: set[Path] = set()
+
+    def _validate_theme_manifest(manifest_path: Path, expected_id: str | None = None) -> None:
+        resolved = manifest_path.resolve()
+        if resolved in validated_manifests:
+            return
+        validated_manifests.add(resolved)
+        rel_manifest = manifest_path.relative_to(ROOT)
+        try:
+            data = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"{rel_manifest}: invalid JSON ({exc})")
+            return
+
+        missing = REQUIRED_THEME_KEYS - set(data.keys())
+        if missing:
+            errors.append(f"{rel_manifest}: missing top-level keys {sorted(missing)}")
+            return
+
+        if expected_id and data.get("themeId") != expected_id:
+            errors.append(
+                f"{rel_manifest}: themeId '{data.get('themeId')}' does not match registry id '{expected_id}'"
+            )
+
+        if "stickers" in data:
+            if not isinstance(data["stickers"], list) or not all(
+                isinstance(s, str) and s.strip() for s in data["stickers"]
+            ):
+                errors.append(f"{rel_manifest}: 'stickers' must be a list of non-empty strings")
+
+        theme_item_ids = validate_items(
+            data["items"],
+            manifest_path.parent,
+            valid_layers,
+            valid_categories,
+            canvas,
+            pet_canvas,
+            str(rel_manifest),
+            errors,
+        )
+        for tid in sorted(theme_item_ids):
+            if tid in seen_global_ids:
+                errors.append(f"{rel_manifest}: duplicate item id '{tid}' collides with base pack or another theme")
+            seen_global_ids.add(tid)
+
+    if registry_path.exists():
+        rel_reg = registry_path.relative_to(ROOT)
+        try:
+            registry = json.loads(registry_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"{rel_reg}: invalid JSON ({exc})")
+            registry = None
+
+        if isinstance(registry, dict):
+            entries = registry.get("themes")
+            if not isinstance(entries, list):
+                errors.append(f"{rel_reg}: 'themes' must be an array")
+            else:
+                seen_theme_ids: set[str] = set()
+                for idx, entry in enumerate(entries):
+                    label = f"{rel_reg}:themes[{idx}]"
+                    if not isinstance(entry, dict):
+                        errors.append(f"{label}: entry must be an object")
+                        continue
+                    tid = entry.get("id")
+                    if not isinstance(tid, str) or not tid.strip():
+                        errors.append(f"{label}: missing string 'id'")
+                        continue
+                    if tid in seen_theme_ids:
+                        errors.append(f"{label}: duplicate theme id '{tid}'")
+                    seen_theme_ids.add(tid)
+
+                    enabled = entry.get("enabled")
+                    if not (isinstance(enabled, bool) or enabled == "auto"):
+                        errors.append(f"{label}: 'enabled' must be true, false, or 'auto'")
+
+                    schedule = entry.get("schedule")
+                    if schedule is not None:
+                        if not isinstance(schedule, dict):
+                            errors.append(f"{label}: 'schedule' must be an object")
+                        else:
+                            for bound in ("start", "end"):
+                                val = schedule.get(bound)
+                                if not isinstance(val, str) or not MM_DD_RE.match(val):
+                                    errors.append(
+                                        f"{label}: schedule.{bound} must be 'MM-DD' (got '{val}')"
+                                    )
+                    elif enabled == "auto":
+                        errors.append(f"{label}: enabled='auto' requires schedule {{start, end}}")
+
+                    manifest_rel = entry.get("manifest")
+                    if not isinstance(manifest_rel, str) or not manifest_rel.strip():
+                        errors.append(f"{label}: missing 'manifest' path")
+                        continue
+                    if manifest_rel.startswith("/"):
+                        errors.append(f"{label}: manifest path '{manifest_rel}' must be relative")
+                        continue
+                    manifest_path = (ROOT / manifest_rel).resolve()
+                    if not manifest_path.exists():
+                        errors.append(f"{label}: missing theme manifest '{manifest_rel}'")
+                        continue
+                    _validate_theme_manifest(manifest_path, expected_id=tid)
+
+    if themes_dir.exists():
+        for manifest_path in sorted(themes_dir.glob("*/theme.json")):
+            _validate_theme_manifest(manifest_path)
 
 
 def audit_relative_paths(errors: list[str], root: Path = ROOT) -> None:
@@ -323,6 +458,7 @@ def main() -> int:
     args = parser.parse_args()
 
     errors: list[str] = []
+    base_context: dict | None = None
     if not PACKS_DIR.exists():
         errors.append("assets/packs directory does not exist")
     else:
@@ -330,7 +466,10 @@ def main() -> int:
         if not catalogs:
             errors.append("No catalog.json found under assets/packs/*/")
         for catalog in catalogs:
-            validate_catalog(catalog, args.fragments, errors)
+            ctx = validate_catalog(catalog, args.fragments, errors)
+            if base_context is None and ctx is not None:
+                base_context = ctx
+        validate_themes(base_context, errors)
 
     audit_relative_paths(errors)
 
