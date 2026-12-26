@@ -243,6 +243,72 @@
       "offset": { "x": 0, "y": 0, "scale": 1 }
     },
     {
+      "id": "dress_mermaid",
+      "category": "dress",
+      "name": "Ocean Mermaid",
+      "layers": {
+        "dress": "sprites/clothes/dress_mermaid.svg"
+      },
+      "tintable": true,
+      "colorKey": "dress",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "dress_fairy_petal",
+      "category": "dress",
+      "name": "Petal Fairy",
+      "layers": {
+        "dress": "sprites/clothes/dress_fairy_petal.svg"
+      },
+      "tintable": true,
+      "colorKey": "dress",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "dress_tutu_party",
+      "category": "dress",
+      "name": "Ballet Party",
+      "layers": {
+        "dress": "sprites/clothes/dress_tutu_party.svg"
+      },
+      "tintable": true,
+      "colorKey": "dress",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "dress_sailor",
+      "category": "dress",
+      "name": "Sailor Ribbon",
+      "layers": {
+        "dress": "sprites/clothes/dress_sailor.svg"
+      },
+      "tintable": true,
+      "colorKey": "dress",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "dress_winter_velvet",
+      "category": "dress",
+      "name": "Winter Princess",
+      "layers": {
+        "dress": "sprites/clothes/dress_winter_velvet.svg"
+      },
+      "tintable": true,
+      "colorKey": "dress",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "dress_denim_pinafore",
+      "category": "dress",
+      "name": "Berry Pinafore",
+      "layers": {
+        "dress": "sprites/clothes/dress_denim_pinafore.svg"
+      },
+      "tintable": true,
+      "colorKey": "dress",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
       "id": "top_puff_blouse",
       "category": "top",
       "name": "Princess Blouse",
@@ -358,6 +424,61 @@
       "name": "Cozy Boots",
       "layers": {
         "shoes": "sprites/clothes/shoes_boots.svg"
+      },
+      "tintable": true,
+      "colorKey": "shoes",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "shoes_mary_janes",
+      "category": "shoes",
+      "name": "Ribbon Mary Janes",
+      "layers": {
+        "shoes": "sprites/clothes/shoes_mary_janes.svg"
+      },
+      "tintable": true,
+      "colorKey": "shoes",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "shoes_princess_heels",
+      "category": "shoes",
+      "name": "Royal Heels",
+      "layers": {
+        "shoes": "sprites/clothes/shoes_princess_heels.svg"
+      },
+      "tintable": true,
+      "colorKey": "shoes",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "shoes_rain_boots",
+      "category": "shoes",
+      "name": "Rainbow Wellies",
+      "layers": {
+        "shoes": "sprites/clothes/shoes_rain_boots.svg"
+      },
+      "tintable": true,
+      "colorKey": "shoes",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "shoes_sandals",
+      "category": "shoes",
+      "name": "Butterfly Sandals",
+      "layers": {
+        "shoes": "sprites/clothes/shoes_sandals.svg"
+      },
+      "tintable": true,
+      "colorKey": "shoes",
+      "offset": { "x": 0, "y": 0, "scale": 1 }
+    },
+    {
+      "id": "shoes_fur_boots",
+      "category": "shoes",
+      "name": "Snowy Boots",
+      "layers": {
+        "shoes": "sprites/clothes/shoes_fur_boots.svg"
       },
       "tintable": true,
       "colorKey": "shoes",

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <!-- LEFT BUTTERFLY SUMMER STRAPPY SANDAL -->
+  <g id="shoes_sandals_left">
+    <!-- Slim warm cream-cork sandal footbed sole -->
+    <path d="M424 1415 Q456 1426 488 1415 L488 1423 Q456 1432 424 1423 Z"
+          fill="#edd2b4" stroke="#7c5641" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Dainty ankle strap & mini golden buckle -->
+    <path d="M439 1344 Q458 1354 477 1344 L477 1354 Q458 1364 439 1354 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.2"/>
+    <rect x="433" y="1343" width="11" height="12" rx="3" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="1.6"/>
+    <!-- Front T-strap & crisscrossed vamp straps -->
+    <path d="M458 1354 L456 1396" fill="none" stroke="var(--item-primary, #eb6ca8)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M432 1388 Q456 1404 482 1388" fill="none" stroke="var(--item-primary, #eb6ca8)" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="M428 1404 Q456 1416 484 1404" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M432 1388 Q456 1404 482 1388" fill="none" stroke="#5a3d4a" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- Adorable tinted butterfly ornament on front vamp -->
+    <g id="shoes_sandals_left_butterfly">
+      <path d="M456 1388 C444 1372 428 1378 434 1392 C438 1400 449 1396 456 1392 Z"
+            fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2"/>
+      <path d="M456 1388 C468 1372 484 1378 478 1392 C474 1400 463 1396 456 1392 Z"
+            fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2"/>
+      <path d="M456 1392 C446 1396 438 1406 444 1410 C450 1412 454 1404 456 1396 Z"
+            fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="1.8"/>
+      <path d="M456 1392 C466 1396 474 1406 468 1410 C462 1412 458 1404 456 1396 Z"
+            fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="1.8"/>
+      <ellipse cx="456" cy="1393" rx="3" ry="7.5" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="1.3"/>
+    </g>
+  </g>
+
+  <!-- RIGHT BUTTERFLY SUMMER STRAPPY SANDAL -->
+  <g id="shoes_sandals_right">
+    <path d="M536 1415 Q568 1426 600 1415 L600 1423 Q568 1432 536 1423 Z"
+          fill="#edd2b4" stroke="#7c5641" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M547 1344 Q566 1354 585 1344 L585 1354 Q566 1364 547 1354 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.2"/>
+    <rect x="580" y="1343" width="11" height="12" rx="3" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="1.6"/>
+    <path d="M566 1354 L568 1396" fill="none" stroke="var(--item-primary, #eb6ca8)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M542 1388 Q568 1404 592 1388" fill="none" stroke="var(--item-primary, #eb6ca8)" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="M540 1404 Q568 1416 596 1404" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M542 1388 Q568 1404 592 1388" fill="none" stroke="#5a3d4a" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+    <g id="shoes_sandals_right_butterfly">
+      <path d="M568 1388 C556 1372 540 1378 546 1392 C550 1400 561 1396 568 1392 Z"
+            fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2"/>
+      <path d="M568 1388 C580 1372 596 1378 590 1392 C586 1400 575 1396 568 1392 Z"
+            fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2"/>
+      <path d="M568 1392 C558 1396 550 1406 556 1410 C562 1412 566 1404 568 1396 Z"
+            fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="1.8"/>
+      <path d="M568 1392 C578 1396 586 1406 580 1410 C574 1412 570 1404 568 1396 Z"
+            fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="1.8"/>
+      <ellipse cx="568" cy="1393" rx="3" ry="7.5" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="1.3"/>
+    </g>
+  </g>
+</svg>

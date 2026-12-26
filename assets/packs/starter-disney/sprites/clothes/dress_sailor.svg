@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="dress_sailor_main" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #eb6ca8)"/>
+      <stop offset="100%" stop-color="var(--item-primary, #eb6ca8)"/>
+    </linearGradient>
+    <linearGradient id="dress_sailor_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#352038" stop-opacity="0.22"/>
+      <stop offset="28%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="72%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#352038" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp Short Puffed Sailor Sleeves -->
+  <g id="dress_sailor_sleeves">
+    <!-- Left sleeve -->
+    <path d="M440 496
+             C404 494 374 520 360 572
+             C354 596 358 614 372 624
+             C392 632 414 626 428 606
+             L436 574 Z"
+          fill="#fffdf9" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M362 612 C382 624 408 622 426 604 L424 618 C406 632 380 634 364 622 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.4"/>
+    <path d="M366 616 C384 626 406 624 424 610" fill="none" stroke="#fffdf9" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- Right sleeve -->
+    <path d="M584 496
+             C620 494 650 520 664 572
+             C670 596 666 614 652 624
+             C632 632 610 626 596 606
+             L588 574 Z"
+          fill="#fffdf9" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M662 612 C642 624 616 622 598 604 L600 618 C618 632 644 634 660 622 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.4"/>
+    <path d="M658 616 C640 626 618 624 600 610" fill="none" stroke="#fffdf9" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Crisp Box-Pleated Knee-Length Sailor Skirt (y=708..1046) -->
+  <g id="dress_sailor_skirt">
+    <path d="M440 706
+             C412 772 380 878 354 1022
+             Q432 1054 512 1052
+             Q592 1054 670 1022
+             C644 878 612 772 584 706 Z"
+          fill="url(#dress_sailor_main)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M440 706 C412 772 380 878 354 1022 Q512 1060 670 1022 C644 878 612 772 584 706 Z"
+          fill="url(#dress_sailor_sh)"/>
+
+    <!-- Crisp knife/box pleat creases -->
+    <g fill="none" stroke="#5a3d4a" stroke-opacity="0.3" stroke-width="2.8" stroke-linecap="round">
+      <path d="M456 716 L402 1034"/>
+      <path d="M484 720 L458 1044"/>
+      <path d="M512 722 L512 1048"/>
+      <path d="M540 720 L566 1044"/>
+      <path d="M568 716 L622 1034"/>
+    </g>
+
+    <!-- Classic double white sailor stripes near hem -->
+    <path d="M362 986 Q512 1022 662 986" fill="none" stroke="#fffdf9" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M358 1004 Q512 1040 666 1004" fill="none" stroke="#fffdf9" stroke-width="5.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Crisp White Sailor Blouse Bodice + Tinted Sailor Collar & Bow -->
+  <g id="dress_sailor_bodice">
+    <path d="M472 492
+             L434 498
+             C428 534 432 564 434 584
+             C436 626 440 668 440 708
+             C472 718 552 718 584 708
+             C584 668 588 626 590 584
+             C592 564 596 534 590 498
+             L552 492
+             C534 510 490 510 472 492 Z"
+          fill="#fffdf9" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <!-- Subtle blouse vertical shadow -->
+    <path d="M474 580 L476 698 M550 580 L548 698" fill="none" stroke="#e4d6df" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- Broad Draped Sailor Collar -->
+    <path d="M472 492
+             L430 500
+             L420 554
+             L464 574
+             L512 588
+             L560 574
+             L604 554
+             L594 500
+             L552 492
+             L512 558 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Double white trim stripes on sailor collar -->
+    <path d="M430 546 L466 562 L512 576 L558 562 L594 546"
+          fill="none" stroke="#fffdf9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M436 534 L468 549 L512 562 L556 549 L588 534"
+          fill="none" stroke="#fffdf9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Joyful Front Sailor Ribbon Bow at V-Neck -->
+    <g id="dress_sailor_neck_bow">
+      <path d="M506 582 L488 634 L506 626 L512 588 Z"
+            fill="var(--item-accent, #f7c948)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M518 582 L536 634 L518 626 L512 588 Z"
+            fill="var(--item-accent, #f7c948)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M512 578 C488 558 466 568 472 588 C478 602 498 594 512 584 Z"
+            fill="var(--item-accent, #f7c948)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M512 578 C536 558 558 568 552 588 C546 602 526 594 512 584 Z"
+            fill="var(--item-accent, #f7c948)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.6" stroke-linejoin="round"/>
+      <rect x="504" y="574" width="16" height="15" rx="5" fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.2"/>
+    </g>
+
+    <!-- Sailor Waistband with Golden Star Button -->
+    <path d="M438 696 Q512 710 586 696 L584 720 Q512 734 440 720 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2.8"/>
+    <circle cx="512" cy="713" r="8" fill="var(--item-accent, #f7c948)" stroke="#9c6f19" stroke-width="2"/>
+    <circle cx="510" cy="711" r="2.2" fill="#fffdf6"/>
+  </g>
+</svg>

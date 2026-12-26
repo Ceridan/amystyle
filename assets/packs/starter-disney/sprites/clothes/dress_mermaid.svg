@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="dress_mermaid_main" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #eb6ca8)"/>
+      <stop offset="58%" stop-color="var(--item-primary, #eb6ca8)"/>
+      <stop offset="100%" stop-color="var(--item-secondary, #ffd6ea)"/>
+    </linearGradient>
+    <linearGradient id="dress_mermaid_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2c1d3d" stop-opacity="0.24"/>
+      <stop offset="26%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="74%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#2c1d3d" stop-opacity="0.24"/>
+    </linearGradient>
+    <linearGradient id="dress_mermaid_fin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-secondary, #ffd6ea)" stop-opacity="0.96"/>
+      <stop offset="65%" stop-color="var(--item-primary, #eb6ca8)" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Pearl-Beaded Illusion Shoulder Straps (covering camisole straps cleanly) -->
+  <g id="dress_mermaid_straps">
+    <path d="M446 494 L468 494 L472 560 L446 560 Z"
+          fill="var(--item-secondary, #ffd6ea)" fill-opacity="0.76" stroke="#5a3d4a" stroke-opacity="0.45" stroke-width="2"/>
+    <path d="M578 494 L556 494 L552 560 L578 560 Z"
+          fill="var(--item-secondary, #ffd6ea)" fill-opacity="0.76" stroke="#5a3d4a" stroke-opacity="0.45" stroke-width="2"/>
+    <!-- Delicate pearl beads along straps -->
+    <g fill="#fffdf9" stroke="#d5c1cb" stroke-width="1.4">
+      <circle cx="458" cy="502" r="4.5"/>
+      <circle cx="458" cy="516" r="4.5"/>
+      <circle cx="459" cy="530" r="4.5"/>
+      <circle cx="460" cy="544" r="4.5"/>
+      <circle cx="566" cy="502" r="4.5"/>
+      <circle cx="566" cy="516" r="4.5"/>
+      <circle cx="565" cy="530" r="4.5"/>
+      <circle cx="564" cy="544" r="4.5"/>
+    </g>
+  </g>
+
+  <!-- Ocean-Foam Layered Fishtail Hem (y=1080..1390) -->
+  <g id="dress_mermaid_tail">
+    <!-- Back translucent ruffled fin layer -->
+    <path d="M412 1098
+             C370 1168 320 1266 286 1352
+             C324 1384 366 1364 408 1384
+             C454 1402 486 1384 512 1392
+             C538 1384 570 1402 616 1384
+             C658 1364 700 1384 738 1352
+             C704 1266 654 1168 612 1098 Z"
+          fill="url(#dress_mermaid_fin)" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="3.2" stroke-linejoin="round"/>
+    <!-- Flowing vertical fin ribs -->
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="3.2" stroke-linecap="round">
+      <path d="M438 1118 C404 1206 368 1296 340 1368"/>
+      <path d="M474 1126 C458 1216 440 1304 426 1380"/>
+      <path d="M512 1130 L512 1386"/>
+      <path d="M550 1126 C566 1216 584 1304 598 1380"/>
+      <path d="M586 1118 C620 1206 656 1296 684 1368"/>
+    </g>
+    <!-- Front scalloped ocean-foam overlay tier -->
+    <path d="M416 1090
+             C388 1152 356 1218 334 1278
+             Q378 1306 422 1286
+             Q468 1312 512 1290
+             Q556 1312 602 1286
+             Q646 1306 690 1278
+             C668 1218 636 1152 608 1090 Z"
+          fill="var(--item-secondary, #ffd6ea)" fill-opacity="0.86" stroke="#5a3d4a" stroke-opacity="0.64" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M342 1272 Q382 1296 422 1278 Q468 1302 512 1282 Q556 1302 602 1278 Q642 1296 682 1272"
+          fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Fitted Shimmering Mermaid Skirt (waist y=706 to knees y=1112) -->
+  <g id="dress_mermaid_skirt">
+    <path d="M440 706
+             C418 752 404 794 406 846
+             C408 926 414 1018 416 1106
+             Q464 1128 512 1118
+             Q560 1128 608 1106
+             C610 1018 616 926 618 846
+             C620 794 606 752 584 706 Z"
+          fill="url(#dress_mermaid_main)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M440 706 C418 752 404 794 406 846 C408 926 414 1018 416 1106 Q512 1134 608 1106 C610 1018 616 926 618 846 C620 794 606 752 584 706 Z"
+          fill="url(#dress_mermaid_sh)"/>
+
+    <!-- Iridescent scalloped mermaid scale shimmer arcs -->
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.46" stroke-width="2.6" stroke-linecap="round">
+      <path d="M428 796 Q448 814 468 796 Q488 814 512 796 Q536 814 556 796 Q576 814 596 796"/>
+      <path d="M418 844 Q440 864 462 844 Q486 864 512 844 Q538 864 562 844 Q584 864 606 844"/>
+      <path d="M422 896 Q444 916 466 896 Q488 916 512 896 Q536 916 558 896 Q580 916 602 896"/>
+      <path d="M424 948 Q446 968 468 948 Q490 968 512 948 Q534 968 556 948 Q578 968 600 948"/>
+      <path d="M426 1000 Q448 1020 470 1000 Q490 1020 512 1000 Q534 1020 554 1000 Q576 1020 598 1000"/>
+      <path d="M428 1052 Q450 1072 472 1052 Q492 1072 512 1052 Q532 1072 552 1052 Q574 1072 596 1052"/>
+    </g>
+
+    <!-- Twinkling seafoam sparkles -->
+    <g fill="#fffdf6" opacity="0.86">
+      <path d="M454 870 L457 878 L465 881 L457 884 L454 892 L451 884 L443 881 L451 878 Z"/>
+      <path d="M568 972 L571 979 L578 982 L571 985 L568 992 L565 985 L558 982 L565 979 Z"/>
+      <circle cx="512" cy="924" r="3.2"/>
+      <circle cx="472" cy="1032" r="2.8"/>
+      <circle cx="548" cy="1074" r="3"/>
+    </g>
+  </g>
+
+  <!-- Scalloped Seashell Sweetheart Bodice -->
+  <g id="dress_mermaid_bodice">
+    <path d="M432 560
+             C448 538 480 540 512 562
+             C544 540 576 538 592 560
+             C594 614 588 666 584 708
+             C556 724 532 732 512 736
+             C492 732 468 724 440 708
+             C436 666 430 614 432 560 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <!-- Seashell sculpted ribs on bodice -->
+    <path d="M446 558 C464 550 492 556 508 574 C500 598 480 612 452 608 C438 594 436 572 446 558 Z"
+          fill="var(--item-secondary, #ffd6ea)" opacity="0.56"/>
+    <path d="M578 558 C560 550 532 556 516 574 C524 598 544 612 572 608 C586 594 588 572 578 558 Z"
+          fill="var(--item-secondary, #ffd6ea)" opacity="0.56"/>
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.52" stroke-width="2.4" stroke-linecap="round">
+      <path d="M466 556 L478 604"/>
+      <path d="M484 560 L492 604"/>
+      <path d="M558 556 L546 604"/>
+      <path d="M540 560 L532 604"/>
+    </g>
+
+    <!-- Pearl & Golden Starfish Waist Sash -->
+    <path d="M438 702 C466 720 492 728 512 732 C532 728 558 720 586 702"
+          fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="6" stroke-linecap="round"/>
+    <!-- Tiny waist pearls -->
+    <g fill="#fffdf9" stroke="#cbb8c2" stroke-width="1.3">
+      <circle cx="456" cy="712" r="4"/>
+      <circle cx="474" cy="720" r="4"/>
+      <circle cx="492" cy="726" r="4"/>
+      <circle cx="532" cy="726" r="4"/>
+      <circle cx="550" cy="720" r="4"/>
+      <circle cx="568" cy="712" r="4"/>
+    </g>
+    <!-- Golden starfish brooch at waist center -->
+    <path d="M512 710 L517 723 L531 724 L520 732 L524 745 L512 737 L500 745 L504 732 L493 724 L507 723 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#9c6f19" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="512" cy="728" r="3.4" fill="#fffdf6"/>
+  </g>
+</svg>
