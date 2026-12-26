@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="dress_winter_main" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #eb6ca8)"/>
+      <stop offset="68%" stop-color="var(--item-primary, #eb6ca8)"/>
+      <stop offset="100%" stop-color="var(--item-secondary, #ffd6ea)"/>
+    </linearGradient>
+    <linearGradient id="dress_winter_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2b1730" stop-opacity="0.28"/>
+      <stop offset="26%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="74%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#2b1730" stop-opacity="0.28"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Regal Velvet Long Sleeves with Fluffy Snowy Faux-Fur Cuffs (stopping cleanly at wrists y=832) -->
+  <g id="dress_winter_sleeves">
+    <!-- Left sleeve -->
+    <path d="M434 496
+             C398 498 372 524 356 586
+             C342 640 328 696 316 756
+             L302 820
+             C314 832 332 834 344 824
+             C354 776 368 724 382 684
+             C398 640 416 610 432 584 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <!-- Fluffy snow-white left cuff -->
+    <path d="M298 806
+             Q310 798 322 806
+             Q334 800 346 808
+             L346 832
+             Q334 840 322 834
+             Q310 842 296 832 Z"
+          fill="#fffdf9" stroke="#c8bac4" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- Right sleeve -->
+    <path d="M590 496
+             C626 498 652 524 668 586
+             C682 640 696 696 708 756
+             L722 820
+             C710 832 692 834 680 824
+             C670 776 656 724 642 684
+             C626 640 608 610 592 584 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <!-- Fluffy snow-white right cuff -->
+    <path d="M726 806
+             Q714 798 702 806
+             Q690 800 678 808
+             L678 832
+             Q690 840 702 834
+             Q714 842 728 832 Z"
+          fill="#fffdf9" stroke="#c8bac4" stroke-width="2.6" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Sweeping Floor-Length Winter Velvet Gown Skirt (y=706..1382) -->
+  <g id="dress_winter_skirt">
+    <path d="M440 706
+             C406 762 374 852 356 958
+             C336 1076 314 1222 294 1356
+             C362 1388 662 1388 730 1356
+             C710 1222 688 1076 668 958
+             C650 852 618 762 584 706 Z"
+          fill="url(#dress_winter_main)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.4" stroke-linejoin="round"/>
+    <path d="M440 706 C406 762 374 852 356 958 C336 1076 314 1222 294 1356 C362 1388 662 1388 730 1356 C710 1222 688 1076 668 958 C650 852 618 762 584 706 Z"
+          fill="url(#dress_winter_sh)"/>
+
+    <!-- Center velvet contrast front panel with golden embroidery -->
+    <path d="M476 714 C462 910 442 1138 422 1356 C474 1372 550 1372 602 1356 C582 1138 562 910 548 714 Z"
+          fill="var(--item-secondary, #ffd6ea)" opacity="0.54"/>
+    <path d="M476 718 C462 912 442 1138 424 1344" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M548 718 C562 912 582 1138 600 1344" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="3.6" stroke-linecap="round"/>
+
+    <!-- Fluffy Snowy Faux-Fur Hem Trim -->
+    <path d="M292 1338
+             Q328 1358 364 1346
+             Q404 1368 446 1354
+             Q480 1372 512 1362
+             Q544 1372 578 1354
+             Q620 1368 660 1346
+             Q696 1358 732 1338
+             L736 1364
+             Q696 1388 656 1374
+             Q614 1396 574 1382
+             Q542 1398 512 1388
+             Q482 1398 450 1382
+             Q410 1396 368 1374
+             Q328 1388 288 1364 Z"
+          fill="#fffdf9" stroke="#c8bac4" stroke-width="2.8" stroke-linejoin="round"/>
+
+    <!-- Twinkling Winter Snowflakes across the skirt -->
+    <g stroke="#fffdf9" stroke-width="2.6" stroke-linecap="round" opacity="0.9">
+      <!-- Center big snowflake -->
+      <line x1="512" y1="1010" x2="512" y2="1054"/>
+      <line x1="490" y1="1032" x2="534" y2="1032"/>
+      <line x1="497" y1="1017" x2="527" y2="1047"/>
+      <line x1="527" y1="1017" x2="497" y2="1047"/>
+      <!-- Left snowflake -->
+      <line x1="406" y1="1156" x2="406" y2="1188"/>
+      <line x1="390" y1="1172" x2="422" y2="1172"/>
+      <line x1="395" y1="1161" x2="417" y2="1183"/>
+      <line x1="417" y1="1161" x2="395" y2="1183"/>
+      <!-- Right snowflake -->
+      <line x1="618" y1="1156" x2="618" y2="1188"/>
+      <line x1="602" y1="1172" x2="634" y2="1172"/>
+      <line x1="607" y1="1161" x2="629" y2="1183"/>
+      <line x1="629" y1="1161" x2="607" y2="1183"/>
+    </g>
+    <g fill="var(--item-accent, #f7c948)" opacity="0.92">
+      <circle cx="512" cy="1032" r="4"/>
+      <circle cx="406" cy="1172" r="3.2"/>
+      <circle cx="618" cy="1172" r="3.2"/>
+      <circle cx="512" cy="870" r="3.4"/>
+      <circle cx="512" cy="1236" r="3.6"/>
+    </g>
+  </g>
+
+  <!-- Velvet Bodice & Fluffy Snowy Fur Capelet Collar -->
+  <g id="dress_winter_bodice">
+    <path d="M472 494
+             L432 500
+             C428 538 430 564 432 584
+             C436 626 440 668 440 708
+             C468 724 494 734 512 738
+             C530 734 556 724 584 708
+             C584 668 588 626 592 584
+             C594 564 596 538 592 500
+             L552 494
+             C534 512 490 512 472 494 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <!-- Center golden snowflake filigree panel -->
+    <path d="M484 564 L488 718 M540 564 L536 718" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M440 706 C468 722 494 732 512 736 C530 732 556 722 584 706" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Fluffy Snowy Faux-Fur Shoulder Collar -->
+    <path d="M468 492
+             C440 492 414 498 400 514
+             C392 528 398 544 414 548
+             Q436 562 460 554
+             Q486 572 512 564
+             Q538 572 564 554
+             Q588 562 610 548
+             C626 544 632 528 624 514
+             C610 498 584 492 556 492
+             C536 520 488 520 468 492 Z"
+          fill="#fffdf9" stroke="#c8bac4" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Royal Crystal Snowflake Brooch at Collar -->
+    <circle cx="512" cy="548" r="11" fill="var(--item-accent, #f7c948)" stroke="#9c6f19" stroke-width="2"/>
+    <circle cx="512" cy="548" r="6" fill="var(--item-secondary, #ffd6ea)"/>
+    <circle cx="510" cy="546" r="2" fill="#ffffff"/>
+  </g>
+</svg>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="dress_pinafore_main" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #eb6ca8)"/>
+      <stop offset="100%" stop-color="var(--item-primary, #eb6ca8)"/>
+    </linearGradient>
+    <linearGradient id="dress_pinafore_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3c2235" stop-opacity="0.20"/>
+      <stop offset="28%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="52%" stop-color="#ffffff" stop-opacity="0.20"/>
+      <stop offset="76%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#3c2235" stop-opacity="0.20"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp White Puff-Sleeve Blouse Underneath -->
+  <g id="dress_pinafore_blouse">
+    <!-- Left puff sleeve -->
+    <path d="M442 496
+             C406 490 368 514 358 562
+             C352 590 364 614 384 622
+             C402 624 420 614 432 592 Z"
+          fill="#fffdf9" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M366 608 Q396 624 426 600" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- Right puff sleeve -->
+    <path d="M582 496
+             C618 490 656 514 666 562
+             C672 590 660 614 640 622
+             C622 624 604 614 592 592 Z"
+          fill="#fffdf9" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M658 608 Q628 624 598 600" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- Blouse torso under pinafore -->
+    <path d="M472 492
+             L436 498
+             C430 536 432 572 434 606
+             L440 706
+             L584 706
+             L590 606
+             C592 572 594 536 588 498
+             L552 492
+             C534 514 490 514 472 492 Z"
+          fill="#fffdf9" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Rounded sweet collar -->
+    <path d="M472 492 C462 510 472 528 494 530 C504 530 510 522 512 512 C514 522 520 530 530 530 C552 528 562 510 552 492"
+          fill="#fffdf9" stroke="#5a3d4a" stroke-opacity="0.65" stroke-width="2.4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Scalloped White Eyelet Petticoat Hem Peek -->
+  <path d="M362 1030 Q398 1058 436 1038 Q474 1062 512 1042 Q550 1062 588 1038 Q626 1058 662 1030 L652 1000 L372 1000 Z"
+        fill="#fffdf9" stroke="#d5c4ce" stroke-width="2.4"/>
+
+  <!-- Cute Boutique Pinafore Overall Dress (Bib + Straps + Flared Skirt) -->
+  <g id="dress_pinafore_dress">
+    <!-- Flared A-line pinafore skirt (y=704..1020) -->
+    <path d="M440 704
+             C414 764 388 866 364 1012
+             Q438 1036 512 1034
+             Q586 1036 660 1012
+             C636 866 610 764 584 704 Z"
+          fill="url(#dress_pinafore_main)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M440 704 C414 764 388 866 364 1012 Q512 1042 660 1012 C636 866 610 764 584 704 Z"
+          fill="url(#dress_pinafore_sh)"/>
+
+    <!-- Bib front + shoulder straps -->
+    <path d="M450 494 L474 494 L476 572 L452 572 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M574 494 L550 494 L548 572 L572 572 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M450 568
+             L574 568
+             L584 706
+             Q512 718 440 706 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3.2" stroke-linejoin="round"/>
+
+    <!-- Topstitching along bib, waist & hem -->
+    <g fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round">
+      <path d="M458 576 L566 576"/>
+      <path d="M446 700 Q512 712 578 700"/>
+      <path d="M372 998 Q512 1026 652 998"/>
+    </g>
+
+    <!-- Bib center heart pocket -->
+    <path d="M482 608 L542 608 L538 656 Q512 670 486 656 Z"
+          fill="var(--item-secondary, #ffd6ea)" fill-opacity="0.45" stroke="#5a3d4a" stroke-opacity="0.62" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M512 628 C507 621 499 623 501 631 C503 637 509 641 512 645 C515 641 521 637 523 631 C525 623 517 621 512 628 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#9c6f19" stroke-width="1.4"/>
+
+    <!-- Two golden bib strap buttons -->
+    <circle cx="464" cy="576" r="7.5" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="2"/>
+    <circle cx="560" cy="576" r="7.5" fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="2"/>
+    <circle cx="462" cy="574" r="2" fill="#fffdf6"/>
+    <circle cx="558" cy="574" r="2" fill="#fffdf6"/>
+
+    <!-- Cute scalloped skirt side pockets with tiny berries/hearts -->
+    <path d="M412 786 Q442 794 468 784 L464 844 Q436 864 404 842 Z"
+          fill="var(--item-secondary, #ffd6ea)" fill-opacity="0.46" stroke="#5a3d4a" stroke-opacity="0.64" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M612 786 Q582 794 556 784 L560 844 Q588 864 620 842 Z"
+          fill="var(--item-secondary, #ffd6ea)" fill-opacity="0.46" stroke="#5a3d4a" stroke-opacity="0.64" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="436" cy="822" r="5" fill="var(--item-accent, #f7c948)"/>
+    <circle cx="588" cy="822" r="5" fill="var(--item-accent, #f7c948)"/>
+  </g>
+</svg>

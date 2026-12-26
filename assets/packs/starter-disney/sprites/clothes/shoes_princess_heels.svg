@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="shoes_heels_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-secondary, #ffd6ea)"/>
+      <stop offset="44%" stop-color="var(--item-primary, #eb6ca8)"/>
+      <stop offset="100%" stop-color="var(--item-primary, #eb6ca8)"/>
+    </linearGradient>
+    <linearGradient id="shoes_heels_gloss" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- LEFT ROYAL PRINCESS DRESS PUMP -->
+  <g id="shoes_heels_left">
+    <!-- Subtle low kitten heel behind foot -->
+    <path d="M446 1422 L466 1422 L463 1432 L449 1432 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Dainty jeweled ankle strap -->
+    <path d="M439 1348 Q458 1358 477 1348 L477 1356 Q458 1366 439 1356 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="1.8"/>
+    <circle cx="458" cy="1356" r="4" fill="#fffdf8" stroke="#9c6f19" stroke-width="1.4"/>
+
+    <!-- Sculpted princess pump silhouette -->
+    <path d="M437 1366
+             C428 1384 424 1404 427 1418
+             C430 1426 440 1429 456 1429
+             C472 1429 484 1425 486 1416
+             C487 1400 483 1380 478 1366
+             C472 1390 464 1396 456 1396
+             C448 1396 442 1390 437 1366 Z"
+          fill="url(#shoes_heels_g)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Shimmering gloss -->
+    <path d="M432 1410 C438 1398 456 1395 475 1400 C464 1408 446 1414 432 1410 Z" fill="url(#shoes_heels_gloss)"/>
+    <!-- Mini golden royal crown buckle on toe -->
+    <path d="M444 1402 L447 1390 L452 1396 L456 1388 L460 1396 L465 1390 L468 1402 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#9c6f19" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="456" cy="1398" r="2.2" fill="#ffffff"/>
+    <!-- Golden heel rim -->
+    <path d="M428 1420 Q456 1430 484 1420" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- RIGHT ROYAL PRINCESS DRESS PUMP -->
+  <g id="shoes_heels_right">
+    <path d="M558 1422 L578 1422 L575 1432 L561 1432 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M547 1348 Q566 1358 585 1348 L585 1356 Q566 1366 547 1356 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#8c6218" stroke-width="1.8"/>
+    <circle cx="566" cy="1356" r="4" fill="#fffdf8" stroke="#9c6f19" stroke-width="1.4"/>
+
+    <path d="M546 1366
+             C541 1380 537 1400 538 1416
+             C540 1425 552 1429 568 1429
+             C584 1429 594 1426 597 1418
+             C600 1404 596 1384 587 1366
+             C582 1390 576 1396 568 1396
+             C560 1396 552 1390 546 1366 Z"
+          fill="url(#shoes_heels_g)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M592 1410 C586 1398 568 1395 549 1400 C560 1408 578 1414 592 1410 Z" fill="url(#shoes_heels_gloss)"/>
+    <path d="M556 1402 L559 1390 L564 1396 L568 1388 L572 1396 L577 1390 L580 1402 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#9c6f19" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="568" cy="1398" r="2.2" fill="#ffffff"/>
+    <path d="M540 1420 Q568 1430 596 1420" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+</svg>

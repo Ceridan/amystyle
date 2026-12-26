@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="shoes_mary_janes_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #eb6ca8)"/>
+      <stop offset="100%" stop-color="var(--item-primary, #eb6ca8)"/>
+    </linearGradient>
+    <linearGradient id="shoes_mary_janes_shine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- LEFT RIBBON MARY JANE WITH RUFFLED ANKLE SOCK -->
+  <g id="shoes_mary_janes_left">
+    <!-- Crisp white ruffled ankle sock -->
+    <path d="M437 1326 Q458 1334 479 1326 L481 1384 L435 1384 Z"
+          fill="#fffdf9" stroke="#c8bac4" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M433 1322 Q441 1312 450 1322 Q458 1312 466 1322 Q475 1312 483 1322 Q476 1334 466 1330 Q458 1336 450 1330 Q440 1334 433 1322 Z"
+          fill="#fffdf9" stroke="#c8bac4" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- Glossy Mary Jane shoe body -->
+    <path d="M436 1370
+             C428 1386 424 1404 426 1418
+             C428 1426 438 1429 456 1429
+             C474 1429 486 1425 486 1416
+             C486 1400 482 1382 478 1370
+             C468 1392 446 1392 436 1370 Z"
+          fill="url(#shoes_mary_janes_g)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Patent gloss highlight -->
+    <path d="M432 1408 C438 1396 456 1392 474 1398 C462 1406 446 1412 432 1408 Z" fill="url(#shoes_mary_janes_shine)"/>
+    <!-- Instep Mary Jane strap -->
+    <path d="M434 1372 Q457 1384 480 1372 L481 1383 Q457 1395 433 1383 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.4"/>
+    <!-- Sweet side satin bow & golden button on outer ankle -->
+    <path d="M436 1376 C424 1368 416 1376 422 1384 C427 1388 433 1382 436 1378 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#9c6f19" stroke-width="1.6"/>
+    <circle cx="437" cy="1378" r="4.5" fill="var(--item-accent, #f7c948)" stroke="#9c6f19" stroke-width="1.6"/>
+    <!-- Clean flat sole -->
+    <path d="M426 1420 Q456 1430 486 1420" fill="none" stroke="#4a313c" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- RIGHT RIBBON MARY JANE WITH RUFFLED ANKLE SOCK -->
+  <g id="shoes_mary_janes_right">
+    <path d="M545 1326 Q566 1334 587 1326 L589 1384 L543 1384 Z"
+          fill="#fffdf9" stroke="#c8bac4" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M541 1322 Q549 1312 558 1322 Q566 1312 574 1322 Q583 1312 591 1322 Q584 1334 574 1330 Q566 1336 558 1330 Q548 1334 541 1322 Z"
+          fill="#fffdf9" stroke="#c8bac4" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <path d="M546 1370
+             C542 1382 538 1400 538 1416
+             C538 1425 550 1429 568 1429
+             C586 1429 596 1426 598 1418
+             C600 1404 596 1386 588 1370
+             C578 1392 556 1392 546 1370 Z"
+          fill="url(#shoes_mary_janes_g)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M592 1408 C586 1396 568 1392 550 1398 C562 1406 578 1412 592 1408 Z" fill="url(#shoes_mary_janes_shine)"/>
+    <path d="M544 1372 Q567 1384 590 1372 L591 1383 Q567 1395 543 1383 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="2.4"/>
+    <path d="M588 1376 C600 1368 608 1376 602 1384 C597 1388 591 1382 588 1378 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#9c6f19" stroke-width="1.6"/>
+    <circle cx="587" cy="1378" r="4.5" fill="var(--item-accent, #f7c948)" stroke="#9c6f19" stroke-width="1.6"/>
+    <path d="M538 1420 Q568 1430 598 1420" fill="none" stroke="#4a313c" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

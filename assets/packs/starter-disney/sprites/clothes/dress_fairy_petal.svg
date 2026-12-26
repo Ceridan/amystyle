@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="dress_fairy_main" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-primary, #eb6ca8)"/>
+      <stop offset="70%" stop-color="var(--item-primary, #eb6ca8)"/>
+      <stop offset="100%" stop-color="var(--item-secondary, #ffd6ea)"/>
+    </linearGradient>
+    <linearGradient id="dress_fairy_petal_lt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--item-secondary, #ffd6ea)" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="var(--item-primary, #eb6ca8)" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="dress_fairy_gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff2a8"/>
+      <stop offset="55%" stop-color="var(--item-accent, #f7c948)"/>
+      <stop offset="100%" stop-color="#c68d1e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fluttery Fairy Petal Shoulder Sleeves (covering camisole straps cleanly) -->
+  <g id="dress_fairy_sleeves">
+    <!-- Left strap & flutter petal -->
+    <path d="M446 494 L470 495 L474 560 L446 560 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.65" stroke-width="2.4"/>
+    <path d="M446 494
+             C416 490 384 510 374 544
+             C368 566 378 590 398 596
+             C416 592 434 574 446 552 Z"
+          fill="var(--item-secondary, #ffd6ea)" fill-opacity="0.9" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M438 504 C416 516 398 544 392 580" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- Right strap & flutter petal -->
+    <path d="M578 494 L554 495 L550 560 L578 560 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.65" stroke-width="2.4"/>
+    <path d="M578 494
+             C608 490 640 510 650 544
+             C656 566 646 590 626 596
+             C608 592 590 574 578 552 Z"
+          fill="var(--item-secondary, #ffd6ea)" fill-opacity="0.9" stroke="#5a3d4a" stroke-opacity="0.68" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M586 504 C608 516 626 544 632 580" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Layered Overlapping Flower-Petal Skirt (y=706..1118) -->
+  <g id="dress_fairy_skirt">
+    <!-- Underlayer soft sheer skirt -->
+    <path d="M440 706
+             C404 786 368 914 352 1036
+             C386 1086 436 1068 468 1106
+             C494 1084 530 1084 556 1106
+             C588 1068 638 1086 672 1036
+             C656 914 620 786 584 706 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.66" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Back row of elongated flower petals -->
+    <path d="M442 710 C406 792 362 912 356 1018 C388 1046 434 1030 462 968 C472 882 470 792 466 710 Z"
+          fill="url(#dress_fairy_main)" stroke="#5a3d4a" stroke-opacity="0.66" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M582 710 C618 792 662 912 668 1018 C636 1046 590 1030 562 968 C552 882 554 792 558 710 Z"
+          fill="url(#dress_fairy_main)" stroke="#5a3d4a" stroke-opacity="0.66" stroke-width="2.8" stroke-linejoin="round"/>
+
+    <!-- Mid overlapping petals -->
+    <path d="M460 712 C426 808 402 936 420 1068 C462 1086 502 1054 512 978 C504 888 492 796 488 712 Z"
+          fill="url(#dress_fairy_petal_lt)" stroke="#5a3d4a" stroke-opacity="0.66" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M564 712 C598 808 622 936 604 1068 C562 1086 522 1054 512 978 C520 888 532 796 536 712 Z"
+          fill="url(#dress_fairy_petal_lt)" stroke="#5a3d4a" stroke-opacity="0.66" stroke-width="2.8" stroke-linejoin="round"/>
+
+    <!-- Center hero front flower petal -->
+    <path d="M482 712 C464 818 462 958 512 1094 C562 958 560 818 542 712 Z"
+          fill="url(#dress_fairy_main)" stroke="#5a3d4a" stroke-opacity="0.7" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Delicate petal veins & sparkles -->
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.48" stroke-width="2.6" stroke-linecap="round">
+      <path d="M512 736 L512 1066"/>
+      <path d="M462 746 C444 854 434 958 432 1044"/>
+      <path d="M562 746 C580 854 590 958 592 1044"/>
+      <path d="M428 762 C404 844 384 926 374 996"/>
+      <path d="M596 762 C620 844 640 926 650 996"/>
+    </g>
+
+    <!-- Upper waist mini-petal peplum -->
+    <path d="M440 706 C416 742 406 782 422 806 C448 812 472 786 482 738 C494 776 530 776 542 738 C552 786 576 812 602 806 C618 782 608 742 584 706 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.64" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- Magical fairy dewdrop sparkles -->
+    <g fill="#fffbe0" opacity="0.9">
+      <path d="M454 904 L457 912 L465 915 L457 918 L454 926 L451 918 L443 915 L451 912 Z"/>
+      <path d="M572 932 L575 940 L583 943 L575 946 L572 954 L569 946 L561 943 L569 940 Z"/>
+      <path d="M512 986 L515 995 L524 998 L515 1001 L512 1010 L509 1001 L500 998 L509 995 Z"/>
+      <circle cx="394" cy="956" r="3"/>
+      <circle cx="630" cy="956" r="3"/>
+      <circle cx="512" cy="842" r="3.2"/>
+    </g>
+  </g>
+
+  <!-- Wrapped Woodland Petal Bodice -->
+  <g id="dress_fairy_bodice">
+    <path d="M432 558
+             C454 544 484 550 512 570
+             C540 550 570 544 592 558
+             C594 612 588 666 584 708
+             C556 720 468 720 440 708
+             C436 666 430 612 432 558 Z"
+          fill="var(--item-primary, #eb6ca8)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="3.2" stroke-linejoin="round"/>
+    <!-- Surplice draped crossover wrap detail -->
+    <path d="M436 566 C468 594 504 636 534 706" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+    <path d="M588 566 C556 594 520 636 490 706" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+    <!-- Delicate golden vine waist sash & blossom -->
+    <path d="M438 702 Q512 720 586 702" fill="none" stroke="url(#dress_fairy_gold)" stroke-width="6.5" stroke-linecap="round"/>
+    <!-- Tiny golden leaves flanking blossom -->
+    <path d="M494 712 C480 702 470 706 474 716 C480 722 490 718 494 712 Z" fill="url(#dress_fairy_gold)" stroke="#9c6f19" stroke-width="1.4"/>
+    <path d="M530 712 C544 702 554 706 550 716 C544 722 534 718 530 712 Z" fill="url(#dress_fairy_gold)" stroke="#9c6f19" stroke-width="1.4"/>
+    <!-- 5-petal waist flower -->
+    <g fill="#fffdf8" stroke="var(--item-accent, #f7c948)" stroke-width="1.8">
+      <circle cx="512" cy="702" r="7.5"/>
+      <circle cx="521" cy="709" r="7.5"/>
+      <circle cx="518" cy="719" r="7.5"/>
+      <circle cx="506" cy="719" r="7.5"/>
+      <circle cx="503" cy="709" r="7.5"/>
+    </g>
+    <circle cx="512" cy="712" r="6" fill="var(--item-accent, #f7c948)" stroke="#9c6f19" stroke-width="1.4"/>
+  </g>
+</svg>

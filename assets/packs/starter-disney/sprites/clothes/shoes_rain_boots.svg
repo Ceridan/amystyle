@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="shoes_wellies_g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--item-primary, #eb6ca8)"/>
+      <stop offset="100%" stop-color="var(--item-primary, #eb6ca8)"/>
+    </linearGradient>
+    <linearGradient id="shoes_wellies_sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2b1724" stop-opacity="0.22"/>
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="56%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#2b1724" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+
+  <!-- LEFT GLOSSY RAINBOW WELLY RAIN BOOT (y=1218..1430) -->
+  <g id="shoes_wellies_left">
+    <!-- Pull-on loop handle on outer top -->
+    <path d="M418 1226 C408 1210 416 1196 426 1212" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M418 1226 C408 1210 416 1196 426 1212" fill="none" stroke="#5a3d4a" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Glossy waterproof boot body -->
+    <path d="M420 1224
+             Q456 1232 492 1224
+             C490 1272 484 1316 481 1356
+             C486 1380 490 1400 489 1416
+             L423 1416
+             C422 1398 430 1378 435 1356
+             C432 1316 422 1272 420 1224 Z"
+          fill="url(#shoes_wellies_g)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M420 1224 Q456 1232 492 1224 C490 1272 484 1316 481 1356 C486 1380 490 1400 489 1416 L423 1416 C422 1398 430 1378 435 1356 C432 1316 422 1272 420 1224 Z"
+          fill="url(#shoes_wellies_sh)"/>
+    <!-- Contrast top rim band -->
+    <path d="M418 1218 Q456 1228 494 1218 L493 1236 Q456 1246 419 1236 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Cute cheerful rainbow & cloud decal on boot shaft -->
+    <path d="M442 1296 A16 16 0 0 1 474 1296" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M447 1296 A11 11 0 0 1 469 1296" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#fffdf9" stroke="#5a3d4a" stroke-opacity="0.55" stroke-width="1.6">
+      <circle cx="442" cy="1298" r="6"/>
+      <circle cx="450" cy="1295" r="7"/>
+      <circle cx="466" cy="1295" r="7"/>
+      <circle cx="474" cy="1298" r="6"/>
+    </g>
+    <!-- Glossy rubber shine streak -->
+    <path d="M432 1250 Q432 1270 434 1284 M438 1316 Q440 1344 444 1368" fill="none" stroke="#ffffff" stroke-opacity="0.54" stroke-width="6" stroke-linecap="round"/>
+    <!-- Chunky contrast lug sole -->
+    <path d="M421 1412 L491 1412 C491 1425 480 1430 456 1430 C432 1430 421 1425 421 1412 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#5a3d4a" stroke-opacity="0.76" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M425 1420 L487 1420" stroke="#fffdf8" stroke-opacity="0.6" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- RIGHT GLOSSY RAINBOW WELLY RAIN BOOT (y=1218..1430) -->
+  <g id="shoes_wellies_right">
+    <path d="M606 1226 C616 1210 608 1196 598 1212" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M606 1226 C616 1210 608 1196 598 1212" fill="none" stroke="#5a3d4a" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>
+
+    <path d="M532 1224
+             Q568 1232 604 1224
+             C602 1272 592 1316 589 1356
+             C594 1378 602 1398 601 1416
+             L535 1416
+             C534 1400 538 1380 543 1356
+             C540 1316 534 1272 532 1224 Z"
+          fill="url(#shoes_wellies_g)" stroke="#5a3d4a" stroke-opacity="0.74" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M532 1224 Q568 1232 604 1224 C602 1272 592 1316 589 1356 C594 1378 602 1398 601 1416 L535 1416 C534 1400 538 1380 543 1356 C540 1316 534 1272 532 1224 Z"
+          fill="url(#shoes_wellies_sh)"/>
+    <path d="M530 1218 Q568 1228 606 1218 L605 1236 Q568 1246 531 1236 Z"
+          fill="var(--item-secondary, #ffd6ea)" stroke="#5a3d4a" stroke-opacity="0.72" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M550 1296 A16 16 0 0 1 582 1296" fill="none" stroke="var(--item-accent, #f7c948)" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M555 1296 A11 11 0 0 1 577 1296" fill="none" stroke="var(--item-secondary, #ffd6ea)" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#fffdf9" stroke="#5a3d4a" stroke-opacity="0.55" stroke-width="1.6">
+      <circle cx="550" cy="1298" r="6"/>
+      <circle cx="558" cy="1295" r="7"/>
+      <circle cx="574" cy="1295" r="7"/>
+      <circle cx="582" cy="1298" r="6"/>
+    </g>
+    <path d="M592 1250 Q592 1270 590 1284 M586 1316 Q584 1344 580 1368" fill="none" stroke="#ffffff" stroke-opacity="0.54" stroke-width="6" stroke-linecap="round"/>
+    <path d="M533 1412 L603 1412 C603 1425 592 1430 568 1430 C544 1430 533 1425 533 1412 Z"
+          fill="var(--item-accent, #f7c948)" stroke="#5a3d4a" stroke-opacity="0.76" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M537 1420 L599 1420" stroke="#fffdf8" stroke-opacity="0.6" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>
